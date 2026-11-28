@@ -1,0 +1,5139 @@
+{
+  "schema": 2,
+  "passed": true,
+  "failures": {
+    "throttled": {},
+    "crude-oil-barrel withheld": {},
+    "water-barrel withheld": {}
+  },
+  "blueprintSha256": "9afa32b2c0f23daa7c221444dd601c22835069b9742a8685a35fefdb418de53c",
+  "prototypeSha256": "a8a722dd54abc37387d0f12b4f11ca1ded402526d1675e2c3d6443c9d8572810",
+  "fluidSlotsSha256": "31e11b1740a63e84996b36575f20c9d9dcccfd26f764a1a7b32a07f783cf5198",
+  "memberPrototypeSha256": "cc23223681a7f8b9d92a7d738539239fdbe442af0c5e557e022e332eb1cb410a",
+  "memberFluidSlotsSha256": "c88e89389a6a3f996d94e5d20d5cd462c731a935deaf34afe5b8ecb42edbd57c",
+  "gameVersion": "2.1.25",
+  "activeMods": {
+    "base": "2.1.25",
+    "elevated-rails": "2.1.25",
+    "quality": "2.1.25",
+    "recycler": "2.1.25",
+    "space-age": "2.1.25"
+  },
+  "nativeControlSha256": "fb18dbe92dba65eab16628fdbf5c25ba4fcfa8591dd4c7382407bea71399795f",
+  "runnerSha256": "aa8f7c9c24e1b5b09c16d7cca3f41ab1bd72b9a091de28766038ef4b18bd2ad6",
+  "scenarioSha256": "fac0aa5d70d5827fb75105e357fb28748160e0604ab0c933c49cff66b5c0c01f",
+  "nativeCommand": "node scripts/vulcanus-supplies/validate.mjs oil-unit",
+  "protocol": {
+    "seed": 21025,
+    "externalPowerWatts": 10000000,
+    "surface": "vulcanus (game.planets.vulcanus.create_surface, ground set to volcanic-ash-flats, all natural entities removed)",
+    "research": "exactly manifest.technologyClosure, nothing else; inserter capacity bonus zero",
+    "feed": "belts: items put on the entrance belt (generous: both lanes kept full; throttled: a credit of perMinute/3600 per tick, capped at 8, one item per credit on alternating lanes); pipes: fluid put into one outside pipe (generous: kept full; throttled: perMinute/3600 per tick plus the refused carry, capped at one second)",
+    "draw": "belt exits: everything on the exit tile removed every four ticks, or a per-minute credit; pipe exits: fluid removed from one outside pipe every tick (all, or perMinute/3600 plus the unmet carry, capped at one second)"
+  },
+  "technologyClosure": [
+    "steam-power",
+    "electronics",
+    "automation-science-pack",
+    "automation",
+    "steel-processing",
+    "logistic-science-pack",
+    "automation-2",
+    "engine",
+    "fluid-handling",
+    "oil-gathering",
+    "oil-processing",
+    "plastics",
+    "advanced-circuit",
+    "modules",
+    "speed-module",
+    "productivity-module",
+    "advanced-material-processing",
+    "sulfur-processing",
+    "chemical-science-pack",
+    "advanced-material-processing-2",
+    "logistics",
+    "logistics-2",
+    "railway",
+    "production-science-pack",
+    "advanced-oil-processing",
+    "lubricant",
+    "electric-engine",
+    "automation-3",
+    "fast-inserter",
+    "battery",
+    "robotics",
+    "construction-robotics",
+    "circuit-network",
+    "electric-energy-distribution-1",
+    "electric-energy-distribution-2"
+  ],
+  "footprint": {
+    "bounds": {
+      "left": 0,
+      "top": 0,
+      "right": 25,
+      "bottom": 13
+    },
+    "width": 25,
+    "height": 13,
+    "area": 325,
+    "includes": "all entities, panels, substations, belts, pipes, underground pipes and the empty-barrel chests; external supply excluded",
+    "counts": {
+      "assembling-machine-3": 2,
+      "chemical-plant": 4,
+      "display-panel": 5,
+      "fast-inserter": 6,
+      "fast-transport-belt": 2,
+      "oil-refinery": 3,
+      "passive-provider-chest": 4,
+      "pipe": 74,
+      "pipe-to-ground": 28,
+      "substation": 2
+    },
+    "entities": 130
+  },
+  "runs": {
+    "throttled": {
+      "schema": 1,
+      "passed": true,
+      "failures": {},
+      "checks": [
+        {
+          "name": "surface is the Vulcanus planet with its own surface properties",
+          "passed": true,
+          "detail": {
+            "pressure": 4000,
+            "gravity": 40
+          }
+        },
+        {
+          "name": "every ghost lies where the placement under test expects it",
+          "passed": true,
+          "detail": {}
+        },
+        {
+          "name": "display panel visible #124",
+          "passed": true
+        },
+        {
+          "name": "display panel visible #125",
+          "passed": true
+        },
+        {
+          "name": "display panel visible #126",
+          "passed": true
+        },
+        {
+          "name": "display panel visible #127",
+          "passed": true
+        },
+        {
+          "name": "display panel visible #130",
+          "passed": true
+        },
+        {
+          "name": "every entity imported at its exact position, direction, mirroring and type",
+          "passed": true,
+          "detail": {
+            "entities": 130
+          }
+        },
+        {
+          "name": "no entity beyond the blueprint",
+          "passed": true,
+          "detail": {
+            "found": 130
+          }
+        },
+        {
+          "name": "recipe preserved #1 advanced-oil-processing",
+          "passed": true
+        },
+        {
+          "name": "recipe enabled by the researched closure alone advanced-oil-processing",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe ingredients match the pin advanced-oil-processing",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe products match the pin advanced-oil-processing",
+          "passed": true
+        },
+        {
+          "name": "recipe time matches the pin advanced-oil-processing",
+          "passed": true
+        },
+        {
+          "name": "cold machine and no modules #1",
+          "passed": true
+        },
+        {
+          "name": "crafting speed matches the pin #1",
+          "passed": true,
+          "detail": {
+            "speed": 1
+          }
+        },
+        {
+          "name": "recipe preserved #2 advanced-oil-processing",
+          "passed": true
+        },
+        {
+          "name": "recipe enabled by the researched closure alone advanced-oil-processing",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe ingredients match the pin advanced-oil-processing",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe products match the pin advanced-oil-processing",
+          "passed": true
+        },
+        {
+          "name": "recipe time matches the pin advanced-oil-processing",
+          "passed": true
+        },
+        {
+          "name": "cold machine and no modules #2",
+          "passed": true
+        },
+        {
+          "name": "crafting speed matches the pin #2",
+          "passed": true,
+          "detail": {
+            "speed": 1
+          }
+        },
+        {
+          "name": "recipe preserved #3 advanced-oil-processing",
+          "passed": true
+        },
+        {
+          "name": "recipe enabled by the researched closure alone advanced-oil-processing",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe ingredients match the pin advanced-oil-processing",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe products match the pin advanced-oil-processing",
+          "passed": true
+        },
+        {
+          "name": "recipe time matches the pin advanced-oil-processing",
+          "passed": true
+        },
+        {
+          "name": "cold machine and no modules #3",
+          "passed": true
+        },
+        {
+          "name": "crafting speed matches the pin #3",
+          "passed": true,
+          "detail": {
+            "speed": 1
+          }
+        },
+        {
+          "name": "recipe preserved #4 heavy-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "recipe enabled by the researched closure alone heavy-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe ingredients match the pin heavy-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe products match the pin heavy-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "recipe time matches the pin heavy-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "cold machine and no modules #4",
+          "passed": true
+        },
+        {
+          "name": "crafting speed matches the pin #4",
+          "passed": true,
+          "detail": {
+            "speed": 1
+          }
+        },
+        {
+          "name": "recipe preserved #5 light-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "recipe enabled by the researched closure alone light-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe ingredients match the pin light-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe products match the pin light-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "recipe time matches the pin light-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "cold machine and no modules #5",
+          "passed": true
+        },
+        {
+          "name": "crafting speed matches the pin #5",
+          "passed": true,
+          "detail": {
+            "speed": 1
+          }
+        },
+        {
+          "name": "recipe preserved #6 light-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "recipe enabled by the researched closure alone light-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe ingredients match the pin light-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe products match the pin light-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "recipe time matches the pin light-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "cold machine and no modules #6",
+          "passed": true
+        },
+        {
+          "name": "crafting speed matches the pin #6",
+          "passed": true,
+          "detail": {
+            "speed": 1
+          }
+        },
+        {
+          "name": "recipe preserved #7 light-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "recipe enabled by the researched closure alone light-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe ingredients match the pin light-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe products match the pin light-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "recipe time matches the pin light-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "cold machine and no modules #7",
+          "passed": true
+        },
+        {
+          "name": "crafting speed matches the pin #7",
+          "passed": true,
+          "detail": {
+            "speed": 1
+          }
+        },
+        {
+          "name": "recipe preserved #8 empty-crude-oil-barrel",
+          "passed": true
+        },
+        {
+          "name": "recipe enabled by the researched closure alone empty-crude-oil-barrel",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe ingredients match the pin empty-crude-oil-barrel",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe products match the pin empty-crude-oil-barrel",
+          "passed": true
+        },
+        {
+          "name": "recipe time matches the pin empty-crude-oil-barrel",
+          "passed": true
+        },
+        {
+          "name": "cold machine and no modules #8",
+          "passed": true
+        },
+        {
+          "name": "crafting speed matches the pin #8",
+          "passed": true,
+          "detail": {
+            "speed": 1.25
+          }
+        },
+        {
+          "name": "recipe preserved #9 empty-water-barrel",
+          "passed": true
+        },
+        {
+          "name": "recipe enabled by the researched closure alone empty-water-barrel",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe ingredients match the pin empty-water-barrel",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe products match the pin empty-water-barrel",
+          "passed": true
+        },
+        {
+          "name": "recipe time matches the pin empty-water-barrel",
+          "passed": true
+        },
+        {
+          "name": "cold machine and no modules #9",
+          "passed": true
+        },
+        {
+          "name": "crafting speed matches the pin #9",
+          "passed": true,
+          "detail": {
+            "speed": 1.25
+          }
+        },
+        {
+          "name": "inserter capacity bonus is zero for this force",
+          "passed": true
+        },
+        {
+          "name": "crude barrel belt -> crude barrel assembler",
+          "passed": true
+        },
+        {
+          "name": "crude barrel assembler -> empty barrel chest 1",
+          "passed": true
+        },
+        {
+          "name": "crude barrel assembler -> empty barrel chest 2",
+          "passed": true
+        },
+        {
+          "name": "water barrel belt -> water barrel assembler",
+          "passed": true
+        },
+        {
+          "name": "water barrel assembler -> empty barrel chest 1",
+          "passed": true
+        },
+        {
+          "name": "water barrel assembler -> empty barrel chest 2",
+          "passed": true
+        },
+        {
+          "name": "every machine fluid box has exactly the connection tiles of the static model",
+          "passed": true,
+          "detail": {}
+        },
+        {
+          "name": "clear approach IN-1",
+          "passed": true
+        },
+        {
+          "name": "clear approach IN-2",
+          "passed": true
+        },
+        {
+          "name": "clear approach OUT-1",
+          "passed": true
+        },
+        {
+          "name": "all machines and arms have actual native power connections on the one network of the power connection",
+          "passed": true,
+          "detail": {}
+        },
+        {
+          "name": "the substations form one copper network",
+          "passed": true
+        },
+        {
+          "name": "the pipes, undergrounds and machine boxes form exactly the static fluid networks, one fluid each",
+          "passed": true,
+          "detail": {}
+        },
+        {
+          "name": "every outside fixture pipe joins the segment of its entrance or exit pipe",
+          "passed": true
+        },
+        {
+          "name": "every fluid connection the game made is one of the static model, and none is missing",
+          "passed": true,
+          "detail": {
+            "connections": 128,
+            "missing": {},
+            "extra": {}
+          }
+        },
+        {
+          "name": "only the entrance and exit pipes connect to anything outside the blueprint",
+          "passed": true,
+          "detail": {}
+        },
+        {
+          "name": "no pipe opening faces a machine port the recipe does not use",
+          "passed": true,
+          "detail": {
+            "unusedPortTiles": 2,
+            "facing": {}
+          }
+        },
+        {
+          "name": "warm-up: no pipe, underground or machine ever held a fluid other than its network's",
+          "passed": true,
+          "detail": {}
+        },
+        {
+          "name": "warm-up: no exit ever held anything but its own product",
+          "passed": true,
+          "detail": {}
+        },
+        {
+          "name": "steady: OUT-1 at least 3334.5 per minute",
+          "passed": true,
+          "detail": {
+            "measured": 3509.5061757326125,
+            "floor": 3334.5
+          }
+        },
+        {
+          "name": "steady: no pipe, underground or machine ever held a fluid other than its network's",
+          "passed": true,
+          "detail": {}
+        },
+        {
+          "name": "steady: no exit ever held anything but its own product",
+          "passed": true,
+          "detail": {}
+        },
+        {
+          "name": "steady: every machine crafted",
+          "passed": true,
+          "detail": {}
+        },
+        {
+          "name": "exit blocked: OUT-1 at most 0 per minute",
+          "passed": true,
+          "detail": {
+            "measured": 0,
+            "ceiling": 0
+          }
+        },
+        {
+          "name": "exit blocked: no pipe, underground or machine ever held a fluid other than its network's",
+          "passed": true,
+          "detail": {}
+        },
+        {
+          "name": "exit blocked: no exit ever held anything but its own product",
+          "passed": true,
+          "detail": {}
+        },
+        {
+          "name": "exit blocked: no machine crafted in the last 3 minutes",
+          "passed": true,
+          "detail": {}
+        },
+        {
+          "name": "exit blocked: no machine working at the end",
+          "passed": true,
+          "detail": {}
+        },
+        {
+          "name": "release: OUT-1 at least 3334.5 per minute",
+          "passed": true,
+          "detail": {
+            "measured": 3511.0539315428055,
+            "floor": 3334.5
+          }
+        },
+        {
+          "name": "release: no pipe, underground or machine ever held a fluid other than its network's",
+          "passed": true,
+          "detail": {}
+        },
+        {
+          "name": "release: no exit ever held anything but its own product",
+          "passed": true,
+          "detail": {}
+        },
+        {
+          "name": "release: OUT-1 back to 95% of 3510 within 300 s",
+          "passed": true,
+          "detail": {
+            "seconds": 60
+          }
+        }
+      ],
+      "gameVersion": "2.1.25",
+      "activeMods": {
+        "base": "2.1.25",
+        "elevated-rails": "2.1.25",
+        "quality": "2.1.25",
+        "recycler": "2.1.25",
+        "space-age": "2.1.25"
+      },
+      "blueprintSha256": "9afa32b2c0f23daa7c221444dd601c22835069b9742a8685a35fefdb418de53c",
+      "prototypeSha256": "a8a722dd54abc37387d0f12b4f11ca1ded402526d1675e2c3d6443c9d8572810",
+      "configurationSha256": "e4e0b390185ae32dd70a7b66280af53a7cd948b8def05af822789abd3c8378b4",
+      "nativeControlSha256": "fb18dbe92dba65eab16628fdbf5c25ba4fcfa8591dd4c7382407bea71399795f",
+      "actualTicks": 180000,
+      "scenario": {
+        "name": "throttled",
+        "description": "every entrance offered exactly the figure on its panel: warm-up, steady, petroleum gas exit blocked, released"
+      },
+      "protocol": {
+        "seed": 21025,
+        "externalPowerWatts": 10000000,
+        "surface": "vulcanus (game.planets.vulcanus.create_surface, ground set to volcanic-ash-flats, all natural entities removed)",
+        "research": "exactly manifest.technologyClosure, nothing else; inserter capacity bonus zero",
+        "feed": "belts: items put on the entrance belt (generous: both lanes kept full; throttled: a credit of perMinute/3600 per tick, capped at 8, one item per credit on alternating lanes); pipes: fluid put into one outside pipe (generous: kept full; throttled: perMinute/3600 per tick plus the refused carry, capped at one second)",
+        "draw": "belt exits: everything on the exit tile removed every four ticks, or a per-minute credit; pipe exits: fluid removed from one outside pipe every tick (all, or perMinute/3600 plus the unmet carry, capped at one second)"
+      },
+      "phases": [
+        {
+          "name": "warm-up",
+          "minutes": 15,
+          "measuredFromMinute": 0,
+          "measuredMinutes": 15,
+          "feed": {
+            "IN-1": 72,
+            "IN-2": 95.4
+          },
+          "draw": {
+            "OUT-1": "all",
+            "BUF-1": "all",
+            "BUF-2": "all",
+            "BUF-3": "all",
+            "BUF-4": "all"
+          },
+          "fedPerMinute": {
+            "IN-1": {
+              "phase": 72,
+              "measured": 72
+            },
+            "IN-2": {
+              "phase": 95.33333333333333,
+              "measured": 95.33333333333333
+            }
+          },
+          "drawnPerMinute": {
+            "OUT-1": {
+              "phase": 3429.5296119530994,
+              "measured": 3429.5296119530994
+            },
+            "BUF-1": {
+              "phase": 35.93333333333333,
+              "measured": 35.93333333333333
+            },
+            "BUF-2": {
+              "phase": 36,
+              "measured": 36
+            },
+            "BUF-3": {
+              "phase": 47.666666666666664,
+              "measured": 47.666666666666664
+            },
+            "BUF-4": {
+              "phase": 47.666666666666664,
+              "measured": 47.666666666666664
+            }
+          },
+          "consumedPerMinute": {
+            "IN-1": 0,
+            "IN-2": 0
+          },
+          "perMinute": [
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 95
+              },
+              "drawn": {
+                "OUT-1": 2670.951226770878,
+                "BUF-1": 35,
+                "BUF-2": 36,
+                "BUF-3": 47,
+                "BUF-4": 47
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 95
+              },
+              "drawn": {
+                "OUT-1": 3376.7687611579895,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 47,
+                "BUF-4": 48
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 96
+              },
+              "drawn": {
+                "OUT-1": 3365.882457137108,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 48,
+                "BUF-4": 48
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 95
+              },
+              "drawn": {
+                "OUT-1": 3413.980760216713,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 48,
+                "BUF-4": 47
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 95
+              },
+              "drawn": {
+                "OUT-1": 3498.786498606205,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 48,
+                "BUF-4": 48
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 96
+              },
+              "drawn": {
+                "OUT-1": 3519.002625107765,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 47,
+                "BUF-4": 48
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 95
+              },
+              "drawn": {
+                "OUT-1": 3504.553782403469,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 48,
+                "BUF-4": 47
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 96
+              },
+              "drawn": {
+                "OUT-1": 3515.6891271471977,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 48,
+                "BUF-4": 48
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 95
+              },
+              "drawn": {
+                "OUT-1": 3503.5662631988525,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 47,
+                "BUF-4": 48
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 95
+              },
+              "drawn": {
+                "OUT-1": 3501.817368745804,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 48,
+                "BUF-4": 48
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 96
+              },
+              "drawn": {
+                "OUT-1": 3529.003876388073,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 48,
+                "BUF-4": 47
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 95
+              },
+              "drawn": {
+                "OUT-1": 3505.6039845347404,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 47,
+                "BUF-4": 48
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 96
+              },
+              "drawn": {
+                "OUT-1": 3500.784166455269,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 48,
+                "BUF-4": 48
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 95
+              },
+              "drawn": {
+                "OUT-1": 3518.629189968109,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 48,
+                "BUF-4": 47
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 95
+              },
+              "drawn": {
+                "OUT-1": 3517.9240914583206,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 48,
+                "BUF-4": 48
+              }
+            }
+          ],
+          "machines": [
+            {
+              "entity": 1,
+              "role": "refinery-1",
+              "recipe": "advanced-oil-processing",
+              "products": 179,
+              "productsPerMinute": 11.933333333333334,
+              "productsInLastMinutes": 179,
+              "statusSamples": {
+                "fluid_ingredient_shortage": 4,
+                "working": 896
+              },
+              "statusAtEnd": "working"
+            },
+            {
+              "entity": 2,
+              "role": "refinery-2",
+              "recipe": "advanced-oil-processing",
+              "products": 178,
+              "productsPerMinute": 11.866666666666667,
+              "productsInLastMinutes": 178,
+              "statusSamples": {
+                "fluid_ingredient_shortage": 7,
+                "working": 893
+              },
+              "statusAtEnd": "working"
+            },
+            {
+              "entity": 3,
+              "role": "refinery-3",
+              "recipe": "advanced-oil-processing",
+              "products": 172,
+              "productsPerMinute": 11.466666666666667,
+              "productsInLastMinutes": 172,
+              "statusSamples": {
+                "fluid_ingredient_shortage": 36,
+                "working": 864
+              },
+              "statusAtEnd": "working"
+            },
+            {
+              "entity": 4,
+              "role": "heavy-cracking",
+              "recipe": "heavy-oil-cracking",
+              "products": 329,
+              "productsPerMinute": 21.933333333333334,
+              "productsInLastMinutes": 329,
+              "statusSamples": {
+                "fluid_ingredient_shortage": 236,
+                "working": 664
+              },
+              "statusAtEnd": "working"
+            },
+            {
+              "entity": 5,
+              "role": "light-cracking-1",
+              "recipe": "light-oil-cracking",
+              "products": 400,
+              "productsPerMinute": 26.666666666666668,
+              "productsInLastMinutes": 400,
+              "statusSamples": {
+                "fluid_ingredient_shortage": 99,
+                "working": 801
+              },
+              "statusAtEnd": "working"
+            },
+            {
+              "entity": 6,
+              "role": "light-cracking-2",
+              "recipe": "light-oil-cracking",
+              "products": 372,
+              "productsPerMinute": 24.8,
+              "productsInLastMinutes": 372,
+              "statusSamples": {
+                "fluid_ingredient_shortage": 155,
+                "working": 745
+              },
+              "statusAtEnd": "fluid_ingredient_shortage"
+            },
+            {
+              "entity": 7,
+              "role": "light-cracking-3",
+              "recipe": "light-oil-cracking",
+              "products": 347,
+              "productsPerMinute": 23.133333333333333,
+              "productsInLastMinutes": 347,
+              "statusSamples": {
+                "fluid_ingredient_shortage": 205,
+                "working": 695
+              },
+              "statusAtEnd": "working"
+            },
+            {
+              "entity": 8,
+              "role": "crude-barrels",
+              "recipe": "empty-crude-oil-barrel",
+              "products": 1079,
+              "productsPerMinute": 71.93333333333334,
+              "productsInLastMinutes": 1079,
+              "statusSamples": {
+                "item_ingredient_shortage": 720,
+                "working": 180
+              },
+              "statusAtEnd": "item_ingredient_shortage"
+            },
+            {
+              "entity": 9,
+              "role": "water-barrels",
+              "recipe": "empty-water-barrel",
+              "products": 1430,
+              "productsPerMinute": 95.33333333333333,
+              "productsInLastMinutes": 1430,
+              "statusSamples": {
+                "working": 207,
+                "item_ingredient_shortage": 693
+              },
+              "statusAtEnd": "item_ingredient_shortage"
+            }
+          ],
+          "mixedSeconds": 0,
+          "mixedDetail": {},
+          "foreign": {}
+        },
+        {
+          "name": "steady",
+          "minutes": 15,
+          "measuredFromMinute": 0,
+          "measuredMinutes": 15,
+          "feed": {
+            "IN-1": 72,
+            "IN-2": 95.4
+          },
+          "draw": {
+            "OUT-1": "all",
+            "BUF-1": "all",
+            "BUF-2": "all",
+            "BUF-3": "all",
+            "BUF-4": "all"
+          },
+          "fedPerMinute": {
+            "IN-1": {
+              "phase": 72,
+              "measured": 72
+            },
+            "IN-2": {
+              "phase": 95.4,
+              "measured": 95.4
+            }
+          },
+          "drawnPerMinute": {
+            "OUT-1": {
+              "phase": 3509.5061757326125,
+              "measured": 3509.5061757326125
+            },
+            "BUF-1": {
+              "phase": 36,
+              "measured": 36
+            },
+            "BUF-2": {
+              "phase": 36,
+              "measured": 36
+            },
+            "BUF-3": {
+              "phase": 47.666666666666664,
+              "measured": 47.666666666666664
+            },
+            "BUF-4": {
+              "phase": 47.733333333333334,
+              "measured": 47.733333333333334
+            }
+          },
+          "consumedPerMinute": {
+            "IN-1": 0,
+            "IN-2": 0
+          },
+          "perMinute": [
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 96
+              },
+              "drawn": {
+                "OUT-1": 3487.105509877205,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 47,
+                "BUF-4": 48
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 95
+              },
+              "drawn": {
+                "OUT-1": 3516.6633843183517,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 48,
+                "BUF-4": 47
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 96
+              },
+              "drawn": {
+                "OUT-1": 3519.4336673021317,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 48,
+                "BUF-4": 48
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 95
+              },
+              "drawn": {
+                "OUT-1": 3512.1115183234215,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 47,
+                "BUF-4": 48
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 95
+              },
+              "drawn": {
+                "OUT-1": 3489.204172194004,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 48,
+                "BUF-4": 48
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 96
+              },
+              "drawn": {
+                "OUT-1": 3522.461525261402,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 48,
+                "BUF-4": 47
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 95
+              },
+              "drawn": {
+                "OUT-1": 3499.854656755924,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 47,
+                "BUF-4": 48
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 96
+              },
+              "drawn": {
+                "OUT-1": 3534.072480261326,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 48,
+                "BUF-4": 48
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 95
+              },
+              "drawn": {
+                "OUT-1": 3487.2062505483627,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 48,
+                "BUF-4": 47
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 95
+              },
+              "drawn": {
+                "OUT-1": 3527.865600168705,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 48,
+                "BUF-4": 48
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 96
+              },
+              "drawn": {
+                "OUT-1": 3508.4403210282326,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 47,
+                "BUF-4": 48
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 95
+              },
+              "drawn": {
+                "OUT-1": 3484.484920501709,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 48,
+                "BUF-4": 47
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 96
+              },
+              "drawn": {
+                "OUT-1": 3533.9404096007347,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 48,
+                "BUF-4": 48
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 95
+              },
+              "drawn": {
+                "OUT-1": 3502.845503985882,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 47,
+                "BUF-4": 48
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 95
+              },
+              "drawn": {
+                "OUT-1": 3516.9027158617973,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 48,
+                "BUF-4": 48
+              }
+            }
+          ],
+          "machines": [
+            {
+              "entity": 1,
+              "role": "refinery-1",
+              "recipe": "advanced-oil-processing",
+              "products": 180,
+              "productsPerMinute": 12,
+              "productsInLastMinutes": 180,
+              "statusSamples": {
+                "working": 900
+              },
+              "statusAtEnd": "working"
+            },
+            {
+              "entity": 2,
+              "role": "refinery-2",
+              "recipe": "advanced-oil-processing",
+              "products": 180,
+              "productsPerMinute": 12,
+              "productsInLastMinutes": 180,
+              "statusSamples": {
+                "working": 900
+              },
+              "statusAtEnd": "working"
+            },
+            {
+              "entity": 3,
+              "role": "refinery-3",
+              "recipe": "advanced-oil-processing",
+              "products": 180,
+              "productsPerMinute": 12,
+              "productsInLastMinutes": 180,
+              "statusSamples": {
+                "working": 900
+              },
+              "statusAtEnd": "working"
+            },
+            {
+              "entity": 4,
+              "role": "heavy-cracking",
+              "recipe": "heavy-oil-cracking",
+              "products": 338,
+              "productsPerMinute": 22.533333333333335,
+              "productsInLastMinutes": 338,
+              "statusSamples": {
+                "fluid_ingredient_shortage": 226,
+                "working": 674
+              },
+              "statusAtEnd": "fluid_ingredient_shortage"
+            },
+            {
+              "entity": 5,
+              "role": "light-cracking-1",
+              "recipe": "light-oil-cracking",
+              "products": 410,
+              "productsPerMinute": 27.333333333333332,
+              "productsInLastMinutes": 410,
+              "statusSamples": {
+                "working": 821,
+                "fluid_ingredient_shortage": 79
+              },
+              "statusAtEnd": "working"
+            },
+            {
+              "entity": 6,
+              "role": "light-cracking-2",
+              "recipe": "light-oil-cracking",
+              "products": 381,
+              "productsPerMinute": 25.4,
+              "productsInLastMinutes": 381,
+              "statusSamples": {
+                "working": 764,
+                "fluid_ingredient_shortage": 136
+              },
+              "statusAtEnd": "working"
+            },
+            {
+              "entity": 7,
+              "role": "light-cracking-3",
+              "recipe": "light-oil-cracking",
+              "products": 356,
+              "productsPerMinute": 23.733333333333334,
+              "productsInLastMinutes": 356,
+              "statusSamples": {
+                "working": 712,
+                "fluid_ingredient_shortage": 188
+              },
+              "statusAtEnd": "working"
+            },
+            {
+              "entity": 8,
+              "role": "crude-barrels",
+              "recipe": "empty-crude-oil-barrel",
+              "products": 1080,
+              "productsPerMinute": 72,
+              "productsInLastMinutes": 1080,
+              "statusSamples": {
+                "item_ingredient_shortage": 720,
+                "working": 180
+              },
+              "statusAtEnd": "item_ingredient_shortage"
+            },
+            {
+              "entity": 9,
+              "role": "water-barrels",
+              "recipe": "empty-water-barrel",
+              "products": 1431,
+              "productsPerMinute": 95.4,
+              "productsInLastMinutes": 1431,
+              "statusSamples": {
+                "working": 207,
+                "item_ingredient_shortage": 693
+              },
+              "statusAtEnd": "item_ingredient_shortage"
+            }
+          ],
+          "mixedSeconds": 0,
+          "mixedDetail": {},
+          "foreign": {}
+        },
+        {
+          "name": "exit blocked",
+          "minutes": 10,
+          "measuredFromMinute": 5,
+          "measuredMinutes": 5,
+          "feed": {
+            "IN-1": 72,
+            "IN-2": 95.4
+          },
+          "draw": {
+            "OUT-1": "none",
+            "BUF-1": "all",
+            "BUF-2": "all",
+            "BUF-3": "all",
+            "BUF-4": "all"
+          },
+          "fedPerMinute": {
+            "IN-1": {
+              "phase": 12.7,
+              "measured": 0
+            },
+            "IN-2": {
+              "phase": 15.9,
+              "measured": 0
+            }
+          },
+          "drawnPerMinute": {
+            "OUT-1": {
+              "phase": 0,
+              "measured": 0
+            },
+            "BUF-1": {
+              "phase": 6,
+              "measured": 0
+            },
+            "BUF-2": {
+              "phase": 6,
+              "measured": 0
+            },
+            "BUF-3": {
+              "phase": 7.6,
+              "measured": 0
+            },
+            "BUF-4": {
+              "phase": 7.5,
+              "measured": 0
+            }
+          },
+          "consumedPerMinute": {
+            "IN-1": 0,
+            "IN-2": 0
+          },
+          "perMinute": [
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 96
+              },
+              "drawn": {
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 48,
+                "BUF-4": 47
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 55,
+                "IN-2": 63
+              },
+              "drawn": {
+                "BUF-1": 24,
+                "BUF-2": 24,
+                "BUF-3": 28,
+                "BUF-4": 28
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 0,
+                "IN-2": 0
+              },
+              "drawn": {
+                "BUF-1": 0,
+                "BUF-2": 0,
+                "BUF-3": 0,
+                "BUF-4": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 0,
+                "IN-2": 0
+              },
+              "drawn": {
+                "BUF-1": 0,
+                "BUF-2": 0,
+                "BUF-3": 0,
+                "BUF-4": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 0,
+                "IN-2": 0
+              },
+              "drawn": {
+                "BUF-1": 0,
+                "BUF-2": 0,
+                "BUF-3": 0,
+                "BUF-4": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 0,
+                "IN-2": 0
+              },
+              "drawn": {
+                "BUF-1": 0,
+                "BUF-2": 0,
+                "BUF-3": 0,
+                "BUF-4": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 0,
+                "IN-2": 0
+              },
+              "drawn": {
+                "BUF-1": 0,
+                "BUF-2": 0,
+                "BUF-3": 0,
+                "BUF-4": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 0,
+                "IN-2": 0
+              },
+              "drawn": {
+                "BUF-1": 0,
+                "BUF-2": 0,
+                "BUF-3": 0,
+                "BUF-4": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 0,
+                "IN-2": 0
+              },
+              "drawn": {
+                "BUF-1": 0,
+                "BUF-2": 0,
+                "BUF-3": 0,
+                "BUF-4": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 0,
+                "IN-2": 0
+              },
+              "drawn": {
+                "BUF-1": 0,
+                "BUF-2": 0,
+                "BUF-3": 0,
+                "BUF-4": 0
+              }
+            }
+          ],
+          "machines": [
+            {
+              "entity": 1,
+              "role": "refinery-1",
+              "recipe": "advanced-oil-processing",
+              "products": 11,
+              "productsPerMinute": 1.1,
+              "productsInLastMinutes": 0,
+              "statusSamples": {
+                "working": 59,
+                "full_output": 541
+              },
+              "statusAtEnd": "full_output"
+            },
+            {
+              "entity": 2,
+              "role": "refinery-2",
+              "recipe": "advanced-oil-processing",
+              "products": 11,
+              "productsPerMinute": 1.1,
+              "productsInLastMinutes": 0,
+              "statusSamples": {
+                "working": 57,
+                "full_output": 543
+              },
+              "statusAtEnd": "full_output"
+            },
+            {
+              "entity": 3,
+              "role": "refinery-3",
+              "recipe": "advanced-oil-processing",
+              "products": 12,
+              "productsPerMinute": 1.2,
+              "productsInLastMinutes": 0,
+              "statusSamples": {
+                "working": 61,
+                "full_output": 539
+              },
+              "statusAtEnd": "full_output"
+            },
+            {
+              "entity": 4,
+              "role": "heavy-cracking",
+              "recipe": "heavy-oil-cracking",
+              "products": 22,
+              "productsPerMinute": 2.2,
+              "productsInLastMinutes": 0,
+              "statusSamples": {
+                "working": 44,
+                "fluid_ingredient_shortage": 556
+              },
+              "statusAtEnd": "fluid_ingredient_shortage"
+            },
+            {
+              "entity": 5,
+              "role": "light-cracking-1",
+              "recipe": "light-oil-cracking",
+              "products": 28,
+              "productsPerMinute": 2.8,
+              "productsInLastMinutes": 0,
+              "statusSamples": {
+                "working": 54,
+                "fluid_ingredient_shortage": 4,
+                "full_output": 542
+              },
+              "statusAtEnd": "full_output"
+            },
+            {
+              "entity": 6,
+              "role": "light-cracking-2",
+              "recipe": "light-oil-cracking",
+              "products": 25,
+              "productsPerMinute": 2.5,
+              "productsInLastMinutes": 0,
+              "statusSamples": {
+                "working": 49,
+                "fluid_ingredient_shortage": 7,
+                "full_output": 544
+              },
+              "statusAtEnd": "full_output"
+            },
+            {
+              "entity": 7,
+              "role": "light-cracking-3",
+              "recipe": "light-oil-cracking",
+              "products": 23,
+              "productsPerMinute": 2.3,
+              "productsInLastMinutes": 0,
+              "statusSamples": {
+                "working": 45,
+                "fluid_ingredient_shortage": 10,
+                "full_output": 545
+              },
+              "statusAtEnd": "full_output"
+            },
+            {
+              "entity": 8,
+              "role": "crude-barrels",
+              "recipe": "empty-crude-oil-barrel",
+              "products": 120,
+              "productsPerMinute": 12,
+              "productsInLastMinutes": 0,
+              "statusSamples": {
+                "item_ingredient_shortage": 79,
+                "working": 20,
+                "full_output": 501
+              },
+              "statusAtEnd": "full_output"
+            },
+            {
+              "entity": 9,
+              "role": "water-barrels",
+              "recipe": "empty-water-barrel",
+              "products": 151,
+              "productsPerMinute": 15.1,
+              "productsInLastMinutes": 0,
+              "statusSamples": {
+                "working": 22,
+                "item_ingredient_shortage": 72,
+                "full_output": 506
+              },
+              "statusAtEnd": "full_output"
+            }
+          ],
+          "mixedSeconds": 0,
+          "mixedDetail": {},
+          "foreign": {},
+          "tailFed_IN-1": 0,
+          "tailFed_IN-2": 0
+        },
+        {
+          "name": "release",
+          "minutes": 10,
+          "measuredFromMinute": 3,
+          "measuredMinutes": 7,
+          "feed": {
+            "IN-1": 72,
+            "IN-2": 95.4
+          },
+          "draw": {
+            "OUT-1": "all",
+            "BUF-1": "all",
+            "BUF-2": "all",
+            "BUF-3": "all",
+            "BUF-4": "all"
+          },
+          "fedPerMinute": {
+            "IN-1": {
+              "phase": 72,
+              "measured": 72
+            },
+            "IN-2": {
+              "phase": 95.3,
+              "measured": 95.42857142857143
+            }
+          },
+          "drawnPerMinute": {
+            "OUT-1": {
+              "phase": 3849.167363524437,
+              "measured": 3511.0539315428055
+            },
+            "BUF-1": {
+              "phase": 36,
+              "measured": 36
+            },
+            "BUF-2": {
+              "phase": 36,
+              "measured": 36
+            },
+            "BUF-3": {
+              "phase": 47.6,
+              "measured": 47.714285714285715
+            },
+            "BUF-4": {
+              "phase": 47.7,
+              "measured": 47.714285714285715
+            }
+          },
+          "consumedPerMinute": {
+            "IN-1": 0,
+            "IN-2": 0
+          },
+          "perMinute": [
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 94
+              },
+              "drawn": {
+                "OUT-1": 6909.446322441101,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 47,
+                "BUF-4": 47
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 97
+              },
+              "drawn": {
+                "OUT-1": 3486.898066878319,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 48,
+                "BUF-4": 49
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 94
+              },
+              "drawn": {
+                "OUT-1": 3517.951725125313,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 47,
+                "BUF-4": 47
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 96
+              },
+              "drawn": {
+                "OUT-1": 3518.319167494774,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 48,
+                "BUF-4": 48
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 95
+              },
+              "drawn": {
+                "OUT-1": 3516.9696390628815,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 48,
+                "BUF-4": 47
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 96
+              },
+              "drawn": {
+                "OUT-1": 3484.8615416884422,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 48,
+                "BUF-4": 48
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 95
+              },
+              "drawn": {
+                "OUT-1": 3536.1216456890106,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 47,
+                "BUF-4": 48
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 96
+              },
+              "drawn": {
+                "OUT-1": 3499.842544555664,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 48,
+                "BUF-4": 48
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 95
+              },
+              "drawn": {
+                "OUT-1": 3520.1148923039436,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 48,
+                "BUF-4": 47
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 95
+              },
+              "drawn": {
+                "OUT-1": 3501.148090004921,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 47,
+                "BUF-4": 48
+              }
+            }
+          ],
+          "machines": [
+            {
+              "entity": 1,
+              "role": "refinery-1",
+              "recipe": "advanced-oil-processing",
+              "products": 120,
+              "productsPerMinute": 12,
+              "productsInLastMinutes": 120,
+              "statusSamples": {
+                "working": 600
+              },
+              "statusAtEnd": "working"
+            },
+            {
+              "entity": 2,
+              "role": "refinery-2",
+              "recipe": "advanced-oil-processing",
+              "products": 120,
+              "productsPerMinute": 12,
+              "productsInLastMinutes": 120,
+              "statusSamples": {
+                "working": 600
+              },
+              "statusAtEnd": "working"
+            },
+            {
+              "entity": 3,
+              "role": "refinery-3",
+              "recipe": "advanced-oil-processing",
+              "products": 120,
+              "productsPerMinute": 12,
+              "productsInLastMinutes": 120,
+              "statusSamples": {
+                "working": 600
+              },
+              "statusAtEnd": "working"
+            },
+            {
+              "entity": 4,
+              "role": "heavy-cracking",
+              "recipe": "heavy-oil-cracking",
+              "products": 225,
+              "productsPerMinute": 22.5,
+              "productsInLastMinutes": 225,
+              "statusSamples": {
+                "working": 450,
+                "fluid_ingredient_shortage": 150
+              },
+              "statusAtEnd": "fluid_ingredient_shortage"
+            },
+            {
+              "entity": 5,
+              "role": "light-cracking-1",
+              "recipe": "light-oil-cracking",
+              "products": 273,
+              "productsPerMinute": 27.3,
+              "productsInLastMinutes": 273,
+              "statusSamples": {
+                "working": 546,
+                "fluid_ingredient_shortage": 54
+              },
+              "statusAtEnd": "fluid_ingredient_shortage"
+            },
+            {
+              "entity": 6,
+              "role": "light-cracking-2",
+              "recipe": "light-oil-cracking",
+              "products": 254,
+              "productsPerMinute": 25.4,
+              "productsInLastMinutes": 254,
+              "statusSamples": {
+                "working": 508,
+                "fluid_ingredient_shortage": 92
+              },
+              "statusAtEnd": "fluid_ingredient_shortage"
+            },
+            {
+              "entity": 7,
+              "role": "light-cracking-3",
+              "recipe": "light-oil-cracking",
+              "products": 237,
+              "productsPerMinute": 23.7,
+              "productsInLastMinutes": 237,
+              "statusSamples": {
+                "working": 474,
+                "fluid_ingredient_shortage": 126
+              },
+              "statusAtEnd": "fluid_ingredient_shortage"
+            },
+            {
+              "entity": 8,
+              "role": "crude-barrels",
+              "recipe": "empty-crude-oil-barrel",
+              "products": 720,
+              "productsPerMinute": 72,
+              "productsInLastMinutes": 720,
+              "statusSamples": {
+                "item_ingredient_shortage": 120,
+                "working": 120,
+                "full_output": 360
+              },
+              "statusAtEnd": "full_output"
+            },
+            {
+              "entity": 9,
+              "role": "water-barrels",
+              "recipe": "empty-water-barrel",
+              "products": 953,
+              "productsPerMinute": 95.3,
+              "productsInLastMinutes": 953,
+              "statusSamples": {
+                "item_ingredient_shortage": 159,
+                "working": 131,
+                "full_output": 310
+              },
+              "statusAtEnd": "full_output"
+            }
+          ],
+          "mixedSeconds": 0,
+          "mixedDetail": {},
+          "foreign": {},
+          "recovery": {
+            "OUT-1": {
+              "target": 3510,
+              "share": 0.95,
+              "secondsToReach": 60
+            }
+          }
+        }
+      ],
+      "routeEvidence": [
+        {
+          "label": "crude barrel belt -> crude barrel assembler",
+          "inserter": 11,
+          "pickup": {
+            "y": 4.5,
+            "x": -11.5
+          },
+          "drop": {
+            "y": 4.5,
+            "x": -9.30078125
+          }
+        },
+        {
+          "label": "crude barrel assembler -> empty barrel chest 1",
+          "inserter": 13,
+          "pickup": {
+            "y": 3.5,
+            "x": -9.5
+          },
+          "drop": {
+            "y": 3.5,
+            "x": -11.69921875
+          }
+        },
+        {
+          "label": "crude barrel assembler -> empty barrel chest 2",
+          "inserter": 15,
+          "pickup": {
+            "y": 5.5,
+            "x": -9.5
+          },
+          "drop": {
+            "y": 5.5,
+            "x": -11.69921875
+          }
+        },
+        {
+          "label": "water barrel belt -> water barrel assembler",
+          "inserter": 17,
+          "pickup": {
+            "y": 1.5,
+            "x": -11.5
+          },
+          "drop": {
+            "y": 1.5,
+            "x": -9.30078125
+          }
+        },
+        {
+          "label": "water barrel assembler -> empty barrel chest 1",
+          "inserter": 19,
+          "pickup": {
+            "y": 0.5,
+            "x": -9.5
+          },
+          "drop": {
+            "y": 0.5,
+            "x": -11.69921875
+          }
+        },
+        {
+          "label": "water barrel assembler -> empty barrel chest 2",
+          "inserter": 21,
+          "pickup": {
+            "y": 2.5,
+            "x": -9.5
+          },
+          "drop": {
+            "y": 2.5,
+            "x": -11.69921875
+          }
+        }
+      ],
+      "surface": {
+        "name": "vulcanus",
+        "pressure": 4000,
+        "gravity": 40
+      },
+      "blueprintEntityCount": 130,
+      "fixtureEntityCount": 3,
+      "footprint": {
+        "bounds": {
+          "left": 0,
+          "top": 0,
+          "right": 25,
+          "bottom": 13
+        },
+        "width": 25,
+        "height": 13,
+        "area": 325,
+        "includes": "all entities, panels, substations, belts, pipes, underground pipes and the empty-barrel chests; external supply excluded",
+        "counts": {
+          "assembling-machine-3": 2,
+          "chemical-plant": 4,
+          "display-panel": 5,
+          "fast-inserter": 6,
+          "fast-transport-belt": 2,
+          "oil-refinery": 3,
+          "passive-provider-chest": 4,
+          "pipe": 74,
+          "pipe-to-ground": 28,
+          "substation": 2
+        },
+        "entities": 130
+      },
+      "technologyClosure": [
+        "steam-power",
+        "electronics",
+        "automation-science-pack",
+        "automation",
+        "steel-processing",
+        "logistic-science-pack",
+        "automation-2",
+        "engine",
+        "fluid-handling",
+        "oil-gathering",
+        "oil-processing",
+        "plastics",
+        "advanced-circuit",
+        "modules",
+        "speed-module",
+        "productivity-module",
+        "advanced-material-processing",
+        "sulfur-processing",
+        "chemical-science-pack",
+        "advanced-material-processing-2",
+        "logistics",
+        "logistics-2",
+        "railway",
+        "production-science-pack",
+        "advanced-oil-processing",
+        "lubricant",
+        "electric-engine",
+        "automation-3",
+        "fast-inserter",
+        "battery",
+        "robotics",
+        "construction-robotics",
+        "circuit-network",
+        "electric-energy-distribution-1",
+        "electric-energy-distribution-2"
+      ],
+      "elapsedSeconds": {
+        "create": 15.813,
+        "benchmark": 119.437
+      },
+      "activeWallSeconds": 105.146,
+      "updatesPerSecond": 1712
+    },
+    "crude-oil-barrel withheld": {
+      "schema": 1,
+      "passed": true,
+      "failures": {},
+      "checks": [
+        {
+          "name": "surface is the Vulcanus planet with its own surface properties",
+          "passed": true,
+          "detail": {
+            "pressure": 4000,
+            "gravity": 40
+          }
+        },
+        {
+          "name": "every ghost lies where the placement under test expects it",
+          "passed": true,
+          "detail": {}
+        },
+        {
+          "name": "display panel visible #124",
+          "passed": true
+        },
+        {
+          "name": "display panel visible #125",
+          "passed": true
+        },
+        {
+          "name": "display panel visible #126",
+          "passed": true
+        },
+        {
+          "name": "display panel visible #127",
+          "passed": true
+        },
+        {
+          "name": "display panel visible #130",
+          "passed": true
+        },
+        {
+          "name": "every entity imported at its exact position, direction, mirroring and type",
+          "passed": true,
+          "detail": {
+            "entities": 130
+          }
+        },
+        {
+          "name": "no entity beyond the blueprint",
+          "passed": true,
+          "detail": {
+            "found": 130
+          }
+        },
+        {
+          "name": "recipe preserved #1 advanced-oil-processing",
+          "passed": true
+        },
+        {
+          "name": "recipe enabled by the researched closure alone advanced-oil-processing",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe ingredients match the pin advanced-oil-processing",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe products match the pin advanced-oil-processing",
+          "passed": true
+        },
+        {
+          "name": "recipe time matches the pin advanced-oil-processing",
+          "passed": true
+        },
+        {
+          "name": "cold machine and no modules #1",
+          "passed": true
+        },
+        {
+          "name": "crafting speed matches the pin #1",
+          "passed": true,
+          "detail": {
+            "speed": 1
+          }
+        },
+        {
+          "name": "recipe preserved #2 advanced-oil-processing",
+          "passed": true
+        },
+        {
+          "name": "recipe enabled by the researched closure alone advanced-oil-processing",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe ingredients match the pin advanced-oil-processing",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe products match the pin advanced-oil-processing",
+          "passed": true
+        },
+        {
+          "name": "recipe time matches the pin advanced-oil-processing",
+          "passed": true
+        },
+        {
+          "name": "cold machine and no modules #2",
+          "passed": true
+        },
+        {
+          "name": "crafting speed matches the pin #2",
+          "passed": true,
+          "detail": {
+            "speed": 1
+          }
+        },
+        {
+          "name": "recipe preserved #3 advanced-oil-processing",
+          "passed": true
+        },
+        {
+          "name": "recipe enabled by the researched closure alone advanced-oil-processing",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe ingredients match the pin advanced-oil-processing",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe products match the pin advanced-oil-processing",
+          "passed": true
+        },
+        {
+          "name": "recipe time matches the pin advanced-oil-processing",
+          "passed": true
+        },
+        {
+          "name": "cold machine and no modules #3",
+          "passed": true
+        },
+        {
+          "name": "crafting speed matches the pin #3",
+          "passed": true,
+          "detail": {
+            "speed": 1
+          }
+        },
+        {
+          "name": "recipe preserved #4 heavy-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "recipe enabled by the researched closure alone heavy-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe ingredients match the pin heavy-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe products match the pin heavy-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "recipe time matches the pin heavy-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "cold machine and no modules #4",
+          "passed": true
+        },
+        {
+          "name": "crafting speed matches the pin #4",
+          "passed": true,
+          "detail": {
+            "speed": 1
+          }
+        },
+        {
+          "name": "recipe preserved #5 light-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "recipe enabled by the researched closure alone light-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe ingredients match the pin light-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe products match the pin light-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "recipe time matches the pin light-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "cold machine and no modules #5",
+          "passed": true
+        },
+        {
+          "name": "crafting speed matches the pin #5",
+          "passed": true,
+          "detail": {
+            "speed": 1
+          }
+        },
+        {
+          "name": "recipe preserved #6 light-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "recipe enabled by the researched closure alone light-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe ingredients match the pin light-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe products match the pin light-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "recipe time matches the pin light-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "cold machine and no modules #6",
+          "passed": true
+        },
+        {
+          "name": "crafting speed matches the pin #6",
+          "passed": true,
+          "detail": {
+            "speed": 1
+          }
+        },
+        {
+          "name": "recipe preserved #7 light-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "recipe enabled by the researched closure alone light-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe ingredients match the pin light-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe products match the pin light-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "recipe time matches the pin light-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "cold machine and no modules #7",
+          "passed": true
+        },
+        {
+          "name": "crafting speed matches the pin #7",
+          "passed": true,
+          "detail": {
+            "speed": 1
+          }
+        },
+        {
+          "name": "recipe preserved #8 empty-crude-oil-barrel",
+          "passed": true
+        },
+        {
+          "name": "recipe enabled by the researched closure alone empty-crude-oil-barrel",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe ingredients match the pin empty-crude-oil-barrel",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe products match the pin empty-crude-oil-barrel",
+          "passed": true
+        },
+        {
+          "name": "recipe time matches the pin empty-crude-oil-barrel",
+          "passed": true
+        },
+        {
+          "name": "cold machine and no modules #8",
+          "passed": true
+        },
+        {
+          "name": "crafting speed matches the pin #8",
+          "passed": true,
+          "detail": {
+            "speed": 1.25
+          }
+        },
+        {
+          "name": "recipe preserved #9 empty-water-barrel",
+          "passed": true
+        },
+        {
+          "name": "recipe enabled by the researched closure alone empty-water-barrel",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe ingredients match the pin empty-water-barrel",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe products match the pin empty-water-barrel",
+          "passed": true
+        },
+        {
+          "name": "recipe time matches the pin empty-water-barrel",
+          "passed": true
+        },
+        {
+          "name": "cold machine and no modules #9",
+          "passed": true
+        },
+        {
+          "name": "crafting speed matches the pin #9",
+          "passed": true,
+          "detail": {
+            "speed": 1.25
+          }
+        },
+        {
+          "name": "inserter capacity bonus is zero for this force",
+          "passed": true
+        },
+        {
+          "name": "crude barrel belt -> crude barrel assembler",
+          "passed": true
+        },
+        {
+          "name": "crude barrel assembler -> empty barrel chest 1",
+          "passed": true
+        },
+        {
+          "name": "crude barrel assembler -> empty barrel chest 2",
+          "passed": true
+        },
+        {
+          "name": "water barrel belt -> water barrel assembler",
+          "passed": true
+        },
+        {
+          "name": "water barrel assembler -> empty barrel chest 1",
+          "passed": true
+        },
+        {
+          "name": "water barrel assembler -> empty barrel chest 2",
+          "passed": true
+        },
+        {
+          "name": "every machine fluid box has exactly the connection tiles of the static model",
+          "passed": true,
+          "detail": {}
+        },
+        {
+          "name": "clear approach IN-1",
+          "passed": true
+        },
+        {
+          "name": "clear approach IN-2",
+          "passed": true
+        },
+        {
+          "name": "clear approach OUT-1",
+          "passed": true
+        },
+        {
+          "name": "all machines and arms have actual native power connections on the one network of the power connection",
+          "passed": true,
+          "detail": {}
+        },
+        {
+          "name": "the substations form one copper network",
+          "passed": true
+        },
+        {
+          "name": "the pipes, undergrounds and machine boxes form exactly the static fluid networks, one fluid each",
+          "passed": true,
+          "detail": {}
+        },
+        {
+          "name": "every outside fixture pipe joins the segment of its entrance or exit pipe",
+          "passed": true
+        },
+        {
+          "name": "every fluid connection the game made is one of the static model, and none is missing",
+          "passed": true,
+          "detail": {
+            "connections": 128,
+            "missing": {},
+            "extra": {}
+          }
+        },
+        {
+          "name": "only the entrance and exit pipes connect to anything outside the blueprint",
+          "passed": true,
+          "detail": {}
+        },
+        {
+          "name": "no pipe opening faces a machine port the recipe does not use",
+          "passed": true,
+          "detail": {
+            "unusedPortTiles": 2,
+            "facing": {}
+          }
+        },
+        {
+          "name": "crude-oil-barrel withheld: OUT-1 at most 0 per minute",
+          "passed": true,
+          "detail": {
+            "measured": 0,
+            "ceiling": 0
+          }
+        },
+        {
+          "name": "crude-oil-barrel withheld: no pipe, underground or machine ever held a fluid other than its network's",
+          "passed": true,
+          "detail": {}
+        },
+        {
+          "name": "crude-oil-barrel withheld: no exit ever held anything but its own product",
+          "passed": true,
+          "detail": {}
+        },
+        {
+          "name": "crude-oil-barrel supplied: OUT-1 at least 3334.5 per minute",
+          "passed": true,
+          "detail": {
+            "measured": 3511.65744754076,
+            "floor": 3334.5
+          }
+        },
+        {
+          "name": "crude-oil-barrel supplied: no pipe, underground or machine ever held a fluid other than its network's",
+          "passed": true,
+          "detail": {}
+        },
+        {
+          "name": "crude-oil-barrel supplied: no exit ever held anything but its own product",
+          "passed": true,
+          "detail": {}
+        },
+        {
+          "name": "crude-oil-barrel supplied: OUT-1 back to 95% of 3510 within 300 s",
+          "passed": true,
+          "detail": {
+            "seconds": 95
+          }
+        }
+      ],
+      "gameVersion": "2.1.25",
+      "activeMods": {
+        "base": "2.1.25",
+        "elevated-rails": "2.1.25",
+        "quality": "2.1.25",
+        "recycler": "2.1.25",
+        "space-age": "2.1.25"
+      },
+      "blueprintSha256": "9afa32b2c0f23daa7c221444dd601c22835069b9742a8685a35fefdb418de53c",
+      "prototypeSha256": "a8a722dd54abc37387d0f12b4f11ca1ded402526d1675e2c3d6443c9d8572810",
+      "configurationSha256": "0de241bb6e5973ee5c182efe41d4cfbc2d3327fe22218677eee18756f5d55ce9",
+      "nativeControlSha256": "fb18dbe92dba65eab16628fdbf5c25ba4fcfa8591dd4c7382407bea71399795f",
+      "actualTicks": 126000,
+      "scenario": {
+        "name": "crude-oil-barrel withheld",
+        "description": "cold start; crude-oil-barrel withheld for 20 minutes (the other entrance at its panel figure), then supplied"
+      },
+      "protocol": {
+        "seed": 21025,
+        "externalPowerWatts": 10000000,
+        "surface": "vulcanus (game.planets.vulcanus.create_surface, ground set to volcanic-ash-flats, all natural entities removed)",
+        "research": "exactly manifest.technologyClosure, nothing else; inserter capacity bonus zero",
+        "feed": "belts: items put on the entrance belt (generous: both lanes kept full; throttled: a credit of perMinute/3600 per tick, capped at 8, one item per credit on alternating lanes); pipes: fluid put into one outside pipe (generous: kept full; throttled: perMinute/3600 per tick plus the refused carry, capped at one second)",
+        "draw": "belt exits: everything on the exit tile removed every four ticks, or a per-minute credit; pipe exits: fluid removed from one outside pipe every tick (all, or perMinute/3600 plus the unmet carry, capped at one second)"
+      },
+      "phases": [
+        {
+          "name": "crude-oil-barrel withheld",
+          "minutes": 20,
+          "measuredFromMinute": 0,
+          "measuredMinutes": 20,
+          "feed": {
+            "IN-1": "none",
+            "IN-2": 95.4
+          },
+          "draw": {
+            "OUT-1": "all",
+            "BUF-1": "all",
+            "BUF-2": "all",
+            "BUF-3": "all",
+            "BUF-4": "all"
+          },
+          "fedPerMinute": {
+            "IN-1": {
+              "phase": 0,
+              "measured": 0
+            },
+            "IN-2": {
+              "phase": 4.75,
+              "measured": 4.75
+            }
+          },
+          "drawnPerMinute": {
+            "OUT-1": {
+              "phase": 0,
+              "measured": 0
+            },
+            "BUF-1": {
+              "phase": 0,
+              "measured": 0
+            },
+            "BUF-2": {
+              "phase": 0,
+              "measured": 0
+            },
+            "BUF-3": {
+              "phase": 2.15,
+              "measured": 2.15
+            },
+            "BUF-4": {
+              "phase": 2.2,
+              "measured": 2.2
+            }
+          },
+          "consumedPerMinute": {
+            "IN-1": 0,
+            "IN-2": 0
+          },
+          "perMinute": [
+            {
+              "fed": {
+                "IN-2": 95
+              },
+              "drawn": {
+                "OUT-1": 0,
+                "BUF-1": 0,
+                "BUF-2": 0,
+                "BUF-3": 43,
+                "BUF-4": 44
+              }
+            },
+            {
+              "fed": {
+                "IN-2": 0
+              },
+              "drawn": {
+                "OUT-1": 0,
+                "BUF-1": 0,
+                "BUF-2": 0,
+                "BUF-3": 0,
+                "BUF-4": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-2": 0
+              },
+              "drawn": {
+                "OUT-1": 0,
+                "BUF-1": 0,
+                "BUF-2": 0,
+                "BUF-3": 0,
+                "BUF-4": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-2": 0
+              },
+              "drawn": {
+                "OUT-1": 0,
+                "BUF-1": 0,
+                "BUF-2": 0,
+                "BUF-3": 0,
+                "BUF-4": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-2": 0
+              },
+              "drawn": {
+                "OUT-1": 0,
+                "BUF-1": 0,
+                "BUF-2": 0,
+                "BUF-3": 0,
+                "BUF-4": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-2": 0
+              },
+              "drawn": {
+                "OUT-1": 0,
+                "BUF-1": 0,
+                "BUF-2": 0,
+                "BUF-3": 0,
+                "BUF-4": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-2": 0
+              },
+              "drawn": {
+                "OUT-1": 0,
+                "BUF-1": 0,
+                "BUF-2": 0,
+                "BUF-3": 0,
+                "BUF-4": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-2": 0
+              },
+              "drawn": {
+                "OUT-1": 0,
+                "BUF-1": 0,
+                "BUF-2": 0,
+                "BUF-3": 0,
+                "BUF-4": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-2": 0
+              },
+              "drawn": {
+                "OUT-1": 0,
+                "BUF-1": 0,
+                "BUF-2": 0,
+                "BUF-3": 0,
+                "BUF-4": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-2": 0
+              },
+              "drawn": {
+                "OUT-1": 0,
+                "BUF-1": 0,
+                "BUF-2": 0,
+                "BUF-3": 0,
+                "BUF-4": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-2": 0
+              },
+              "drawn": {
+                "OUT-1": 0,
+                "BUF-1": 0,
+                "BUF-2": 0,
+                "BUF-3": 0,
+                "BUF-4": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-2": 0
+              },
+              "drawn": {
+                "OUT-1": 0,
+                "BUF-1": 0,
+                "BUF-2": 0,
+                "BUF-3": 0,
+                "BUF-4": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-2": 0
+              },
+              "drawn": {
+                "OUT-1": 0,
+                "BUF-1": 0,
+                "BUF-2": 0,
+                "BUF-3": 0,
+                "BUF-4": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-2": 0
+              },
+              "drawn": {
+                "OUT-1": 0,
+                "BUF-1": 0,
+                "BUF-2": 0,
+                "BUF-3": 0,
+                "BUF-4": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-2": 0
+              },
+              "drawn": {
+                "OUT-1": 0,
+                "BUF-1": 0,
+                "BUF-2": 0,
+                "BUF-3": 0,
+                "BUF-4": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-2": 0
+              },
+              "drawn": {
+                "OUT-1": 0,
+                "BUF-1": 0,
+                "BUF-2": 0,
+                "BUF-3": 0,
+                "BUF-4": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-2": 0
+              },
+              "drawn": {
+                "OUT-1": 0,
+                "BUF-1": 0,
+                "BUF-2": 0,
+                "BUF-3": 0,
+                "BUF-4": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-2": 0
+              },
+              "drawn": {
+                "OUT-1": 0,
+                "BUF-1": 0,
+                "BUF-2": 0,
+                "BUF-3": 0,
+                "BUF-4": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-2": 0
+              },
+              "drawn": {
+                "OUT-1": 0,
+                "BUF-1": 0,
+                "BUF-2": 0,
+                "BUF-3": 0,
+                "BUF-4": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-2": 0
+              },
+              "drawn": {
+                "OUT-1": 0,
+                "BUF-1": 0,
+                "BUF-2": 0,
+                "BUF-3": 0,
+                "BUF-4": 0
+              }
+            }
+          ],
+          "machines": [
+            {
+              "entity": 1,
+              "role": "refinery-1",
+              "recipe": "advanced-oil-processing",
+              "products": 0,
+              "productsPerMinute": 0,
+              "productsInLastMinutes": 0,
+              "statusSamples": {
+                "fluid_ingredient_shortage": 1200
+              },
+              "statusAtEnd": "fluid_ingredient_shortage"
+            },
+            {
+              "entity": 2,
+              "role": "refinery-2",
+              "recipe": "advanced-oil-processing",
+              "products": 0,
+              "productsPerMinute": 0,
+              "productsInLastMinutes": 0,
+              "statusSamples": {
+                "fluid_ingredient_shortage": 1200
+              },
+              "statusAtEnd": "fluid_ingredient_shortage"
+            },
+            {
+              "entity": 3,
+              "role": "refinery-3",
+              "recipe": "advanced-oil-processing",
+              "products": 0,
+              "productsPerMinute": 0,
+              "productsInLastMinutes": 0,
+              "statusSamples": {
+                "fluid_ingredient_shortage": 1200
+              },
+              "statusAtEnd": "fluid_ingredient_shortage"
+            },
+            {
+              "entity": 4,
+              "role": "heavy-cracking",
+              "recipe": "heavy-oil-cracking",
+              "products": 0,
+              "productsPerMinute": 0,
+              "productsInLastMinutes": 0,
+              "statusSamples": {
+                "fluid_ingredient_shortage": 1200
+              },
+              "statusAtEnd": "fluid_ingredient_shortage"
+            },
+            {
+              "entity": 5,
+              "role": "light-cracking-1",
+              "recipe": "light-oil-cracking",
+              "products": 0,
+              "productsPerMinute": 0,
+              "productsInLastMinutes": 0,
+              "statusSamples": {
+                "fluid_ingredient_shortage": 1200
+              },
+              "statusAtEnd": "fluid_ingredient_shortage"
+            },
+            {
+              "entity": 6,
+              "role": "light-cracking-2",
+              "recipe": "light-oil-cracking",
+              "products": 0,
+              "productsPerMinute": 0,
+              "productsInLastMinutes": 0,
+              "statusSamples": {
+                "fluid_ingredient_shortage": 1200
+              },
+              "statusAtEnd": "fluid_ingredient_shortage"
+            },
+            {
+              "entity": 7,
+              "role": "light-cracking-3",
+              "recipe": "light-oil-cracking",
+              "products": 0,
+              "productsPerMinute": 0,
+              "productsInLastMinutes": 0,
+              "statusSamples": {
+                "fluid_ingredient_shortage": 1200
+              },
+              "statusAtEnd": "fluid_ingredient_shortage"
+            },
+            {
+              "entity": 8,
+              "role": "crude-barrels",
+              "recipe": "empty-crude-oil-barrel",
+              "products": 0,
+              "productsPerMinute": 0,
+              "productsInLastMinutes": 0,
+              "statusSamples": {
+                "item_ingredient_shortage": 1200
+              },
+              "statusAtEnd": "item_ingredient_shortage"
+            },
+            {
+              "entity": 9,
+              "role": "water-barrels",
+              "recipe": "empty-water-barrel",
+              "products": 87,
+              "productsPerMinute": 4.35,
+              "productsInLastMinutes": 87,
+              "statusSamples": {
+                "working": 13,
+                "item_ingredient_shortage": 42,
+                "full_output": 1145
+              },
+              "statusAtEnd": "full_output"
+            }
+          ],
+          "mixedSeconds": 0,
+          "mixedDetail": {},
+          "foreign": {}
+        },
+        {
+          "name": "crude-oil-barrel supplied",
+          "minutes": 15,
+          "measuredFromMinute": 5,
+          "measuredMinutes": 10,
+          "feed": {
+            "IN-1": 72,
+            "IN-2": 95.4
+          },
+          "draw": {
+            "OUT-1": "all",
+            "BUF-1": "all",
+            "BUF-2": "all",
+            "BUF-3": "all",
+            "BUF-4": "all"
+          },
+          "fedPerMinute": {
+            "IN-1": {
+              "phase": 72,
+              "measured": 72
+            },
+            "IN-2": {
+              "phase": 93.4,
+              "measured": 95.3
+            }
+          },
+          "drawnPerMinute": {
+            "OUT-1": {
+              "phase": 3429.5296119530994,
+              "measured": 3511.65744754076
+            },
+            "BUF-1": {
+              "phase": 35.93333333333333,
+              "measured": 36
+            },
+            "BUF-2": {
+              "phase": 36,
+              "measured": 36
+            },
+            "BUF-3": {
+              "phase": 46.666666666666664,
+              "measured": 47.6
+            },
+            "BUF-4": {
+              "phase": 46.666666666666664,
+              "measured": 47.7
+            }
+          },
+          "consumedPerMinute": {
+            "IN-1": 0,
+            "IN-2": 0
+          },
+          "perMinute": [
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 77
+              },
+              "drawn": {
+                "OUT-1": 2670.951226770878,
+                "BUF-1": 35,
+                "BUF-2": 36,
+                "BUF-3": 38,
+                "BUF-4": 38
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 89
+              },
+              "drawn": {
+                "OUT-1": 3376.7687611579895,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 45,
+                "BUF-4": 44
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 93
+              },
+              "drawn": {
+                "OUT-1": 3365.882457137108,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 46,
+                "BUF-4": 47
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 93
+              },
+              "drawn": {
+                "OUT-1": 3413.980760216713,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 47,
+                "BUF-4": 46
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 96
+              },
+              "drawn": {
+                "OUT-1": 3498.786498606205,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 48,
+                "BUF-4": 48
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 95
+              },
+              "drawn": {
+                "OUT-1": 3519.002625107765,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 47,
+                "BUF-4": 48
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 96
+              },
+              "drawn": {
+                "OUT-1": 3504.553782403469,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 48,
+                "BUF-4": 48
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 95
+              },
+              "drawn": {
+                "OUT-1": 3515.6891271471977,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 48,
+                "BUF-4": 47
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 95
+              },
+              "drawn": {
+                "OUT-1": 3503.5662631988525,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 47,
+                "BUF-4": 48
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 96
+              },
+              "drawn": {
+                "OUT-1": 3501.817368745804,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 48,
+                "BUF-4": 48
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 95
+              },
+              "drawn": {
+                "OUT-1": 3529.003876388073,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 48,
+                "BUF-4": 47
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 96
+              },
+              "drawn": {
+                "OUT-1": 3505.6039845347404,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 48,
+                "BUF-4": 48
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 95
+              },
+              "drawn": {
+                "OUT-1": 3500.784166455269,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 47,
+                "BUF-4": 48
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 95
+              },
+              "drawn": {
+                "OUT-1": 3518.629189968109,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 48,
+                "BUF-4": 47
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 95
+              },
+              "drawn": {
+                "OUT-1": 3517.9240914583206,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 47,
+                "BUF-4": 48
+              }
+            }
+          ],
+          "machines": [
+            {
+              "entity": 1,
+              "role": "refinery-1",
+              "recipe": "advanced-oil-processing",
+              "products": 179,
+              "productsPerMinute": 11.933333333333334,
+              "productsInLastMinutes": 179,
+              "statusSamples": {
+                "fluid_ingredient_shortage": 4,
+                "working": 896
+              },
+              "statusAtEnd": "working"
+            },
+            {
+              "entity": 2,
+              "role": "refinery-2",
+              "recipe": "advanced-oil-processing",
+              "products": 178,
+              "productsPerMinute": 11.866666666666667,
+              "productsInLastMinutes": 178,
+              "statusSamples": {
+                "fluid_ingredient_shortage": 7,
+                "working": 893
+              },
+              "statusAtEnd": "working"
+            },
+            {
+              "entity": 3,
+              "role": "refinery-3",
+              "recipe": "advanced-oil-processing",
+              "products": 172,
+              "productsPerMinute": 11.466666666666667,
+              "productsInLastMinutes": 172,
+              "statusSamples": {
+                "fluid_ingredient_shortage": 36,
+                "working": 864
+              },
+              "statusAtEnd": "working"
+            },
+            {
+              "entity": 4,
+              "role": "heavy-cracking",
+              "recipe": "heavy-oil-cracking",
+              "products": 329,
+              "productsPerMinute": 21.933333333333334,
+              "productsInLastMinutes": 329,
+              "statusSamples": {
+                "fluid_ingredient_shortage": 236,
+                "working": 664
+              },
+              "statusAtEnd": "working"
+            },
+            {
+              "entity": 5,
+              "role": "light-cracking-1",
+              "recipe": "light-oil-cracking",
+              "products": 400,
+              "productsPerMinute": 26.666666666666668,
+              "productsInLastMinutes": 400,
+              "statusSamples": {
+                "fluid_ingredient_shortage": 99,
+                "working": 801
+              },
+              "statusAtEnd": "working"
+            },
+            {
+              "entity": 6,
+              "role": "light-cracking-2",
+              "recipe": "light-oil-cracking",
+              "products": 372,
+              "productsPerMinute": 24.8,
+              "productsInLastMinutes": 372,
+              "statusSamples": {
+                "fluid_ingredient_shortage": 155,
+                "working": 745
+              },
+              "statusAtEnd": "fluid_ingredient_shortage"
+            },
+            {
+              "entity": 7,
+              "role": "light-cracking-3",
+              "recipe": "light-oil-cracking",
+              "products": 347,
+              "productsPerMinute": 23.133333333333333,
+              "productsInLastMinutes": 347,
+              "statusSamples": {
+                "fluid_ingredient_shortage": 205,
+                "working": 695
+              },
+              "statusAtEnd": "working"
+            },
+            {
+              "entity": 8,
+              "role": "crude-barrels",
+              "recipe": "empty-crude-oil-barrel",
+              "products": 1079,
+              "productsPerMinute": 71.93333333333334,
+              "productsInLastMinutes": 1079,
+              "statusSamples": {
+                "item_ingredient_shortage": 720,
+                "working": 180
+              },
+              "statusAtEnd": "item_ingredient_shortage"
+            },
+            {
+              "entity": 9,
+              "role": "water-barrels",
+              "recipe": "empty-water-barrel",
+              "products": 1400,
+              "productsPerMinute": 93.33333333333333,
+              "productsInLastMinutes": 1400,
+              "statusSamples": {
+                "full_output": 404,
+                "working": 322,
+                "item_ingredient_shortage": 174
+              },
+              "statusAtEnd": "working"
+            }
+          ],
+          "mixedSeconds": 0,
+          "mixedDetail": {},
+          "foreign": {},
+          "recovery": {
+            "OUT-1": {
+              "target": 3510,
+              "share": 0.95,
+              "secondsToReach": 95
+            }
+          }
+        }
+      ],
+      "routeEvidence": [
+        {
+          "label": "crude barrel belt -> crude barrel assembler",
+          "inserter": 11,
+          "pickup": {
+            "y": 4.5,
+            "x": -11.5
+          },
+          "drop": {
+            "y": 4.5,
+            "x": -9.30078125
+          }
+        },
+        {
+          "label": "crude barrel assembler -> empty barrel chest 1",
+          "inserter": 13,
+          "pickup": {
+            "y": 3.5,
+            "x": -9.5
+          },
+          "drop": {
+            "y": 3.5,
+            "x": -11.69921875
+          }
+        },
+        {
+          "label": "crude barrel assembler -> empty barrel chest 2",
+          "inserter": 15,
+          "pickup": {
+            "y": 5.5,
+            "x": -9.5
+          },
+          "drop": {
+            "y": 5.5,
+            "x": -11.69921875
+          }
+        },
+        {
+          "label": "water barrel belt -> water barrel assembler",
+          "inserter": 17,
+          "pickup": {
+            "y": 1.5,
+            "x": -11.5
+          },
+          "drop": {
+            "y": 1.5,
+            "x": -9.30078125
+          }
+        },
+        {
+          "label": "water barrel assembler -> empty barrel chest 1",
+          "inserter": 19,
+          "pickup": {
+            "y": 0.5,
+            "x": -9.5
+          },
+          "drop": {
+            "y": 0.5,
+            "x": -11.69921875
+          }
+        },
+        {
+          "label": "water barrel assembler -> empty barrel chest 2",
+          "inserter": 21,
+          "pickup": {
+            "y": 2.5,
+            "x": -9.5
+          },
+          "drop": {
+            "y": 2.5,
+            "x": -11.69921875
+          }
+        }
+      ],
+      "surface": {
+        "name": "vulcanus",
+        "pressure": 4000,
+        "gravity": 40
+      },
+      "blueprintEntityCount": 130,
+      "fixtureEntityCount": 3,
+      "footprint": {
+        "bounds": {
+          "left": 0,
+          "top": 0,
+          "right": 25,
+          "bottom": 13
+        },
+        "width": 25,
+        "height": 13,
+        "area": 325,
+        "includes": "all entities, panels, substations, belts, pipes, underground pipes and the empty-barrel chests; external supply excluded",
+        "counts": {
+          "assembling-machine-3": 2,
+          "chemical-plant": 4,
+          "display-panel": 5,
+          "fast-inserter": 6,
+          "fast-transport-belt": 2,
+          "oil-refinery": 3,
+          "passive-provider-chest": 4,
+          "pipe": 74,
+          "pipe-to-ground": 28,
+          "substation": 2
+        },
+        "entities": 130
+      },
+      "technologyClosure": [
+        "steam-power",
+        "electronics",
+        "automation-science-pack",
+        "automation",
+        "steel-processing",
+        "logistic-science-pack",
+        "automation-2",
+        "engine",
+        "fluid-handling",
+        "oil-gathering",
+        "oil-processing",
+        "plastics",
+        "advanced-circuit",
+        "modules",
+        "speed-module",
+        "productivity-module",
+        "advanced-material-processing",
+        "sulfur-processing",
+        "chemical-science-pack",
+        "advanced-material-processing-2",
+        "logistics",
+        "logistics-2",
+        "railway",
+        "production-science-pack",
+        "advanced-oil-processing",
+        "lubricant",
+        "electric-engine",
+        "automation-3",
+        "fast-inserter",
+        "battery",
+        "robotics",
+        "construction-robotics",
+        "circuit-network",
+        "electric-energy-distribution-1",
+        "electric-energy-distribution-2"
+      ],
+      "elapsedSeconds": {
+        "create": 18.157,
+        "benchmark": 99.561
+      },
+      "activeWallSeconds": 83.214,
+      "updatesPerSecond": 1514
+    },
+    "water-barrel withheld": {
+      "schema": 1,
+      "passed": true,
+      "failures": {},
+      "checks": [
+        {
+          "name": "surface is the Vulcanus planet with its own surface properties",
+          "passed": true,
+          "detail": {
+            "pressure": 4000,
+            "gravity": 40
+          }
+        },
+        {
+          "name": "every ghost lies where the placement under test expects it",
+          "passed": true,
+          "detail": {}
+        },
+        {
+          "name": "display panel visible #124",
+          "passed": true
+        },
+        {
+          "name": "display panel visible #125",
+          "passed": true
+        },
+        {
+          "name": "display panel visible #126",
+          "passed": true
+        },
+        {
+          "name": "display panel visible #127",
+          "passed": true
+        },
+        {
+          "name": "display panel visible #130",
+          "passed": true
+        },
+        {
+          "name": "every entity imported at its exact position, direction, mirroring and type",
+          "passed": true,
+          "detail": {
+            "entities": 130
+          }
+        },
+        {
+          "name": "no entity beyond the blueprint",
+          "passed": true,
+          "detail": {
+            "found": 130
+          }
+        },
+        {
+          "name": "recipe preserved #1 advanced-oil-processing",
+          "passed": true
+        },
+        {
+          "name": "recipe enabled by the researched closure alone advanced-oil-processing",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe ingredients match the pin advanced-oil-processing",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe products match the pin advanced-oil-processing",
+          "passed": true
+        },
+        {
+          "name": "recipe time matches the pin advanced-oil-processing",
+          "passed": true
+        },
+        {
+          "name": "cold machine and no modules #1",
+          "passed": true
+        },
+        {
+          "name": "crafting speed matches the pin #1",
+          "passed": true,
+          "detail": {
+            "speed": 1
+          }
+        },
+        {
+          "name": "recipe preserved #2 advanced-oil-processing",
+          "passed": true
+        },
+        {
+          "name": "recipe enabled by the researched closure alone advanced-oil-processing",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe ingredients match the pin advanced-oil-processing",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe products match the pin advanced-oil-processing",
+          "passed": true
+        },
+        {
+          "name": "recipe time matches the pin advanced-oil-processing",
+          "passed": true
+        },
+        {
+          "name": "cold machine and no modules #2",
+          "passed": true
+        },
+        {
+          "name": "crafting speed matches the pin #2",
+          "passed": true,
+          "detail": {
+            "speed": 1
+          }
+        },
+        {
+          "name": "recipe preserved #3 advanced-oil-processing",
+          "passed": true
+        },
+        {
+          "name": "recipe enabled by the researched closure alone advanced-oil-processing",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe ingredients match the pin advanced-oil-processing",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe products match the pin advanced-oil-processing",
+          "passed": true
+        },
+        {
+          "name": "recipe time matches the pin advanced-oil-processing",
+          "passed": true
+        },
+        {
+          "name": "cold machine and no modules #3",
+          "passed": true
+        },
+        {
+          "name": "crafting speed matches the pin #3",
+          "passed": true,
+          "detail": {
+            "speed": 1
+          }
+        },
+        {
+          "name": "recipe preserved #4 heavy-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "recipe enabled by the researched closure alone heavy-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe ingredients match the pin heavy-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe products match the pin heavy-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "recipe time matches the pin heavy-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "cold machine and no modules #4",
+          "passed": true
+        },
+        {
+          "name": "crafting speed matches the pin #4",
+          "passed": true,
+          "detail": {
+            "speed": 1
+          }
+        },
+        {
+          "name": "recipe preserved #5 light-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "recipe enabled by the researched closure alone light-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe ingredients match the pin light-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe products match the pin light-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "recipe time matches the pin light-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "cold machine and no modules #5",
+          "passed": true
+        },
+        {
+          "name": "crafting speed matches the pin #5",
+          "passed": true,
+          "detail": {
+            "speed": 1
+          }
+        },
+        {
+          "name": "recipe preserved #6 light-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "recipe enabled by the researched closure alone light-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe ingredients match the pin light-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe products match the pin light-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "recipe time matches the pin light-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "cold machine and no modules #6",
+          "passed": true
+        },
+        {
+          "name": "crafting speed matches the pin #6",
+          "passed": true,
+          "detail": {
+            "speed": 1
+          }
+        },
+        {
+          "name": "recipe preserved #7 light-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "recipe enabled by the researched closure alone light-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe ingredients match the pin light-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe products match the pin light-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "recipe time matches the pin light-oil-cracking",
+          "passed": true
+        },
+        {
+          "name": "cold machine and no modules #7",
+          "passed": true
+        },
+        {
+          "name": "crafting speed matches the pin #7",
+          "passed": true,
+          "detail": {
+            "speed": 1
+          }
+        },
+        {
+          "name": "recipe preserved #8 empty-crude-oil-barrel",
+          "passed": true
+        },
+        {
+          "name": "recipe enabled by the researched closure alone empty-crude-oil-barrel",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe ingredients match the pin empty-crude-oil-barrel",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe products match the pin empty-crude-oil-barrel",
+          "passed": true
+        },
+        {
+          "name": "recipe time matches the pin empty-crude-oil-barrel",
+          "passed": true
+        },
+        {
+          "name": "cold machine and no modules #8",
+          "passed": true
+        },
+        {
+          "name": "crafting speed matches the pin #8",
+          "passed": true,
+          "detail": {
+            "speed": 1.25
+          }
+        },
+        {
+          "name": "recipe preserved #9 empty-water-barrel",
+          "passed": true
+        },
+        {
+          "name": "recipe enabled by the researched closure alone empty-water-barrel",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe ingredients match the pin empty-water-barrel",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe products match the pin empty-water-barrel",
+          "passed": true
+        },
+        {
+          "name": "recipe time matches the pin empty-water-barrel",
+          "passed": true
+        },
+        {
+          "name": "cold machine and no modules #9",
+          "passed": true
+        },
+        {
+          "name": "crafting speed matches the pin #9",
+          "passed": true,
+          "detail": {
+            "speed": 1.25
+          }
+        },
+        {
+          "name": "inserter capacity bonus is zero for this force",
+          "passed": true
+        },
+        {
+          "name": "crude barrel belt -> crude barrel assembler",
+          "passed": true
+        },
+        {
+          "name": "crude barrel assembler -> empty barrel chest 1",
+          "passed": true
+        },
+        {
+          "name": "crude barrel assembler -> empty barrel chest 2",
+          "passed": true
+        },
+        {
+          "name": "water barrel belt -> water barrel assembler",
+          "passed": true
+        },
+        {
+          "name": "water barrel assembler -> empty barrel chest 1",
+          "passed": true
+        },
+        {
+          "name": "water barrel assembler -> empty barrel chest 2",
+          "passed": true
+        },
+        {
+          "name": "every machine fluid box has exactly the connection tiles of the static model",
+          "passed": true,
+          "detail": {}
+        },
+        {
+          "name": "clear approach IN-1",
+          "passed": true
+        },
+        {
+          "name": "clear approach IN-2",
+          "passed": true
+        },
+        {
+          "name": "clear approach OUT-1",
+          "passed": true
+        },
+        {
+          "name": "all machines and arms have actual native power connections on the one network of the power connection",
+          "passed": true,
+          "detail": {}
+        },
+        {
+          "name": "the substations form one copper network",
+          "passed": true
+        },
+        {
+          "name": "the pipes, undergrounds and machine boxes form exactly the static fluid networks, one fluid each",
+          "passed": true,
+          "detail": {}
+        },
+        {
+          "name": "every outside fixture pipe joins the segment of its entrance or exit pipe",
+          "passed": true
+        },
+        {
+          "name": "every fluid connection the game made is one of the static model, and none is missing",
+          "passed": true,
+          "detail": {
+            "connections": 128,
+            "missing": {},
+            "extra": {}
+          }
+        },
+        {
+          "name": "only the entrance and exit pipes connect to anything outside the blueprint",
+          "passed": true,
+          "detail": {}
+        },
+        {
+          "name": "no pipe opening faces a machine port the recipe does not use",
+          "passed": true,
+          "detail": {
+            "unusedPortTiles": 2,
+            "facing": {}
+          }
+        },
+        {
+          "name": "water-barrel withheld: OUT-1 at most 0 per minute",
+          "passed": true,
+          "detail": {
+            "measured": 0,
+            "ceiling": 0
+          }
+        },
+        {
+          "name": "water-barrel withheld: no pipe, underground or machine ever held a fluid other than its network's",
+          "passed": true,
+          "detail": {}
+        },
+        {
+          "name": "water-barrel withheld: no exit ever held anything but its own product",
+          "passed": true,
+          "detail": {}
+        },
+        {
+          "name": "water-barrel supplied: OUT-1 at least 3334.5 per minute",
+          "passed": true,
+          "detail": {
+            "measured": 3509.9647147238256,
+            "floor": 3334.5
+          }
+        },
+        {
+          "name": "water-barrel supplied: no pipe, underground or machine ever held a fluid other than its network's",
+          "passed": true,
+          "detail": {}
+        },
+        {
+          "name": "water-barrel supplied: no exit ever held anything but its own product",
+          "passed": true,
+          "detail": {}
+        },
+        {
+          "name": "water-barrel supplied: OUT-1 back to 95% of 3510 within 300 s",
+          "passed": true,
+          "detail": {
+            "seconds": 71
+          }
+        }
+      ],
+      "gameVersion": "2.1.25",
+      "activeMods": {
+        "base": "2.1.25",
+        "elevated-rails": "2.1.25",
+        "quality": "2.1.25",
+        "recycler": "2.1.25",
+        "space-age": "2.1.25"
+      },
+      "blueprintSha256": "9afa32b2c0f23daa7c221444dd601c22835069b9742a8685a35fefdb418de53c",
+      "prototypeSha256": "a8a722dd54abc37387d0f12b4f11ca1ded402526d1675e2c3d6443c9d8572810",
+      "configurationSha256": "c146f5e00e6dd10e0ba322920bc2f54e891f58d242eddae69a2e6e11f85d4b20",
+      "nativeControlSha256": "fb18dbe92dba65eab16628fdbf5c25ba4fcfa8591dd4c7382407bea71399795f",
+      "actualTicks": 126000,
+      "scenario": {
+        "name": "water-barrel withheld",
+        "description": "cold start; water-barrel withheld for 20 minutes (the other entrance at its panel figure), then supplied"
+      },
+      "protocol": {
+        "seed": 21025,
+        "externalPowerWatts": 10000000,
+        "surface": "vulcanus (game.planets.vulcanus.create_surface, ground set to volcanic-ash-flats, all natural entities removed)",
+        "research": "exactly manifest.technologyClosure, nothing else; inserter capacity bonus zero",
+        "feed": "belts: items put on the entrance belt (generous: both lanes kept full; throttled: a credit of perMinute/3600 per tick, capped at 8, one item per credit on alternating lanes); pipes: fluid put into one outside pipe (generous: kept full; throttled: perMinute/3600 per tick plus the refused carry, capped at one second)",
+        "draw": "belt exits: everything on the exit tile removed every four ticks, or a per-minute credit; pipe exits: fluid removed from one outside pipe every tick (all, or perMinute/3600 plus the unmet carry, capped at one second)"
+      },
+      "phases": [
+        {
+          "name": "water-barrel withheld",
+          "minutes": 20,
+          "measuredFromMinute": 0,
+          "measuredMinutes": 20,
+          "feed": {
+            "IN-1": 72,
+            "IN-2": "none"
+          },
+          "draw": {
+            "OUT-1": "all",
+            "BUF-1": "all",
+            "BUF-2": "all",
+            "BUF-3": "all",
+            "BUF-4": "all"
+          },
+          "fedPerMinute": {
+            "IN-1": {
+              "phase": 3.75,
+              "measured": 3.75
+            },
+            "IN-2": {
+              "phase": 0,
+              "measured": 0
+            }
+          },
+          "drawnPerMinute": {
+            "OUT-1": {
+              "phase": 0,
+              "measured": 0
+            },
+            "BUF-1": {
+              "phase": 1.65,
+              "measured": 1.65
+            },
+            "BUF-2": {
+              "phase": 1.7,
+              "measured": 1.7
+            },
+            "BUF-3": {
+              "phase": 0,
+              "measured": 0
+            },
+            "BUF-4": {
+              "phase": 0,
+              "measured": 0
+            }
+          },
+          "consumedPerMinute": {
+            "IN-1": 0,
+            "IN-2": 0
+          },
+          "perMinute": [
+            {
+              "fed": {
+                "IN-1": 72
+              },
+              "drawn": {
+                "OUT-1": 0,
+                "BUF-1": 33,
+                "BUF-2": 34,
+                "BUF-3": 0,
+                "BUF-4": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 3
+              },
+              "drawn": {
+                "OUT-1": 0,
+                "BUF-1": 0,
+                "BUF-2": 0,
+                "BUF-3": 0,
+                "BUF-4": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 0
+              },
+              "drawn": {
+                "OUT-1": 0,
+                "BUF-1": 0,
+                "BUF-2": 0,
+                "BUF-3": 0,
+                "BUF-4": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 0
+              },
+              "drawn": {
+                "OUT-1": 0,
+                "BUF-1": 0,
+                "BUF-2": 0,
+                "BUF-3": 0,
+                "BUF-4": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 0
+              },
+              "drawn": {
+                "OUT-1": 0,
+                "BUF-1": 0,
+                "BUF-2": 0,
+                "BUF-3": 0,
+                "BUF-4": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 0
+              },
+              "drawn": {
+                "OUT-1": 0,
+                "BUF-1": 0,
+                "BUF-2": 0,
+                "BUF-3": 0,
+                "BUF-4": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 0
+              },
+              "drawn": {
+                "OUT-1": 0,
+                "BUF-1": 0,
+                "BUF-2": 0,
+                "BUF-3": 0,
+                "BUF-4": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 0
+              },
+              "drawn": {
+                "OUT-1": 0,
+                "BUF-1": 0,
+                "BUF-2": 0,
+                "BUF-3": 0,
+                "BUF-4": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 0
+              },
+              "drawn": {
+                "OUT-1": 0,
+                "BUF-1": 0,
+                "BUF-2": 0,
+                "BUF-3": 0,
+                "BUF-4": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 0
+              },
+              "drawn": {
+                "OUT-1": 0,
+                "BUF-1": 0,
+                "BUF-2": 0,
+                "BUF-3": 0,
+                "BUF-4": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 0
+              },
+              "drawn": {
+                "OUT-1": 0,
+                "BUF-1": 0,
+                "BUF-2": 0,
+                "BUF-3": 0,
+                "BUF-4": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 0
+              },
+              "drawn": {
+                "OUT-1": 0,
+                "BUF-1": 0,
+                "BUF-2": 0,
+                "BUF-3": 0,
+                "BUF-4": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 0
+              },
+              "drawn": {
+                "OUT-1": 0,
+                "BUF-1": 0,
+                "BUF-2": 0,
+                "BUF-3": 0,
+                "BUF-4": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 0
+              },
+              "drawn": {
+                "OUT-1": 0,
+                "BUF-1": 0,
+                "BUF-2": 0,
+                "BUF-3": 0,
+                "BUF-4": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 0
+              },
+              "drawn": {
+                "OUT-1": 0,
+                "BUF-1": 0,
+                "BUF-2": 0,
+                "BUF-3": 0,
+                "BUF-4": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 0
+              },
+              "drawn": {
+                "OUT-1": 0,
+                "BUF-1": 0,
+                "BUF-2": 0,
+                "BUF-3": 0,
+                "BUF-4": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 0
+              },
+              "drawn": {
+                "OUT-1": 0,
+                "BUF-1": 0,
+                "BUF-2": 0,
+                "BUF-3": 0,
+                "BUF-4": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 0
+              },
+              "drawn": {
+                "OUT-1": 0,
+                "BUF-1": 0,
+                "BUF-2": 0,
+                "BUF-3": 0,
+                "BUF-4": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 0
+              },
+              "drawn": {
+                "OUT-1": 0,
+                "BUF-1": 0,
+                "BUF-2": 0,
+                "BUF-3": 0,
+                "BUF-4": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 0
+              },
+              "drawn": {
+                "OUT-1": 0,
+                "BUF-1": 0,
+                "BUF-2": 0,
+                "BUF-3": 0,
+                "BUF-4": 0
+              }
+            }
+          ],
+          "machines": [
+            {
+              "entity": 1,
+              "role": "refinery-1",
+              "recipe": "advanced-oil-processing",
+              "products": 0,
+              "productsPerMinute": 0,
+              "productsInLastMinutes": 0,
+              "statusSamples": {
+                "fluid_ingredient_shortage": 1200
+              },
+              "statusAtEnd": "fluid_ingredient_shortage"
+            },
+            {
+              "entity": 2,
+              "role": "refinery-2",
+              "recipe": "advanced-oil-processing",
+              "products": 0,
+              "productsPerMinute": 0,
+              "productsInLastMinutes": 0,
+              "statusSamples": {
+                "fluid_ingredient_shortage": 1200
+              },
+              "statusAtEnd": "fluid_ingredient_shortage"
+            },
+            {
+              "entity": 3,
+              "role": "refinery-3",
+              "recipe": "advanced-oil-processing",
+              "products": 0,
+              "productsPerMinute": 0,
+              "productsInLastMinutes": 0,
+              "statusSamples": {
+                "fluid_ingredient_shortage": 1200
+              },
+              "statusAtEnd": "fluid_ingredient_shortage"
+            },
+            {
+              "entity": 4,
+              "role": "heavy-cracking",
+              "recipe": "heavy-oil-cracking",
+              "products": 0,
+              "productsPerMinute": 0,
+              "productsInLastMinutes": 0,
+              "statusSamples": {
+                "fluid_ingredient_shortage": 1200
+              },
+              "statusAtEnd": "fluid_ingredient_shortage"
+            },
+            {
+              "entity": 5,
+              "role": "light-cracking-1",
+              "recipe": "light-oil-cracking",
+              "products": 0,
+              "productsPerMinute": 0,
+              "productsInLastMinutes": 0,
+              "statusSamples": {
+                "fluid_ingredient_shortage": 1200
+              },
+              "statusAtEnd": "fluid_ingredient_shortage"
+            },
+            {
+              "entity": 6,
+              "role": "light-cracking-2",
+              "recipe": "light-oil-cracking",
+              "products": 0,
+              "productsPerMinute": 0,
+              "productsInLastMinutes": 0,
+              "statusSamples": {
+                "fluid_ingredient_shortage": 1200
+              },
+              "statusAtEnd": "fluid_ingredient_shortage"
+            },
+            {
+              "entity": 7,
+              "role": "light-cracking-3",
+              "recipe": "light-oil-cracking",
+              "products": 0,
+              "productsPerMinute": 0,
+              "productsInLastMinutes": 0,
+              "statusSamples": {
+                "fluid_ingredient_shortage": 1200
+              },
+              "statusAtEnd": "fluid_ingredient_shortage"
+            },
+            {
+              "entity": 8,
+              "role": "crude-barrels",
+              "recipe": "empty-crude-oil-barrel",
+              "products": 67,
+              "productsPerMinute": 3.35,
+              "productsInLastMinutes": 67,
+              "statusSamples": {
+                "item_ingredient_shortage": 45,
+                "working": 11,
+                "full_output": 1144
+              },
+              "statusAtEnd": "full_output"
+            },
+            {
+              "entity": 9,
+              "role": "water-barrels",
+              "recipe": "empty-water-barrel",
+              "products": 0,
+              "productsPerMinute": 0,
+              "productsInLastMinutes": 0,
+              "statusSamples": {
+                "item_ingredient_shortage": 1200
+              },
+              "statusAtEnd": "item_ingredient_shortage"
+            }
+          ],
+          "mixedSeconds": 0,
+          "mixedDetail": {},
+          "foreign": {}
+        },
+        {
+          "name": "water-barrel supplied",
+          "minutes": 15,
+          "measuredFromMinute": 5,
+          "measuredMinutes": 10,
+          "feed": {
+            "IN-1": 72,
+            "IN-2": 95.4
+          },
+          "draw": {
+            "OUT-1": "all",
+            "BUF-1": "all",
+            "BUF-2": "all",
+            "BUF-3": "all",
+            "BUF-4": "all"
+          },
+          "fedPerMinute": {
+            "IN-1": {
+              "phase": 71.86666666666666,
+              "measured": 72
+            },
+            "IN-2": {
+              "phase": 95.33333333333333,
+              "measured": 95.4
+            }
+          },
+          "drawnPerMinute": {
+            "OUT-1": {
+              "phase": 3466.18350687027,
+              "measured": 3509.9647147238256
+            },
+            "BUF-1": {
+              "phase": 35.93333333333333,
+              "measured": 36
+            },
+            "BUF-2": {
+              "phase": 35.86666666666667,
+              "measured": 36
+            },
+            "BUF-3": {
+              "phase": 47.666666666666664,
+              "measured": 47.7
+            },
+            "BUF-4": {
+              "phase": 47.666666666666664,
+              "measured": 47.7
+            }
+          },
+          "consumedPerMinute": {
+            "IN-1": 0,
+            "IN-2": 0
+          },
+          "perMinute": [
+            {
+              "fed": {
+                "IN-1": 70,
+                "IN-2": 95
+              },
+              "drawn": {
+                "OUT-1": 2885.14362770319,
+                "BUF-1": 35,
+                "BUF-2": 34,
+                "BUF-3": 47,
+                "BUF-4": 47
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 95
+              },
+              "drawn": {
+                "OUT-1": 3463.208361387253,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 47,
+                "BUF-4": 48
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 96
+              },
+              "drawn": {
+                "OUT-1": 3517.0966517925262,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 48,
+                "BUF-4": 48
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 95
+              },
+              "drawn": {
+                "OUT-1": 3507.8492337465286,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 48,
+                "BUF-4": 47
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 95
+              },
+              "drawn": {
+                "OUT-1": 3519.8075811862946,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 48,
+                "BUF-4": 48
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 96
+              },
+              "drawn": {
+                "OUT-1": 3503.124178946018,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 47,
+                "BUF-4": 48
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 95
+              },
+              "drawn": {
+                "OUT-1": 3510.4969165325165,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 48,
+                "BUF-4": 47
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 96
+              },
+              "drawn": {
+                "OUT-1": 3510.4502614736557,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 48,
+                "BUF-4": 48
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 95
+              },
+              "drawn": {
+                "OUT-1": 3511.1748592853546,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 47,
+                "BUF-4": 48
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 95
+              },
+              "drawn": {
+                "OUT-1": 3506.0499737858772,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 48,
+                "BUF-4": 48
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 96
+              },
+              "drawn": {
+                "OUT-1": 3512.519958436489,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 48,
+                "BUF-4": 47
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 95
+              },
+              "drawn": {
+                "OUT-1": 3504.6268348693848,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 47,
+                "BUF-4": 48
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 96
+              },
+              "drawn": {
+                "OUT-1": 3519.1114615797997,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 48,
+                "BUF-4": 48
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 95
+              },
+              "drawn": {
+                "OUT-1": 3503.8868317604065,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 48,
+                "BUF-4": 47
+              }
+            },
+            {
+              "fed": {
+                "IN-1": 72,
+                "IN-2": 95
+              },
+              "drawn": {
+                "OUT-1": 3518.2058705687523,
+                "BUF-1": 36,
+                "BUF-2": 36,
+                "BUF-3": 48,
+                "BUF-4": 48
+              }
+            }
+          ],
+          "machines": [
+            {
+              "entity": 1,
+              "role": "refinery-1",
+              "recipe": "advanced-oil-processing",
+              "products": 179,
+              "productsPerMinute": 11.933333333333334,
+              "productsInLastMinutes": 179,
+              "statusSamples": {
+                "fluid_ingredient_shortage": 3,
+                "working": 897
+              },
+              "statusAtEnd": "working"
+            },
+            {
+              "entity": 2,
+              "role": "refinery-2",
+              "recipe": "advanced-oil-processing",
+              "products": 179,
+              "productsPerMinute": 11.933333333333334,
+              "productsInLastMinutes": 179,
+              "statusSamples": {
+                "fluid_ingredient_shortage": 4,
+                "working": 896
+              },
+              "statusAtEnd": "working"
+            },
+            {
+              "entity": 3,
+              "role": "refinery-3",
+              "recipe": "advanced-oil-processing",
+              "products": 179,
+              "productsPerMinute": 11.933333333333334,
+              "productsInLastMinutes": 179,
+              "statusSamples": {
+                "fluid_ingredient_shortage": 4,
+                "working": 896
+              },
+              "statusAtEnd": "working"
+            },
+            {
+              "entity": 4,
+              "role": "heavy-cracking",
+              "recipe": "heavy-oil-cracking",
+              "products": 333,
+              "productsPerMinute": 22.2,
+              "productsInLastMinutes": 333,
+              "statusSamples": {
+                "fluid_ingredient_shortage": 232,
+                "working": 668
+              },
+              "statusAtEnd": "working"
+            },
+            {
+              "entity": 5,
+              "role": "light-cracking-1",
+              "recipe": "light-oil-cracking",
+              "products": 388,
+              "productsPerMinute": 25.866666666666667,
+              "productsInLastMinutes": 388,
+              "statusSamples": {
+                "fluid_ingredient_shortage": 119,
+                "working": 781
+              },
+              "statusAtEnd": "working"
+            },
+            {
+              "entity": 6,
+              "role": "light-cracking-2",
+              "recipe": "light-oil-cracking",
+              "products": 375,
+              "productsPerMinute": 25,
+              "productsInLastMinutes": 375,
+              "statusSamples": {
+                "fluid_ingredient_shortage": 144,
+                "working": 756
+              },
+              "statusAtEnd": "working"
+            },
+            {
+              "entity": 7,
+              "role": "light-cracking-3",
+              "recipe": "light-oil-cracking",
+              "products": 362,
+              "productsPerMinute": 24.133333333333333,
+              "productsInLastMinutes": 362,
+              "statusSamples": {
+                "fluid_ingredient_shortage": 171,
+                "working": 729
+              },
+              "statusAtEnd": "working"
+            },
+            {
+              "entity": 8,
+              "role": "crude-barrels",
+              "recipe": "empty-crude-oil-barrel",
+              "products": 1077,
+              "productsPerMinute": 71.8,
+              "productsInLastMinutes": 1077,
+              "statusSamples": {
+                "full_output": 540,
+                "working": 180,
+                "item_ingredient_shortage": 180
+              },
+              "statusAtEnd": "item_ingredient_shortage"
+            },
+            {
+              "entity": 9,
+              "role": "water-barrels",
+              "recipe": "empty-water-barrel",
+              "products": 1430,
+              "productsPerMinute": 95.33333333333333,
+              "productsInLastMinutes": 1430,
+              "statusSamples": {
+                "working": 207,
+                "item_ingredient_shortage": 693
+              },
+              "statusAtEnd": "item_ingredient_shortage"
+            }
+          ],
+          "mixedSeconds": 0,
+          "mixedDetail": {},
+          "foreign": {},
+          "recovery": {
+            "OUT-1": {
+              "target": 3510,
+              "share": 0.95,
+              "secondsToReach": 71
+            }
+          }
+        }
+      ],
+      "routeEvidence": [
+        {
+          "label": "crude barrel belt -> crude barrel assembler",
+          "inserter": 11,
+          "pickup": {
+            "y": 4.5,
+            "x": -11.5
+          },
+          "drop": {
+            "y": 4.5,
+            "x": -9.30078125
+          }
+        },
+        {
+          "label": "crude barrel assembler -> empty barrel chest 1",
+          "inserter": 13,
+          "pickup": {
+            "y": 3.5,
+            "x": -9.5
+          },
+          "drop": {
+            "y": 3.5,
+            "x": -11.69921875
+          }
+        },
+        {
+          "label": "crude barrel assembler -> empty barrel chest 2",
+          "inserter": 15,
+          "pickup": {
+            "y": 5.5,
+            "x": -9.5
+          },
+          "drop": {
+            "y": 5.5,
+            "x": -11.69921875
+          }
+        },
+        {
+          "label": "water barrel belt -> water barrel assembler",
+          "inserter": 17,
+          "pickup": {
+            "y": 1.5,
+            "x": -11.5
+          },
+          "drop": {
+            "y": 1.5,
+            "x": -9.30078125
+          }
+        },
+        {
+          "label": "water barrel assembler -> empty barrel chest 1",
+          "inserter": 19,
+          "pickup": {
+            "y": 0.5,
+            "x": -9.5
+          },
+          "drop": {
+            "y": 0.5,
+            "x": -11.69921875
+          }
+        },
+        {
+          "label": "water barrel assembler -> empty barrel chest 2",
+          "inserter": 21,
+          "pickup": {
+            "y": 2.5,
+            "x": -9.5
+          },
+          "drop": {
+            "y": 2.5,
+            "x": -11.69921875
+          }
+        }
+      ],
+      "surface": {
+        "name": "vulcanus",
+        "pressure": 4000,
+        "gravity": 40
+      },
+      "blueprintEntityCount": 130,
+      "fixtureEntityCount": 3,
+      "footprint": {
+        "bounds": {
+          "left": 0,
+          "top": 0,
+          "right": 25,
+          "bottom": 13
+        },
+        "width": 25,
+        "height": 13,
+        "area": 325,
+        "includes": "all entities, panels, substations, belts, pipes, underground pipes and the empty-barrel chests; external supply excluded",
+        "counts": {
+          "assembling-machine-3": 2,
+          "chemical-plant": 4,
+          "display-panel": 5,
+          "fast-inserter": 6,
+          "fast-transport-belt": 2,
+          "oil-refinery": 3,
+          "passive-provider-chest": 4,
+          "pipe": 74,
+          "pipe-to-ground": 28,
+          "substation": 2
+        },
+        "entities": 130
+      },
+      "technologyClosure": [
+        "steam-power",
+        "electronics",
+        "automation-science-pack",
+        "automation",
+        "steel-processing",
+        "logistic-science-pack",
+        "automation-2",
+        "engine",
+        "fluid-handling",
+        "oil-gathering",
+        "oil-processing",
+        "plastics",
+        "advanced-circuit",
+        "modules",
+        "speed-module",
+        "productivity-module",
+        "advanced-material-processing",
+        "sulfur-processing",
+        "chemical-science-pack",
+        "advanced-material-processing-2",
+        "logistics",
+        "logistics-2",
+        "railway",
+        "production-science-pack",
+        "advanced-oil-processing",
+        "lubricant",
+        "electric-engine",
+        "automation-3",
+        "fast-inserter",
+        "battery",
+        "robotics",
+        "construction-robotics",
+        "circuit-network",
+        "electric-energy-distribution-1",
+        "electric-energy-distribution-2"
+      ],
+      "elapsedSeconds": {
+        "create": 17.325,
+        "benchmark": 49.268
+      },
+      "activeWallSeconds": 33.735,
+      "updatesPerSecond": 3735
+    }
+  },
+  "measured": {
+    "phases": {
+      "throttled": {
+        "warm-up": {
+          "measuredMinutes": 15,
+          "outputsPerMinute": {
+            "petroleum-gas": 3429.53
+          },
+          "inputsPerMinute": {
+            "crude-oil-barrel": 72,
+            "water-barrel": 95.3
+          },
+          "consumedPerMinute": {
+            "crude-oil-barrel": 0,
+            "water-barrel": 0
+          }
+        },
+        "steady": {
+          "measuredMinutes": 15,
+          "outputsPerMinute": {
+            "petroleum-gas": 3509.51
+          },
+          "inputsPerMinute": {
+            "crude-oil-barrel": 72,
+            "water-barrel": 95.4
+          },
+          "consumedPerMinute": {
+            "crude-oil-barrel": 0,
+            "water-barrel": 0
+          }
+        },
+        "exit blocked": {
+          "measuredMinutes": 5,
+          "outputsPerMinute": {
+            "petroleum-gas": 0
+          },
+          "inputsPerMinute": {
+            "crude-oil-barrel": 0,
+            "water-barrel": 0
+          },
+          "consumedPerMinute": {
+            "crude-oil-barrel": 0,
+            "water-barrel": 0
+          }
+        },
+        "release": {
+          "measuredMinutes": 7,
+          "outputsPerMinute": {
+            "petroleum-gas": 3511.05
+          },
+          "inputsPerMinute": {
+            "crude-oil-barrel": 72,
+            "water-barrel": 95.4
+          },
+          "consumedPerMinute": {
+            "crude-oil-barrel": 0,
+            "water-barrel": 0
+          },
+          "recoverySeconds": {
+            "petroleum-gas": 60
+          }
+        }
+      },
+      "crude-oil-barrel withheld": {
+        "crude-oil-barrel withheld": {
+          "measuredMinutes": 20,
+          "outputsPerMinute": {
+            "petroleum-gas": 0
+          },
+          "inputsPerMinute": {
+            "crude-oil-barrel": 0,
+            "water-barrel": 4.8
+          },
+          "consumedPerMinute": {
+            "crude-oil-barrel": 0,
+            "water-barrel": 0
+          }
+        },
+        "crude-oil-barrel supplied": {
+          "measuredMinutes": 10,
+          "outputsPerMinute": {
+            "petroleum-gas": 3511.66
+          },
+          "inputsPerMinute": {
+            "crude-oil-barrel": 72,
+            "water-barrel": 95.3
+          },
+          "consumedPerMinute": {
+            "crude-oil-barrel": 0,
+            "water-barrel": 0
+          },
+          "recoverySeconds": {
+            "petroleum-gas": 95
+          }
+        }
+      },
+      "water-barrel withheld": {
+        "water-barrel withheld": {
+          "measuredMinutes": 20,
+          "outputsPerMinute": {
+            "petroleum-gas": 0
+          },
+          "inputsPerMinute": {
+            "crude-oil-barrel": 3.8,
+            "water-barrel": 0
+          },
+          "consumedPerMinute": {
+            "crude-oil-barrel": 0,
+            "water-barrel": 0
+          }
+        },
+        "water-barrel supplied": {
+          "measuredMinutes": 10,
+          "outputsPerMinute": {
+            "petroleum-gas": 3509.96
+          },
+          "inputsPerMinute": {
+            "crude-oil-barrel": 72,
+            "water-barrel": 95.4
+          },
+          "consumedPerMinute": {
+            "crude-oil-barrel": 0,
+            "water-barrel": 0
+          },
+          "recoverySeconds": {
+            "petroleum-gas": 71
+          }
+        }
+      }
+    },
+    "steady": {
+      "throttled": {
+        "outputsPerMinute": {
+          "petroleum-gas": 3509.51
+        },
+        "inputsPerMinute": {
+          "crude-oil-barrel": 72,
+          "water-barrel": 95.4
+        }
+      }
+    },
+    "outputsPerMinute": {
+      "petroleum-gas": 3509.51
+    },
+    "inputsPerMinute": {
+      "crude-oil-barrel": 72,
+      "water-barrel": 95.4
+    }
+  }
+}

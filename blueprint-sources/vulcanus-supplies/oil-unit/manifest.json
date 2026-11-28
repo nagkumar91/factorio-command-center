@@ -1,0 +1,2094 @@
+{
+  "schema": 1,
+  "id": "oil-unit",
+  "revision": 1,
+  "candidateSha256": "9afa32b2c0f23daa7c221444dd601c22835069b9742a8685a35fefdb418de53c",
+  "requiredGameVersion": "2.1.25",
+  "prototypeSha256": "a8a722dd54abc37387d0f12b4f11ca1ded402526d1675e2c3d6443c9d8572810",
+  "fluidSlotsSha256": "31e11b1740a63e84996b36575f20c9d9dcccfd26f764a1a7b32a07f783cf5198",
+  "memberPrototypeSha256": "cc23223681a7f8b9d92a7d738539239fdbe442af0c5e557e022e332eb1cb410a",
+  "memberFluidSlotsSha256": "c88e89389a6a3f996d94e5d20d5cd462c731a935deaf34afe5b8ecb42edbd57c",
+  "intendedUse": "petroleum gas on one pipe exit and nothing else, from crude oil barrels and water barrels on belts, by advanced oil processing and full oil cracking",
+  "products": [
+    "petroleum-gas"
+  ],
+  "targets": {
+    "petroleum-gas": 3510
+  },
+  "equipment": {
+    "machines": [
+      "oil-refinery",
+      "chemical-plant",
+      "assembling-machine-3"
+    ],
+    "inserter": "fast-inserter",
+    "transport": "fast-transport-belt",
+    "power": "substation",
+    "modules": 0,
+    "beacons": 0,
+    "quality": "normal"
+  },
+  "footprint": {
+    "bounds": {
+      "left": 0,
+      "top": 0,
+      "right": 25,
+      "bottom": 13
+    },
+    "width": 25,
+    "height": 13,
+    "area": 325,
+    "includes": "all entities, panels, substations, belts, pipes, underground pipes and the empty-barrel chests; external supply excluded",
+    "counts": {
+      "assembling-machine-3": 2,
+      "chemical-plant": 4,
+      "display-panel": 5,
+      "fast-inserter": 6,
+      "fast-transport-belt": 2,
+      "oil-refinery": 3,
+      "passive-provider-chest": 4,
+      "pipe": 74,
+      "pipe-to-ground": 28,
+      "substation": 2
+    },
+    "entities": 130
+  },
+  "inputPorts": [
+    {
+      "id": "IN-1",
+      "item": "crude-oil-barrel",
+      "kind": "belt",
+      "side": "west",
+      "flow": "east",
+      "entity": 10,
+      "tile": {
+        "x": 0,
+        "y": 10
+      },
+      "externalContact": {
+        "x": -1,
+        "y": 10
+      },
+      "vector": [
+        -1,
+        0
+      ],
+      "approach": [
+        {
+          "x": -1,
+          "y": 10
+        },
+        {
+          "x": -2,
+          "y": 10
+        },
+        {
+          "x": -3,
+          "y": 10
+        }
+      ],
+      "panel": 124,
+      "label": "IN: crude-oil-barrel 72/min",
+      "perMinute": 72
+    },
+    {
+      "id": "IN-2",
+      "item": "water-barrel",
+      "kind": "belt",
+      "side": "west",
+      "flow": "east",
+      "entity": 16,
+      "tile": {
+        "x": 0,
+        "y": 7
+      },
+      "externalContact": {
+        "x": -1,
+        "y": 7
+      },
+      "vector": [
+        -1,
+        0
+      ],
+      "approach": [
+        {
+          "x": -1,
+          "y": 7
+        },
+        {
+          "x": -2,
+          "y": 7
+        },
+        {
+          "x": -3,
+          "y": 7
+        }
+      ],
+      "panel": 125,
+      "label": "IN: water-barrel 95.4/min",
+      "perMinute": 95.4
+    }
+  ],
+  "outputPorts": [
+    {
+      "id": "OUT-1",
+      "item": "petroleum-gas",
+      "kind": "pipe",
+      "side": "east",
+      "flow": "east",
+      "entity": 63,
+      "tile": {
+        "x": 24,
+        "y": 5
+      },
+      "externalContact": {
+        "x": 25,
+        "y": 5
+      },
+      "vector": [
+        1,
+        0
+      ],
+      "approach": [
+        {
+          "x": 26,
+          "y": 5
+        },
+        {
+          "x": 27,
+          "y": 5
+        },
+        {
+          "x": 28,
+          "y": 5
+        }
+      ],
+      "panel": 126,
+      "label": "OUT: petroleum-gas 3510/min",
+      "perMinute": 3510
+    }
+  ],
+  "power": {
+    "entry": 128,
+    "panel": 130,
+    "label": "POWER: connect substation",
+    "externalPole": {
+      "x": 1,
+      "y": -1
+    },
+    "poles": [
+      128,
+      129
+    ]
+  },
+  "machines": [
+    {
+      "entity": 1,
+      "name": "oil-refinery",
+      "recipe": "advanced-oil-processing",
+      "role": "refinery-1",
+      "tile": {
+        "x": 20,
+        "y": 6
+      },
+      "direction": 0,
+      "mirror": false
+    },
+    {
+      "entity": 2,
+      "name": "oil-refinery",
+      "recipe": "advanced-oil-processing",
+      "role": "refinery-2",
+      "tile": {
+        "x": 14,
+        "y": 7
+      },
+      "direction": 0,
+      "mirror": true
+    },
+    {
+      "entity": 3,
+      "name": "oil-refinery",
+      "recipe": "advanced-oil-processing",
+      "role": "refinery-3",
+      "tile": {
+        "x": 7,
+        "y": 7
+      },
+      "direction": 0,
+      "mirror": false
+    },
+    {
+      "entity": 4,
+      "name": "chemical-plant",
+      "recipe": "heavy-oil-cracking",
+      "role": "heavy-cracking",
+      "tile": {
+        "x": 6,
+        "y": 2
+      },
+      "direction": 0,
+      "mirror": false
+    },
+    {
+      "entity": 5,
+      "name": "chemical-plant",
+      "recipe": "light-oil-cracking",
+      "role": "light-cracking-1",
+      "tile": {
+        "x": 13,
+        "y": 2
+      },
+      "direction": 8,
+      "mirror": true
+    },
+    {
+      "entity": 6,
+      "name": "chemical-plant",
+      "recipe": "light-oil-cracking",
+      "role": "light-cracking-2",
+      "tile": {
+        "x": 20,
+        "y": 1
+      },
+      "direction": 8,
+      "mirror": true
+    },
+    {
+      "entity": 7,
+      "name": "chemical-plant",
+      "recipe": "light-oil-cracking",
+      "role": "light-cracking-3",
+      "tile": {
+        "x": 17,
+        "y": 1
+      },
+      "direction": 8,
+      "mirror": false
+    },
+    {
+      "entity": 8,
+      "name": "assembling-machine-3",
+      "recipe": "empty-crude-oil-barrel",
+      "role": "crude-barrels",
+      "tile": {
+        "x": 2,
+        "y": 9
+      },
+      "direction": 12,
+      "mirror": false
+    },
+    {
+      "entity": 9,
+      "name": "assembling-machine-3",
+      "recipe": "empty-water-barrel",
+      "role": "water-barrels",
+      "tile": {
+        "x": 2,
+        "y": 6
+      },
+      "direction": 12,
+      "mirror": false
+    }
+  ],
+  "roles": {
+    "1": "refinery-1",
+    "2": "refinery-2",
+    "3": "refinery-3",
+    "4": "heavy-cracking",
+    "5": "light-cracking-1",
+    "6": "light-cracking-2",
+    "7": "light-cracking-3",
+    "8": "crude-barrels",
+    "9": "water-barrels"
+  },
+  "routes": [
+    {
+      "inserter": 11,
+      "label": "crude barrel belt -> crude barrel assembler",
+      "sourceBelts": [
+        10
+      ],
+      "destEntity": 8
+    },
+    {
+      "inserter": 13,
+      "label": "crude barrel assembler -> empty barrel chest 1",
+      "sourceEntity": 8,
+      "destEntity": 12
+    },
+    {
+      "inserter": 15,
+      "label": "crude barrel assembler -> empty barrel chest 2",
+      "sourceEntity": 8,
+      "destEntity": 14
+    },
+    {
+      "inserter": 17,
+      "label": "water barrel belt -> water barrel assembler",
+      "sourceBelts": [
+        16
+      ],
+      "destEntity": 9
+    },
+    {
+      "inserter": 19,
+      "label": "water barrel assembler -> empty barrel chest 1",
+      "sourceEntity": 9,
+      "destEntity": 18
+    },
+    {
+      "inserter": 21,
+      "label": "water barrel assembler -> empty barrel chest 2",
+      "sourceEntity": 9,
+      "destEntity": 20
+    }
+  ],
+  "machineBoxes": {
+    "1": [
+      {
+        "fluid": "water",
+        "flow": "input",
+        "targets": [
+          [
+            -1,
+            3
+          ]
+        ]
+      },
+      {
+        "fluid": "crude-oil",
+        "flow": "input",
+        "targets": [
+          [
+            1,
+            3
+          ]
+        ]
+      },
+      {
+        "fluid": "heavy-oil",
+        "flow": "output",
+        "targets": [
+          [
+            -2,
+            -3
+          ]
+        ]
+      },
+      {
+        "fluid": "light-oil",
+        "flow": "output",
+        "targets": [
+          [
+            0,
+            -3
+          ]
+        ]
+      },
+      {
+        "fluid": "petroleum-gas",
+        "flow": "output",
+        "targets": [
+          [
+            2,
+            -3
+          ]
+        ]
+      }
+    ],
+    "2": [
+      {
+        "fluid": "water",
+        "flow": "input",
+        "targets": [
+          [
+            1,
+            3
+          ]
+        ]
+      },
+      {
+        "fluid": "crude-oil",
+        "flow": "input",
+        "targets": [
+          [
+            -1,
+            3
+          ]
+        ]
+      },
+      {
+        "fluid": "heavy-oil",
+        "flow": "output",
+        "targets": [
+          [
+            2,
+            -3
+          ]
+        ]
+      },
+      {
+        "fluid": "light-oil",
+        "flow": "output",
+        "targets": [
+          [
+            0,
+            -3
+          ]
+        ]
+      },
+      {
+        "fluid": "petroleum-gas",
+        "flow": "output",
+        "targets": [
+          [
+            -2,
+            -3
+          ]
+        ]
+      }
+    ],
+    "3": [
+      {
+        "fluid": "water",
+        "flow": "input",
+        "targets": [
+          [
+            -1,
+            3
+          ]
+        ]
+      },
+      {
+        "fluid": "crude-oil",
+        "flow": "input",
+        "targets": [
+          [
+            1,
+            3
+          ]
+        ]
+      },
+      {
+        "fluid": "heavy-oil",
+        "flow": "output",
+        "targets": [
+          [
+            -2,
+            -3
+          ]
+        ]
+      },
+      {
+        "fluid": "light-oil",
+        "flow": "output",
+        "targets": [
+          [
+            0,
+            -3
+          ]
+        ]
+      },
+      {
+        "fluid": "petroleum-gas",
+        "flow": "output",
+        "targets": [
+          [
+            2,
+            -3
+          ]
+        ]
+      }
+    ],
+    "4": [
+      {
+        "fluid": "water",
+        "flow": "input",
+        "targets": [
+          [
+            -1,
+            -2
+          ]
+        ]
+      },
+      {
+        "fluid": "heavy-oil",
+        "flow": "input",
+        "targets": [
+          [
+            1,
+            -2
+          ]
+        ]
+      },
+      {
+        "fluid": "light-oil",
+        "flow": "output",
+        "targets": [
+          [
+            -1,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    ],
+    "5": [
+      {
+        "fluid": "water",
+        "flow": "input",
+        "targets": [
+          [
+            -1,
+            2
+          ]
+        ]
+      },
+      {
+        "fluid": "light-oil",
+        "flow": "input",
+        "targets": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "fluid": "petroleum-gas",
+        "flow": "output",
+        "targets": [
+          [
+            -1,
+            -2
+          ],
+          [
+            1,
+            -2
+          ]
+        ]
+      }
+    ],
+    "6": [
+      {
+        "fluid": "water",
+        "flow": "input",
+        "targets": [
+          [
+            -1,
+            2
+          ]
+        ]
+      },
+      {
+        "fluid": "light-oil",
+        "flow": "input",
+        "targets": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "fluid": "petroleum-gas",
+        "flow": "output",
+        "targets": [
+          [
+            -1,
+            -2
+          ],
+          [
+            1,
+            -2
+          ]
+        ]
+      }
+    ],
+    "7": [
+      {
+        "fluid": "water",
+        "flow": "input",
+        "targets": [
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "fluid": "light-oil",
+        "flow": "input",
+        "targets": [
+          [
+            -1,
+            2
+          ]
+        ]
+      },
+      {
+        "fluid": "petroleum-gas",
+        "flow": "output",
+        "targets": [
+          [
+            1,
+            -2
+          ],
+          [
+            -1,
+            -2
+          ]
+        ]
+      }
+    ],
+    "8": [
+      {
+        "fluid": "crude-oil",
+        "flow": "output",
+        "targets": [
+          [
+            2,
+            0
+          ]
+        ]
+      }
+    ],
+    "9": [
+      {
+        "fluid": "water",
+        "flow": "output",
+        "targets": [
+          [
+            2,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  "machineFluids": {
+    "1": [
+      "water",
+      "crude-oil",
+      "heavy-oil",
+      "light-oil",
+      "petroleum-gas"
+    ],
+    "2": [
+      "water",
+      "crude-oil",
+      "heavy-oil",
+      "light-oil",
+      "petroleum-gas"
+    ],
+    "3": [
+      "water",
+      "crude-oil",
+      "heavy-oil",
+      "light-oil",
+      "petroleum-gas"
+    ],
+    "4": [
+      "water",
+      "heavy-oil",
+      "light-oil"
+    ],
+    "5": [
+      "water",
+      "light-oil",
+      "petroleum-gas"
+    ],
+    "6": [
+      "water",
+      "light-oil",
+      "petroleum-gas"
+    ],
+    "7": [
+      "water",
+      "light-oil",
+      "petroleum-gas"
+    ],
+    "8": [
+      "crude-oil"
+    ],
+    "9": [
+      "water"
+    ]
+  },
+  "fluidOf": {
+    "22": "light-oil",
+    "23": "light-oil",
+    "24": "light-oil",
+    "25": "light-oil",
+    "26": "light-oil",
+    "27": "light-oil",
+    "28": "light-oil",
+    "29": "light-oil",
+    "30": "light-oil",
+    "31": "light-oil",
+    "32": "heavy-oil",
+    "33": "heavy-oil",
+    "34": "heavy-oil",
+    "35": "heavy-oil",
+    "36": "heavy-oil",
+    "37": "heavy-oil",
+    "38": "heavy-oil",
+    "39": "heavy-oil",
+    "40": "heavy-oil",
+    "41": "heavy-oil",
+    "42": "heavy-oil",
+    "43": "heavy-oil",
+    "44": "heavy-oil",
+    "45": "heavy-oil",
+    "46": "heavy-oil",
+    "47": "water",
+    "48": "water",
+    "49": "water",
+    "50": "water",
+    "51": "water",
+    "52": "water",
+    "53": "water",
+    "54": "water",
+    "55": "water",
+    "56": "water",
+    "57": "water",
+    "58": "water",
+    "59": "water",
+    "60": "water",
+    "61": "water",
+    "62": "water",
+    "63": "petroleum-gas",
+    "64": "petroleum-gas",
+    "65": "petroleum-gas",
+    "66": "petroleum-gas",
+    "67": "petroleum-gas",
+    "68": "petroleum-gas",
+    "69": "petroleum-gas",
+    "70": "petroleum-gas",
+    "71": "petroleum-gas",
+    "72": "petroleum-gas",
+    "73": "petroleum-gas",
+    "74": "petroleum-gas",
+    "75": "petroleum-gas",
+    "76": "petroleum-gas",
+    "77": "petroleum-gas",
+    "78": "petroleum-gas",
+    "79": "petroleum-gas",
+    "80": "petroleum-gas",
+    "81": "petroleum-gas",
+    "82": "petroleum-gas",
+    "83": "crude-oil",
+    "84": "crude-oil",
+    "85": "crude-oil",
+    "86": "crude-oil",
+    "87": "crude-oil",
+    "88": "crude-oil",
+    "89": "crude-oil",
+    "90": "crude-oil",
+    "91": "crude-oil",
+    "92": "crude-oil",
+    "93": "crude-oil",
+    "94": "crude-oil",
+    "95": "crude-oil",
+    "96": "light-oil",
+    "97": "light-oil",
+    "98": "light-oil",
+    "99": "light-oil",
+    "100": "heavy-oil",
+    "101": "heavy-oil",
+    "102": "heavy-oil",
+    "103": "heavy-oil",
+    "104": "water",
+    "105": "water",
+    "106": "water",
+    "107": "water",
+    "108": "water",
+    "109": "water",
+    "110": "water",
+    "111": "water",
+    "112": "water",
+    "113": "water",
+    "114": "water",
+    "115": "water",
+    "116": "petroleum-gas",
+    "117": "petroleum-gas",
+    "118": "petroleum-gas",
+    "119": "petroleum-gas",
+    "120": "crude-oil",
+    "121": "crude-oil",
+    "122": "crude-oil",
+    "123": "crude-oil"
+  },
+  "fluidComponents": [
+    {
+      "id": 1,
+      "fluid": "water",
+      "entities": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115
+      ],
+      "boxes": [
+        {
+          "entity": 1,
+          "box": 0,
+          "fluid": "water",
+          "flow": "input"
+        },
+        {
+          "entity": 2,
+          "box": 0,
+          "fluid": "water",
+          "flow": "input"
+        },
+        {
+          "entity": 3,
+          "box": 0,
+          "fluid": "water",
+          "flow": "input"
+        },
+        {
+          "entity": 4,
+          "box": 0,
+          "fluid": "water",
+          "flow": "input"
+        },
+        {
+          "entity": 5,
+          "box": 0,
+          "fluid": "water",
+          "flow": "input"
+        },
+        {
+          "entity": 6,
+          "box": 0,
+          "fluid": "water",
+          "flow": "input"
+        },
+        {
+          "entity": 7,
+          "box": 0,
+          "fluid": "water",
+          "flow": "input"
+        },
+        {
+          "entity": 9,
+          "box": 0,
+          "fluid": "water",
+          "flow": "output"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "fluid": "crude-oil",
+      "entities": [
+        1,
+        2,
+        3,
+        8,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        120,
+        121,
+        122,
+        123
+      ],
+      "boxes": [
+        {
+          "entity": 1,
+          "box": 1,
+          "fluid": "crude-oil",
+          "flow": "input"
+        },
+        {
+          "entity": 2,
+          "box": 1,
+          "fluid": "crude-oil",
+          "flow": "input"
+        },
+        {
+          "entity": 3,
+          "box": 1,
+          "fluid": "crude-oil",
+          "flow": "input"
+        },
+        {
+          "entity": 8,
+          "box": 0,
+          "fluid": "crude-oil",
+          "flow": "output"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "fluid": "heavy-oil",
+      "entities": [
+        1,
+        2,
+        3,
+        4,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        100,
+        101,
+        102,
+        103
+      ],
+      "boxes": [
+        {
+          "entity": 1,
+          "box": 2,
+          "fluid": "heavy-oil",
+          "flow": "output"
+        },
+        {
+          "entity": 2,
+          "box": 2,
+          "fluid": "heavy-oil",
+          "flow": "output"
+        },
+        {
+          "entity": 3,
+          "box": 2,
+          "fluid": "heavy-oil",
+          "flow": "output"
+        },
+        {
+          "entity": 4,
+          "box": 1,
+          "fluid": "heavy-oil",
+          "flow": "input"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "fluid": "light-oil",
+      "entities": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        96,
+        97,
+        98,
+        99
+      ],
+      "boxes": [
+        {
+          "entity": 1,
+          "box": 3,
+          "fluid": "light-oil",
+          "flow": "output"
+        },
+        {
+          "entity": 2,
+          "box": 3,
+          "fluid": "light-oil",
+          "flow": "output"
+        },
+        {
+          "entity": 3,
+          "box": 3,
+          "fluid": "light-oil",
+          "flow": "output"
+        },
+        {
+          "entity": 4,
+          "box": 2,
+          "fluid": "light-oil",
+          "flow": "output"
+        },
+        {
+          "entity": 5,
+          "box": 1,
+          "fluid": "light-oil",
+          "flow": "input"
+        },
+        {
+          "entity": 6,
+          "box": 1,
+          "fluid": "light-oil",
+          "flow": "input"
+        },
+        {
+          "entity": 7,
+          "box": 1,
+          "fluid": "light-oil",
+          "flow": "input"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "fluid": "petroleum-gas",
+      "entities": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        116,
+        117,
+        118,
+        119
+      ],
+      "boxes": [
+        {
+          "entity": 1,
+          "box": 4,
+          "fluid": "petroleum-gas",
+          "flow": "output"
+        },
+        {
+          "entity": 2,
+          "box": 4,
+          "fluid": "petroleum-gas",
+          "flow": "output"
+        },
+        {
+          "entity": 3,
+          "box": 4,
+          "fluid": "petroleum-gas",
+          "flow": "output"
+        },
+        {
+          "entity": 5,
+          "box": 2,
+          "fluid": "petroleum-gas",
+          "flow": "output"
+        },
+        {
+          "entity": 6,
+          "box": 2,
+          "fluid": "petroleum-gas",
+          "flow": "output"
+        },
+        {
+          "entity": 7,
+          "box": 2,
+          "fluid": "petroleum-gas",
+          "flow": "output"
+        }
+      ]
+    }
+  ],
+  "technologyClosure": [
+    "steam-power",
+    "electronics",
+    "automation-science-pack",
+    "automation",
+    "steel-processing",
+    "logistic-science-pack",
+    "automation-2",
+    "engine",
+    "fluid-handling",
+    "oil-gathering",
+    "oil-processing",
+    "plastics",
+    "advanced-circuit",
+    "modules",
+    "speed-module",
+    "productivity-module",
+    "advanced-material-processing",
+    "sulfur-processing",
+    "chemical-science-pack",
+    "advanced-material-processing-2",
+    "logistics",
+    "logistics-2",
+    "railway",
+    "production-science-pack",
+    "advanced-oil-processing",
+    "lubricant",
+    "electric-engine",
+    "automation-3",
+    "fast-inserter",
+    "battery",
+    "robotics",
+    "construction-robotics",
+    "circuit-network",
+    "electric-energy-distribution-1",
+    "electric-energy-distribution-2"
+  ],
+  "requirements": [
+    {
+      "recipe": "oil-refinery",
+      "technology": "oil-processing"
+    },
+    {
+      "recipe": "chemical-plant",
+      "technology": "oil-processing"
+    },
+    {
+      "recipe": "assembling-machine-3",
+      "technology": "automation-3"
+    },
+    {
+      "recipe": "fast-transport-belt",
+      "technology": "logistics-2"
+    },
+    {
+      "recipe": "fast-inserter",
+      "technology": "fast-inserter"
+    },
+    {
+      "recipe": "passive-provider-chest",
+      "technology": "construction-robotics"
+    },
+    {
+      "recipe": "pipe",
+      "technology": "steam-power"
+    },
+    {
+      "recipe": "pipe-to-ground",
+      "technology": "steam-power"
+    },
+    {
+      "recipe": "display-panel",
+      "technology": "circuit-network"
+    },
+    {
+      "recipe": "substation",
+      "technology": "electric-energy-distribution-2"
+    },
+    {
+      "recipe": "advanced-oil-processing",
+      "technology": "advanced-oil-processing"
+    },
+    {
+      "recipe": "heavy-oil-cracking",
+      "technology": "advanced-oil-processing"
+    },
+    {
+      "recipe": "light-oil-cracking",
+      "technology": "advanced-oil-processing"
+    },
+    {
+      "recipe": "empty-crude-oil-barrel",
+      "technology": "fluid-handling"
+    },
+    {
+      "recipe": "empty-water-barrel",
+      "technology": "fluid-handling"
+    }
+  ],
+  "sizing": {
+    "refineries": 3,
+    "gasPerAopTotal": 97.5,
+    "requiredCraftsPerMinute": {
+      "advanced-oil-processing": 36,
+      "heavy-oil-cracking": 22.5,
+      "light-oil-cracking": 76.5,
+      "empty-crude-oil-barrel": 72,
+      "empty-water-barrel": 95.4
+    },
+    "craftsPerMinuteEach": {
+      "advanced-oil-processing": 12,
+      "heavy-oil-cracking": 30,
+      "light-oil-cracking": 30,
+      "empty-crude-oil-barrel": 375,
+      "empty-water-barrel": 375
+    },
+    "machinesNeeded": {
+      "advanced-oil-processing": 3,
+      "heavy-oil-cracking": 1,
+      "light-oil-cracking": 3,
+      "empty-crude-oil-barrel": 1,
+      "empty-water-barrel": 1
+    },
+    "utilization": {
+      "advanced-oil-processing": 1,
+      "heavy-oil-cracking": 0.75,
+      "light-oil-cracking": 0.85,
+      "empty-crude-oil-barrel": 0.192,
+      "empty-water-barrel": 0.2544
+    },
+    "perMinute": {
+      "crude-oil-barrel": 72,
+      "water-barrel": 95.4,
+      "waterFluid": 4770,
+      "crudeFluid": 3600,
+      "petroleum-gas": 3510
+    },
+    "waterBy": {
+      "advanced-oil-processing": 1800,
+      "heavy-oil-cracking": 675,
+      "light-oil-cracking": 2295
+    },
+    "crudePerMinute": 3600,
+    "gasPerMinute": 3510,
+    "emptyBarrelsPerMinute": 167.4,
+    "perRefinery": {
+      "crudeBarrels": 24,
+      "waterBarrels": 31.8
+    },
+    "assemblerBarrelsPerMinute": {
+      "crude": 375,
+      "water": 375
+    },
+    "inserterBarrelsPerMinute": 138.6,
+    "limit": {
+      "byAssemblerCrude": 15,
+      "byAssemblerWater": 11,
+      "byInserterCrude": 5,
+      "byInserterWater": 4
+    },
+    "chest": {
+      "barrels": 480,
+      "slots": 48,
+      "stack": 10
+    }
+  },
+  "status": {
+    "static": "static-audit.json",
+    "native": "native-report.json; qualified only when that report passed for candidateSha256"
+  },
+  "extraEntities": [
+    "passive-provider-chest"
+  ],
+  "collectors": [
+    {
+      "id": "BUF-1",
+      "item": "barrel",
+      "kind": "chest",
+      "entity": 12,
+      "tile": {
+        "x": 0,
+        "y": 9
+      },
+      "panel": 127,
+      "label": "EMPTY BARRELS 167/min: 4 chests on this edge hold 10 min",
+      "source": "crude",
+      "perMinute": 36
+    },
+    {
+      "id": "BUF-2",
+      "item": "barrel",
+      "kind": "chest",
+      "entity": 14,
+      "tile": {
+        "x": 0,
+        "y": 11
+      },
+      "panel": 127,
+      "label": "EMPTY BARRELS 167/min: 4 chests on this edge hold 10 min",
+      "source": "crude",
+      "perMinute": 36
+    },
+    {
+      "id": "BUF-3",
+      "item": "barrel",
+      "kind": "chest",
+      "entity": 18,
+      "tile": {
+        "x": 0,
+        "y": 6
+      },
+      "panel": 127,
+      "label": "EMPTY BARRELS 167/min: 4 chests on this edge hold 10 min",
+      "source": "water",
+      "perMinute": 47.7
+    },
+    {
+      "id": "BUF-4",
+      "item": "barrel",
+      "kind": "chest",
+      "entity": 20,
+      "tile": {
+        "x": 0,
+        "y": 8
+      },
+      "panel": 127,
+      "label": "EMPTY BARRELS 167/min: 4 chests on this edge hold 10 min",
+      "source": "water",
+      "perMinute": 47.7
+    }
+  ],
+  "fluidEdges": [
+    [
+      1,
+      22
+    ],
+    [
+      1,
+      32
+    ],
+    [
+      1,
+      47
+    ],
+    [
+      1,
+      63
+    ],
+    [
+      1,
+      83
+    ],
+    [
+      2,
+      27
+    ],
+    [
+      2,
+      35
+    ],
+    [
+      2,
+      52
+    ],
+    [
+      2,
+      90
+    ],
+    [
+      2,
+      117
+    ],
+    [
+      3,
+      29
+    ],
+    [
+      3,
+      46
+    ],
+    [
+      3,
+      53
+    ],
+    [
+      3,
+      87
+    ],
+    [
+      3,
+      119
+    ],
+    [
+      4,
+      31
+    ],
+    [
+      4,
+      43
+    ],
+    [
+      4,
+      59
+    ],
+    [
+      5,
+      28
+    ],
+    [
+      5,
+      62
+    ],
+    [
+      5,
+      78
+    ],
+    [
+      6,
+      23
+    ],
+    [
+      6,
+      70
+    ],
+    [
+      6,
+      72
+    ],
+    [
+      6,
+      105
+    ],
+    [
+      7,
+      24
+    ],
+    [
+      7,
+      73
+    ],
+    [
+      7,
+      75
+    ],
+    [
+      7,
+      107
+    ],
+    [
+      8,
+      95
+    ],
+    [
+      9,
+      57
+    ],
+    [
+      22,
+      23
+    ],
+    [
+      23,
+      96
+    ],
+    [
+      24,
+      25
+    ],
+    [
+      24,
+      97
+    ],
+    [
+      25,
+      26
+    ],
+    [
+      26,
+      27
+    ],
+    [
+      26,
+      28
+    ],
+    [
+      27,
+      98
+    ],
+    [
+      29,
+      30
+    ],
+    [
+      29,
+      99
+    ],
+    [
+      30,
+      31
+    ],
+    [
+      32,
+      33
+    ],
+    [
+      33,
+      34
+    ],
+    [
+      33,
+      100
+    ],
+    [
+      34,
+      35
+    ],
+    [
+      36,
+      37
+    ],
+    [
+      36,
+      101
+    ],
+    [
+      37,
+      38
+    ],
+    [
+      38,
+      39
+    ],
+    [
+      39,
+      40
+    ],
+    [
+      40,
+      41
+    ],
+    [
+      41,
+      42
+    ],
+    [
+      42,
+      43
+    ],
+    [
+      43,
+      44
+    ],
+    [
+      44,
+      45
+    ],
+    [
+      45,
+      102
+    ],
+    [
+      46,
+      103
+    ],
+    [
+      47,
+      48
+    ],
+    [
+      48,
+      49
+    ],
+    [
+      49,
+      50
+    ],
+    [
+      49,
+      104
+    ],
+    [
+      50,
+      51
+    ],
+    [
+      50,
+      106
+    ],
+    [
+      51,
+      52
+    ],
+    [
+      52,
+      108
+    ],
+    [
+      53,
+      54
+    ],
+    [
+      53,
+      109
+    ],
+    [
+      54,
+      55
+    ],
+    [
+      55,
+      56
+    ],
+    [
+      56,
+      110
+    ],
+    [
+      57,
+      111
+    ],
+    [
+      57,
+      112
+    ],
+    [
+      57,
+      114
+    ],
+    [
+      58,
+      59
+    ],
+    [
+      58,
+      113
+    ],
+    [
+      60,
+      61
+    ],
+    [
+      60,
+      115
+    ],
+    [
+      61,
+      62
+    ],
+    [
+      63,
+      64
+    ],
+    [
+      64,
+      65
+    ],
+    [
+      65,
+      66
+    ],
+    [
+      66,
+      67
+    ],
+    [
+      67,
+      68
+    ],
+    [
+      68,
+      69
+    ],
+    [
+      69,
+      70
+    ],
+    [
+      70,
+      71
+    ],
+    [
+      71,
+      72
+    ],
+    [
+      72,
+      73
+    ],
+    [
+      73,
+      74
+    ],
+    [
+      74,
+      75
+    ],
+    [
+      75,
+      76
+    ],
+    [
+      76,
+      77
+    ],
+    [
+      77,
+      78
+    ],
+    [
+      77,
+      79
+    ],
+    [
+      79,
+      80
+    ],
+    [
+      79,
+      116
+    ],
+    [
+      80,
+      81
+    ],
+    [
+      81,
+      82
+    ],
+    [
+      82,
+      118
+    ],
+    [
+      83,
+      120
+    ],
+    [
+      84,
+      85
+    ],
+    [
+      84,
+      91
+    ],
+    [
+      84,
+      121
+    ],
+    [
+      85,
+      86
+    ],
+    [
+      85,
+      88
+    ],
+    [
+      86,
+      87
+    ],
+    [
+      88,
+      89
+    ],
+    [
+      89,
+      90
+    ],
+    [
+      91,
+      92
+    ],
+    [
+      92,
+      93
+    ],
+    [
+      93,
+      122
+    ],
+    [
+      94,
+      95
+    ],
+    [
+      94,
+      123
+    ],
+    [
+      96,
+      97
+    ],
+    [
+      98,
+      99
+    ],
+    [
+      100,
+      101
+    ],
+    [
+      102,
+      103
+    ],
+    [
+      104,
+      105
+    ],
+    [
+      106,
+      107
+    ],
+    [
+      108,
+      109
+    ],
+    [
+      110,
+      111
+    ],
+    [
+      112,
+      113
+    ],
+    [
+      114,
+      115
+    ],
+    [
+      116,
+      117
+    ],
+    [
+      118,
+      119
+    ],
+    [
+      120,
+      121
+    ],
+    [
+      122,
+      123
+    ]
+  ],
+  "unusedPorts": [
+    {
+      "entity": 8,
+      "tiles": [
+        {
+          "x": 1,
+          "y": 10
+        }
+      ]
+    },
+    {
+      "entity": 9,
+      "tiles": [
+        {
+          "x": 1,
+          "y": 7
+        }
+      ]
+    }
+  ],
+  "measured": {
+    "phases": {
+      "throttled": {
+        "warm-up": {
+          "measuredMinutes": 15,
+          "outputsPerMinute": {
+            "petroleum-gas": 3429.53
+          },
+          "inputsPerMinute": {
+            "crude-oil-barrel": 72,
+            "water-barrel": 95.3
+          },
+          "consumedPerMinute": {
+            "crude-oil-barrel": 0,
+            "water-barrel": 0
+          }
+        },
+        "steady": {
+          "measuredMinutes": 15,
+          "outputsPerMinute": {
+            "petroleum-gas": 3509.51
+          },
+          "inputsPerMinute": {
+            "crude-oil-barrel": 72,
+            "water-barrel": 95.4
+          },
+          "consumedPerMinute": {
+            "crude-oil-barrel": 0,
+            "water-barrel": 0
+          }
+        },
+        "exit blocked": {
+          "measuredMinutes": 5,
+          "outputsPerMinute": {
+            "petroleum-gas": 0
+          },
+          "inputsPerMinute": {
+            "crude-oil-barrel": 0,
+            "water-barrel": 0
+          },
+          "consumedPerMinute": {
+            "crude-oil-barrel": 0,
+            "water-barrel": 0
+          }
+        },
+        "release": {
+          "measuredMinutes": 7,
+          "outputsPerMinute": {
+            "petroleum-gas": 3511.05
+          },
+          "inputsPerMinute": {
+            "crude-oil-barrel": 72,
+            "water-barrel": 95.4
+          },
+          "consumedPerMinute": {
+            "crude-oil-barrel": 0,
+            "water-barrel": 0
+          },
+          "recoverySeconds": {
+            "petroleum-gas": 60
+          }
+        }
+      },
+      "crude-oil-barrel withheld": {
+        "crude-oil-barrel withheld": {
+          "measuredMinutes": 20,
+          "outputsPerMinute": {
+            "petroleum-gas": 0
+          },
+          "inputsPerMinute": {
+            "crude-oil-barrel": 0,
+            "water-barrel": 4.8
+          },
+          "consumedPerMinute": {
+            "crude-oil-barrel": 0,
+            "water-barrel": 0
+          }
+        },
+        "crude-oil-barrel supplied": {
+          "measuredMinutes": 10,
+          "outputsPerMinute": {
+            "petroleum-gas": 3511.66
+          },
+          "inputsPerMinute": {
+            "crude-oil-barrel": 72,
+            "water-barrel": 95.3
+          },
+          "consumedPerMinute": {
+            "crude-oil-barrel": 0,
+            "water-barrel": 0
+          },
+          "recoverySeconds": {
+            "petroleum-gas": 95
+          }
+        }
+      },
+      "water-barrel withheld": {
+        "water-barrel withheld": {
+          "measuredMinutes": 20,
+          "outputsPerMinute": {
+            "petroleum-gas": 0
+          },
+          "inputsPerMinute": {
+            "crude-oil-barrel": 3.8,
+            "water-barrel": 0
+          },
+          "consumedPerMinute": {
+            "crude-oil-barrel": 0,
+            "water-barrel": 0
+          }
+        },
+        "water-barrel supplied": {
+          "measuredMinutes": 10,
+          "outputsPerMinute": {
+            "petroleum-gas": 3509.96
+          },
+          "inputsPerMinute": {
+            "crude-oil-barrel": 72,
+            "water-barrel": 95.4
+          },
+          "consumedPerMinute": {
+            "crude-oil-barrel": 0,
+            "water-barrel": 0
+          },
+          "recoverySeconds": {
+            "petroleum-gas": 71
+          }
+        }
+      }
+    },
+    "steady": {
+      "throttled": {
+        "outputsPerMinute": {
+          "petroleum-gas": 3509.51
+        },
+        "inputsPerMinute": {
+          "crude-oil-barrel": 72,
+          "water-barrel": 95.4
+        }
+      }
+    },
+    "outputsPerMinute": {
+      "petroleum-gas": 3509.51
+    },
+    "inputsPerMinute": {
+      "crude-oil-barrel": 72,
+      "water-barrel": 95.4
+    }
+  },
+  "outputsPerMinute": {
+    "petroleum-gas": 3509.51
+  },
+  "inputsPerMinute": {
+    "crude-oil-barrel": 72,
+    "water-barrel": 95.4
+  }
+}
