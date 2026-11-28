@@ -1,0 +1,560 @@
+{
+  "passed": true,
+  "errors": [],
+  "checksTotal": 50,
+  "checks": [
+    {
+      "name": "string matches the manifest hash",
+      "passed": true
+    },
+    {
+      "name": "entity numbers are 1..n in order",
+      "passed": true
+    },
+    {
+      "name": "only whitelisted entities: no belt but the ring and the stubs, no underground, splitter, pump, tank, module, beacon, robot",
+      "passed": true,
+      "detail": [
+        "fast-transport-belt",
+        "assembling-machine-3",
+        "foundry",
+        "fast-inserter",
+        "pipe",
+        "passive-provider-chest",
+        "constant-combinator",
+        "arithmetic-combinator",
+        "bulk-inserter",
+        "display-panel",
+        "substation"
+      ]
+    },
+    {
+      "name": "no entity carries modules, quality or items",
+      "passed": true
+    },
+    {
+      "name": "no two entities share a tile",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "every machine has a fixed recipe from the pinned dump and can craft its category",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "the three turbo recipes are the ones in the brief: metallurgy only, surface pressure 4000, ingredients as listed",
+      "passed": true
+    },
+    {
+      "name": "tungsten plate is 4 tungsten ore + 10 molten iron (foundry, 10 s, productivity allowed); molten iron is 500 lava + 1 calcite -> 250 molten iron + 10 stone",
+      "passed": true
+    },
+    {
+      "name": "the barrel recipes give 50 fluid and the empty barrel back (crafting-with-fluid, so an assembling machine 3)",
+      "passed": true
+    },
+    {
+      "name": "foundries craft only metallurgy recipes; assembling machines 3 craft no metallurgy-only recipe",
+      "passed": true
+    },
+    {
+      "name": "every arm picks up from an entity and drops on one",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "every arm hand size is pinned (fast 1, bulk 2) and every filtered arm is a quality-normal whitelist",
+      "passed": true
+    },
+    {
+      "name": "the ring is one closed loop of fast belts: every tile feeds the next, no tile has two feeders, two rows (0 east, 1 west), four turns",
+      "passed": true,
+      "detail": {
+        "tiles": 140,
+        "turns": 4
+      }
+    },
+    {
+      "name": "exactly one ring belt carries a control behaviour: it reads the whole ring on hold",
+      "passed": true
+    },
+    {
+      "name": "every arm is one of: ring -> machine, machine -> ring, machine -> machine, entrance belt -> ring, ring -> chest, ring -> barrel exit belt, lava foundry -> stone belt",
+      "passed": true,
+      "detail": {
+        "ringIn": 22,
+        "ringOut": 17,
+        "direct": 8,
+        "entrance": 7,
+        "collect": 3,
+        "waste": 1,
+        "stone": 1
+      }
+    },
+    {
+      "name": "no arm lifts an item its machine does not use; every ring arm has a filter",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "every direct hand-off carries an item the next machine uses",
+      "passed": true,
+      "detail": [
+        [
+          144,
+          [
+            "fast-splitter"
+          ]
+        ],
+        [
+          145,
+          [
+            "express-splitter"
+          ]
+        ],
+        [
+          153,
+          [
+            "fast-underground-belt"
+          ]
+        ],
+        [
+          154,
+          [
+            "express-underground-belt"
+          ]
+        ],
+        [
+          162,
+          [
+            "fast-transport-belt"
+          ]
+        ],
+        [
+          163,
+          [
+            "express-transport-belt"
+          ]
+        ],
+        [
+          324,
+          [
+            "copper-cable"
+          ]
+        ],
+        [
+          325,
+          [
+            "copper-cable"
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "every item ingredient of every machine is delivered by an arm (ring or direct); fluids are checked with the pipes",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "every arm that puts an item on the ring carries a product of its machine or the entrance item",
+      "passed": true
+    },
+    {
+      "name": "every item an arm takes off the ring is put on it by some arm",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "every item put on the ring is taken off by some arm (a machine, a chest or the waste exit)",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "the ring carries exactly the declared items",
+      "passed": true,
+      "detail": [
+        "advanced-circuit",
+        "barrel",
+        "calcite",
+        "copper-cable",
+        "copper-plate",
+        "electronic-circuit",
+        "iron-gear-wheel",
+        "iron-plate",
+        "lubricant-barrel",
+        "plastic-bar",
+        "processing-unit",
+        "splitter",
+        "sulfuric-acid-barrel",
+        "transport-belt",
+        "tungsten-ore",
+        "tungsten-plate",
+        "turbo-splitter",
+        "turbo-transport-belt",
+        "turbo-underground-belt",
+        "underground-belt"
+      ]
+    },
+    {
+      "name": "every arm that adds an item to the ring has exactly one item and the condition ring[item] < cap (the manifest cap)",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "no other arm has a circuit condition but the feeders and the three collectors",
+      "passed": true
+    },
+    {
+      "name": "lane room: all ring caps plus one hand per adding arm fit in three quarters of one lane",
+      "passed": true,
+      "detail": {
+        "capSum": 338,
+        "hands": 29,
+        "laneCapacity": 544,
+        "bound": 408
+      }
+    },
+    {
+      "name": "wire distances are within reach and every wire joins two entities",
+      "passed": true
+    },
+    {
+      "name": "every ring feeder is on the red wire net of the ring reader",
+      "passed": true
+    },
+    {
+      "name": "no collector or chest is on the ring net",
+      "passed": true
+    },
+    {
+      "name": "exactly one constant combinator: the caps, one signal per product, quality normal, at the manifest values",
+      "passed": true
+    },
+    {
+      "name": "exactly one arithmetic combinator: each signal x -1 into each signal",
+      "passed": true
+    },
+    {
+      "name": "three passive provider chests, each limited to the declared number of slots, on the red wire into the negating combinator",
+      "passed": true
+    },
+    {
+      "name": "the negating combinator output (green) joins the constant combinator and the three collectors; each collector enables only while cap - stock > 0 of its own product",
+      "passed": true
+    },
+    {
+      "name": "every collector fills the chest of its own product and each chest gets exactly one collector",
+      "passed": true
+    },
+    {
+      "name": "the chest input net holds nothing but the three chests and the input of the negating combinator (no wire to the ring)",
+      "passed": true
+    },
+    {
+      "name": "fluid rules: one fluid per pipe network, nothing mixed, no pipe without a machine port, no machine port without a pipe",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "four networks: lava, molten iron, lubricant, sulfuric acid",
+      "passed": true,
+      "detail": [
+        "lava",
+        "lubricant",
+        "molten-iron",
+        "sulfuric-acid"
+      ]
+    },
+    {
+      "name": "no machine port the recipe does not use faces a pipe or another machine port",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "lava foundry on the lava network and the molten iron network; gear and tungsten foundries on molten iron; turbo foundries and express makers on lubricant; processing unit on sulfuric acid",
+      "passed": true
+    },
+    {
+      "name": "the barrel emptiers put lubricant and sulfuric acid onto their networks",
+      "passed": true
+    },
+    {
+      "name": "the lava entrance pipe is the open end of the lava network, its outside tile free",
+      "passed": true
+    },
+    {
+      "name": "every machine that has fluid boxes in its recipe has all of them piped (no used port without a pipe)",
+      "passed": true
+    },
+    {
+      "name": "every electric entity is inside a substation supply area; the substations form one copper network",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "every panel is always shown, carries text and an icon",
+      "passed": true
+    },
+    {
+      "name": "every port has its panel, with the per-minute figure in the text",
+      "passed": true
+    },
+    {
+      "name": "inputs: one lava pipe, seven belts (tungsten ore, calcite, plastic, copper, iron, lubricant barrels, sulfuric acid barrels); two exits (stone, empty barrels); three output chests",
+      "passed": true
+    },
+    {
+      "name": "each belt entrance is a belt flowing into its arm with three free tiles beyond it; each exit flows away with three free tiles beyond it",
+      "passed": true
+    },
+    {
+      "name": "every recipe has a machine and no machine is asked for more than 103% of its speed at the target rates (the cable maker is the tightest, then tungsten plate)",
+      "passed": true,
+      "detail": {
+        "turbo-transport-belt": {
+          "machines": 1,
+          "crafts": 7,
+          "capacity": 480,
+          "use": 0.015
+        },
+        "tungsten-plate": {
+          "machines": 2,
+          "crafts": 46.67,
+          "capacity": 48,
+          "use": 0.972
+        },
+        "molten-iron-from-lava": {
+          "machines": 1,
+          "crafts": 4.65,
+          "capacity": 15,
+          "use": 0.31
+        },
+        "express-transport-belt": {
+          "machines": 1,
+          "crafts": 7,
+          "capacity": 150,
+          "use": 0.047
+        },
+        "casting-iron-gear-wheel": {
+          "machines": 1,
+          "crafts": 127.83,
+          "capacity": 240,
+          "use": 0.533
+        },
+        "fast-transport-belt": {
+          "machines": 1,
+          "crafts": 7,
+          "capacity": 150,
+          "use": 0.047
+        },
+        "transport-belt": {
+          "machines": 1,
+          "crafts": 6.75,
+          "capacity": 150,
+          "use": 0.045
+        },
+        "turbo-underground-belt": {
+          "machines": 1,
+          "crafts": 0.5,
+          "capacity": 120,
+          "use": 0.004
+        },
+        "express-underground-belt": {
+          "machines": 1,
+          "crafts": 0.5,
+          "capacity": 37.5,
+          "use": 0.013
+        },
+        "fast-underground-belt": {
+          "machines": 1,
+          "crafts": 0.5,
+          "capacity": 37.5,
+          "use": 0.013
+        },
+        "underground-belt": {
+          "machines": 1,
+          "crafts": 0.5,
+          "capacity": 75,
+          "use": 0.007
+        },
+        "turbo-splitter": {
+          "machines": 1,
+          "crafts": 1,
+          "capacity": 120,
+          "use": 0.008
+        },
+        "express-splitter": {
+          "machines": 1,
+          "crafts": 1,
+          "capacity": 37.5,
+          "use": 0.027
+        },
+        "fast-splitter": {
+          "machines": 1,
+          "crafts": 1,
+          "capacity": 37.5,
+          "use": 0.027
+        },
+        "splitter": {
+          "machines": 1,
+          "crafts": 1,
+          "capacity": 75,
+          "use": 0.013
+        },
+        "electronic-circuit": {
+          "machines": 1,
+          "crafts": 83,
+          "capacity": 150,
+          "use": 0.553
+        },
+        "copper-cable": {
+          "machines": 1,
+          "crafts": 152.5,
+          "capacity": 150,
+          "use": 1.017
+        },
+        "advanced-circuit": {
+          "machines": 2,
+          "crafts": 14,
+          "capacity": 25,
+          "use": 0.56
+        },
+        "processing-unit": {
+          "machines": 1,
+          "crafts": 2,
+          "capacity": 7.5,
+          "use": 0.267
+        }
+      }
+    },
+    {
+      "name": "the figures on the panels follow the recipes at the target (calcite, plastic, copper, iron, tungsten ore, lava, barrels)",
+      "passed": true
+    },
+    {
+      "name": "footprint matches the entities",
+      "passed": true
+    },
+    {
+      "name": "product caps default to one stack and fit the chest ceiling",
+      "passed": true
+    }
+  ],
+  "usage": {
+    "turbo-transport-belt": {
+      "machines": 1,
+      "crafts": 7,
+      "capacity": 480,
+      "use": 0.015
+    },
+    "tungsten-plate": {
+      "machines": 2,
+      "crafts": 46.67,
+      "capacity": 48,
+      "use": 0.972
+    },
+    "molten-iron-from-lava": {
+      "machines": 1,
+      "crafts": 4.65,
+      "capacity": 15,
+      "use": 0.31
+    },
+    "express-transport-belt": {
+      "machines": 1,
+      "crafts": 7,
+      "capacity": 150,
+      "use": 0.047
+    },
+    "casting-iron-gear-wheel": {
+      "machines": 1,
+      "crafts": 127.83,
+      "capacity": 240,
+      "use": 0.533
+    },
+    "fast-transport-belt": {
+      "machines": 1,
+      "crafts": 7,
+      "capacity": 150,
+      "use": 0.047
+    },
+    "transport-belt": {
+      "machines": 1,
+      "crafts": 6.75,
+      "capacity": 150,
+      "use": 0.045
+    },
+    "turbo-underground-belt": {
+      "machines": 1,
+      "crafts": 0.5,
+      "capacity": 120,
+      "use": 0.004
+    },
+    "express-underground-belt": {
+      "machines": 1,
+      "crafts": 0.5,
+      "capacity": 37.5,
+      "use": 0.013
+    },
+    "fast-underground-belt": {
+      "machines": 1,
+      "crafts": 0.5,
+      "capacity": 37.5,
+      "use": 0.013
+    },
+    "underground-belt": {
+      "machines": 1,
+      "crafts": 0.5,
+      "capacity": 75,
+      "use": 0.007
+    },
+    "turbo-splitter": {
+      "machines": 1,
+      "crafts": 1,
+      "capacity": 120,
+      "use": 0.008
+    },
+    "express-splitter": {
+      "machines": 1,
+      "crafts": 1,
+      "capacity": 37.5,
+      "use": 0.027
+    },
+    "fast-splitter": {
+      "machines": 1,
+      "crafts": 1,
+      "capacity": 37.5,
+      "use": 0.027
+    },
+    "splitter": {
+      "machines": 1,
+      "crafts": 1,
+      "capacity": 75,
+      "use": 0.013
+    },
+    "electronic-circuit": {
+      "machines": 1,
+      "crafts": 83,
+      "capacity": 150,
+      "use": 0.553
+    },
+    "copper-cable": {
+      "machines": 1,
+      "crafts": 152.5,
+      "capacity": 150,
+      "use": 1.017
+    },
+    "advanced-circuit": {
+      "machines": 2,
+      "crafts": 14,
+      "capacity": 25,
+      "use": 0.56
+    },
+    "processing-unit": {
+      "machines": 1,
+      "crafts": 2,
+      "capacity": 7.5,
+      "use": 0.267
+    }
+  }
+}
