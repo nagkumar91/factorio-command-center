@@ -1,0 +1,1119 @@
+{
+  "schema": 1,
+  "id": "05-nutrients",
+  "revision": 6,
+  "candidateSha256": "b5b0522145ebfaaf83e114381c091ef17288603ad4d264e90c65601b92f9218a",
+  "requiredGameVersion": "2.1.25",
+  "prototypeSha256": "5cdeb87f18d5a617ffd42b213bbac39cdbbbc9cddb8804e0153fc44a330f1456",
+  "intendedUse": "nutrients from bioflux and from spoilage, handed to the loop by provider chests PN1, PN2 and PN3, fuel and spoilage taken from requester chests",
+  "products": [
+    "nutrients"
+  ],
+  "targets": {
+    "nutrients": 1058
+  },
+  "equipment": {
+    "machines": [
+      "biochamber"
+    ],
+    "modules": {
+      "productivity-module-2": 4
+    },
+    "inserters": [
+      "bulk-inserter",
+      "fast-inserter"
+    ],
+    "chests": [
+      "passive-provider-chest",
+      "requester-chest"
+    ],
+    "transport": "none (robots)",
+    "power": "substation",
+    "beacons": 0,
+    "quality": "normal"
+  },
+  "footprint": {
+    "bounds": {
+      "left": 0,
+      "top": 0,
+      "right": 10,
+      "bottom": 12
+    },
+    "width": 10,
+    "height": 12,
+    "area": 120,
+    "includes": "all entities, panels, the substation and the chests; the chambers, inserters and requesters of the other blueprints are not part of it",
+    "counts": {
+      "biochamber": 2,
+      "bulk-inserter": 3,
+      "display-panel": 8,
+      "fast-inserter": 3,
+      "passive-provider-chest": 3,
+      "requester-chest": 3,
+      "substation": 1
+    },
+    "entities": 23
+  },
+  "placement": {
+    "frame": "blueprint tile (x, y) is world tile (x + worldOrigin.x, y + worldOrigin.y); a tile (x, y) has its centre at (x + 0.5, y + 0.5)",
+    "worldOrigin": {
+      "x": 180,
+      "y": 53
+    },
+    "surface": "nauvis",
+    "clearedArea": "x165-195, y50-72"
+  },
+  "inputPorts": [
+    {
+      "id": "IN-BF1",
+      "direction": "in",
+      "item": "bioflux",
+      "kind": "direct: brief 4's two bulk inserters from BF1 into the west face of NC",
+      "entity": 1,
+      "tile": {
+        "x": 0,
+        "y": 2
+      },
+      "worldTile": {
+        "x": 180,
+        "y": 55
+      },
+      "worldCentre": {
+        "x": 180.5,
+        "y": 55.5
+      },
+      "worldTiles": [
+        {
+          "x": 179,
+          "y": 55
+        },
+        {
+          "x": 179,
+          "y": 57
+        }
+      ],
+      "tiles": [
+        {
+          "x": -1,
+          "y": 2
+        },
+        {
+          "x": -1,
+          "y": 4
+        }
+      ],
+      "panel": 16,
+      "label": "IN: bioflux 76/min direct from BF1",
+      "perMinute": 76,
+      "maxPerMinute": 180
+    },
+    {
+      "id": "RQ-N6",
+      "direction": "in",
+      "item": "nutrients",
+      "kind": "requester chest",
+      "entity": 3,
+      "tile": {
+        "x": 1,
+        "y": 0
+      },
+      "worldTile": {
+        "x": 181,
+        "y": 53
+      },
+      "worldCentre": {
+        "x": 181.5,
+        "y": 53.5
+      },
+      "inserter": 4,
+      "inserterWorldTile": {
+        "x": 181,
+        "y": 54
+      },
+      "inserterWorldCentre": {
+        "x": 181.5,
+        "y": 54.5
+      },
+      "request": 44,
+      "panel": 17,
+      "label": "IN RQ-N6: nutrients 44 request (NC fuel 21.5/min)",
+      "perMinute": 21.5,
+      "maxPerMinute": 138.6
+    },
+    {
+      "id": "RQ-N7",
+      "direction": "in",
+      "item": "nutrients",
+      "kind": "requester chest",
+      "entity": 11,
+      "tile": {
+        "x": 5,
+        "y": 11
+      },
+      "worldTile": {
+        "x": 185,
+        "y": 64
+      },
+      "worldCentre": {
+        "x": 185.5,
+        "y": 64.5
+      },
+      "inserter": 12,
+      "inserterWorldTile": {
+        "x": 185,
+        "y": 63
+      },
+      "inserterWorldCentre": {
+        "x": 185.5,
+        "y": 63.5
+      },
+      "request": 8,
+      "panel": 18,
+      "label": "IN RQ-N7: nutrients 8 request (SR fuel 3.5/min)",
+      "perMinute": 3.5,
+      "maxPerMinute": 138.6
+    },
+    {
+      "id": "RQ-SP",
+      "direction": "in",
+      "item": "spoilage",
+      "kind": "requester chest",
+      "entity": 9,
+      "tile": {
+        "x": 8,
+        "y": 8
+      },
+      "worldTile": {
+        "x": 188,
+        "y": 61
+      },
+      "worldCentre": {
+        "x": 188.5,
+        "y": 61.5
+      },
+      "inserter": 10,
+      "inserterWorldTile": {
+        "x": 187,
+        "y": 61
+      },
+      "inserterWorldCentre": {
+        "x": 187.5,
+        "y": 61.5
+      },
+      "request": 720,
+      "panel": 19,
+      "label": "IN RQ-SP: spoilage 720 request (design 25/min, max 360)",
+      "perMinute": 25,
+      "maxPerMinute": 360
+    }
+  ],
+  "outputPorts": [
+    {
+      "id": "PN1",
+      "direction": "out",
+      "item": "nutrients",
+      "kind": "passive provider chest",
+      "entity": 5,
+      "tile": {
+        "x": 4,
+        "y": 2
+      },
+      "worldTile": {
+        "x": 184,
+        "y": 55
+      },
+      "worldCentre": {
+        "x": 184.5,
+        "y": 55.5
+      },
+      "inserter": 7,
+      "inserterWorldTile": {
+        "x": 183,
+        "y": 55
+      },
+      "inserterWorldCentre": {
+        "x": 183.5,
+        "y": 55.5
+      },
+      "cap": 96,
+      "panel": 20,
+      "label": "OUT PN1: nutrients, cap 96, about 529/min",
+      "perMinute": 529,
+      "maxPerMinute": 138.6
+    },
+    {
+      "id": "PN2",
+      "direction": "out",
+      "item": "nutrients",
+      "kind": "passive provider chest",
+      "entity": 6,
+      "tile": {
+        "x": 4,
+        "y": 4
+      },
+      "worldTile": {
+        "x": 184,
+        "y": 57
+      },
+      "worldCentre": {
+        "x": 184.5,
+        "y": 57.5
+      },
+      "inserter": 8,
+      "inserterWorldTile": {
+        "x": 183,
+        "y": 57
+      },
+      "inserterWorldCentre": {
+        "x": 183.5,
+        "y": 57.5
+      },
+      "cap": 96,
+      "panel": 21,
+      "label": "OUT PN2: nutrients, cap 96, about 529/min",
+      "perMinute": 529,
+      "maxPerMinute": 138.6
+    },
+    {
+      "id": "PN3",
+      "direction": "out",
+      "item": "nutrients",
+      "kind": "passive provider chest",
+      "entity": 13,
+      "tile": {
+        "x": 5,
+        "y": 5
+      },
+      "worldTile": {
+        "x": 185,
+        "y": 58
+      },
+      "worldCentre": {
+        "x": 185.5,
+        "y": 58.5
+      },
+      "inserter": 14,
+      "inserterWorldTile": {
+        "x": 185,
+        "y": 59
+      },
+      "inserterWorldCentre": {
+        "x": 185.5,
+        "y": 59.5
+      },
+      "cap": 63,
+      "panel": 22,
+      "label": "OUT PN3: nutrients from spoilage, 50% spoiled, cap 63 (take first)",
+      "perMinute": 4.3,
+      "maxPerMinute": 62.6
+    }
+  ],
+  "power": {
+    "entry": 15,
+    "panel": 23,
+    "label": "POWER: connect substation",
+    "externalPole": {
+      "x": 12,
+      "y": 9
+    },
+    "externalPoleWorld": {
+      "x": 192,
+      "y": 62
+    },
+    "poles": [
+      15
+    ]
+  },
+  "machines": [
+    {
+      "entity": 1,
+      "name": "biochamber",
+      "recipe": "nutrients-from-bioflux",
+      "role": "nutrient chamber NC",
+      "tile": {
+        "x": 0,
+        "y": 2
+      },
+      "worldTile": {
+        "x": 180,
+        "y": 55
+      },
+      "direction": 0,
+      "modules": {
+        "productivity-module-2": 4
+      }
+    },
+    {
+      "entity": 2,
+      "name": "biochamber",
+      "recipe": "nutrients-from-spoilage",
+      "role": "spoilage recycler SR",
+      "tile": {
+        "x": 4,
+        "y": 7
+      },
+      "worldTile": {
+        "x": 184,
+        "y": 60
+      },
+      "direction": 0,
+      "modules": {
+        "productivity-module-2": 4
+      }
+    }
+  ],
+  "chests": [
+    {
+      "entity": 3,
+      "name": "requester-chest",
+      "tile": {
+        "x": 1,
+        "y": 0
+      },
+      "worldTile": {
+        "x": 181,
+        "y": 53
+      },
+      "worldCentre": {
+        "x": 181.5,
+        "y": 53.5
+      },
+      "request": 44,
+      "item": "nutrients"
+    },
+    {
+      "entity": 5,
+      "name": "passive-provider-chest",
+      "tile": {
+        "x": 4,
+        "y": 2
+      },
+      "worldTile": {
+        "x": 184,
+        "y": 55
+      },
+      "worldCentre": {
+        "x": 184.5,
+        "y": 55.5
+      }
+    },
+    {
+      "entity": 6,
+      "name": "passive-provider-chest",
+      "tile": {
+        "x": 4,
+        "y": 4
+      },
+      "worldTile": {
+        "x": 184,
+        "y": 57
+      },
+      "worldCentre": {
+        "x": 184.5,
+        "y": 57.5
+      }
+    },
+    {
+      "entity": 9,
+      "name": "requester-chest",
+      "tile": {
+        "x": 8,
+        "y": 8
+      },
+      "worldTile": {
+        "x": 188,
+        "y": 61
+      },
+      "worldCentre": {
+        "x": 188.5,
+        "y": 61.5
+      },
+      "request": 720,
+      "item": "spoilage"
+    },
+    {
+      "entity": 11,
+      "name": "requester-chest",
+      "tile": {
+        "x": 5,
+        "y": 11
+      },
+      "worldTile": {
+        "x": 185,
+        "y": 64
+      },
+      "worldCentre": {
+        "x": 185.5,
+        "y": 64.5
+      },
+      "request": 8,
+      "item": "nutrients"
+    },
+    {
+      "entity": 13,
+      "name": "passive-provider-chest",
+      "tile": {
+        "x": 5,
+        "y": 5
+      },
+      "worldTile": {
+        "x": 185,
+        "y": 58
+      },
+      "worldCentre": {
+        "x": 185.5,
+        "y": 58.5
+      }
+    }
+  ],
+  "roles": {
+    "1": "nutrient chamber NC",
+    "2": "spoilage recycler SR"
+  },
+  "routes": [
+    {
+      "inserter": 4,
+      "label": "RQ-N6 -> NC fuel",
+      "source": 3,
+      "dest": 1
+    },
+    {
+      "inserter": 7,
+      "label": "NC -> PN1 (enabled while PN1 holds fewer than 96 nutrients)",
+      "source": 1,
+      "dest": 5,
+      "cap": 96
+    },
+    {
+      "inserter": 8,
+      "label": "NC -> PN2 (enabled while PN2 holds fewer than 96 nutrients)",
+      "source": 1,
+      "dest": 6,
+      "cap": 96
+    },
+    {
+      "inserter": 10,
+      "label": "RQ-SP -> SR spoilage",
+      "source": 9,
+      "dest": 2
+    },
+    {
+      "inserter": 12,
+      "label": "RQ-N7 -> SR fuel",
+      "source": 11,
+      "dest": 2
+    },
+    {
+      "inserter": 14,
+      "label": "SR -> PN3 (enabled while PN3 holds fewer than 63 nutrients)",
+      "source": 2,
+      "dest": 13,
+      "cap": 63
+    }
+  ],
+  "wires": [
+    [
+      5,
+      1,
+      7,
+      1
+    ],
+    [
+      6,
+      1,
+      8,
+      1
+    ],
+    [
+      13,
+      1,
+      14,
+      1
+    ]
+  ],
+  "technologyClosure": [
+    "steam-power",
+    "electronics",
+    "automation-science-pack",
+    "steel-processing",
+    "logistic-science-pack",
+    "advanced-material-processing",
+    "automation",
+    "automation-2",
+    "concrete",
+    "engine",
+    "fluid-handling",
+    "oil-gathering",
+    "oil-processing",
+    "flammables",
+    "plastics",
+    "advanced-circuit",
+    "sulfur-processing",
+    "chemical-science-pack",
+    "advanced-oil-processing",
+    "rocket-fuel",
+    "processing-unit",
+    "lubricant",
+    "electric-engine",
+    "battery",
+    "robotics",
+    "logistic-robotics",
+    "low-density-structure",
+    "advanced-material-processing-2",
+    "rocket-silo",
+    "space-platform",
+    "space-science-pack",
+    "space-platform-thruster",
+    "landfill",
+    "planet-discovery-gleba",
+    "agriculture",
+    "yumako",
+    "jellynut",
+    "biochamber",
+    "logistic-system",
+    "fast-inserter",
+    "construction-robotics",
+    "logistics",
+    "logistics-2",
+    "bulk-inserter",
+    "electric-energy-distribution-1",
+    "electric-energy-distribution-2",
+    "circuit-network",
+    "bioflux",
+    "modules",
+    "productivity-module",
+    "productivity-module-2",
+    "inserter-capacity-bonus-1",
+    "inserter-capacity-bonus-2",
+    "worker-robots-speed-1",
+    "worker-robots-speed-2",
+    "utility-science-pack",
+    "worker-robots-speed-3",
+    "worker-robots-speed-4",
+    "worker-robots-storage-1",
+    "railway",
+    "production-science-pack",
+    "worker-robots-storage-2"
+  ],
+  "operatingResearch": {
+    "list": [
+      "bulk-inserter",
+      "inserter-capacity-bonus-1",
+      "inserter-capacity-bonus-2",
+      "worker-robots-speed-1",
+      "worker-robots-speed-2",
+      "worker-robots-speed-3",
+      "worker-robots-speed-4",
+      "worker-robots-storage-1",
+      "worker-robots-storage-2"
+    ],
+    "bulkBonus": 3,
+    "itemsPerSwing": 4,
+    "needPerSwing": 4,
+    "speedBonus": 1.75,
+    "storageBonus": 2,
+    "payload": 3,
+    "tilesPerSecond": 8.25
+  },
+  "requirements": [
+    {
+      "recipe": "biochamber",
+      "technology": "biochamber"
+    },
+    {
+      "recipe": "requester-chest",
+      "technology": "logistic-system"
+    },
+    {
+      "recipe": "fast-inserter",
+      "technology": "fast-inserter"
+    },
+    {
+      "recipe": "passive-provider-chest",
+      "technology": "construction-robotics"
+    },
+    {
+      "recipe": "bulk-inserter",
+      "technology": "bulk-inserter"
+    },
+    {
+      "recipe": "substation",
+      "technology": "electric-energy-distribution-2"
+    },
+    {
+      "recipe": "display-panel",
+      "technology": "circuit-network"
+    },
+    {
+      "recipe": "nutrients-from-bioflux",
+      "technology": "bioflux"
+    },
+    {
+      "recipe": "nutrients-from-spoilage",
+      "technology": "agriculture"
+    },
+    {
+      "recipe": "productivity-module-2",
+      "technology": "productivity-module-2"
+    }
+  ],
+  "sizing": {
+    "speed": 1.2,
+    "baseProductivity": 0.5,
+    "moduleProductivity": 0.06,
+    "productivity": 0.74,
+    "moduleSpeed": -0.1,
+    "moduleConsumption": 0.6,
+    "burnPerSecond": 0.85,
+    "nc": {
+      "recipe": "nutrients-from-bioflux",
+      "recipeSeconds": 2,
+      "nutrientsPerCraft": 69.6,
+      "biofluxPerCraft": 5,
+      "craftSeconds": 1.6666666666666667,
+      "craftsPerMinuteMax": 36,
+      "fuelPerCraft": 1.4166666666666667
+    },
+    "sr": {
+      "recipe": "nutrients-from-spoilage",
+      "recipeSeconds": 2,
+      "nutrientsPerCraft": 1.74,
+      "spoilagePerCraft": 10,
+      "percentSpoiled": 0.5,
+      "craftSeconds": 1.6666666666666667,
+      "craftsPerMinuteMax": 36,
+      "fuelPerCraft": 1.4166666666666667,
+      "maxSpoilagePerMinute": 360,
+      "maxMadePerMinute": 62.64,
+      "maxBurnedPerMinute": 51,
+      "design": {
+        "spoilagePerMinute": 25,
+        "crafts": 2.5,
+        "madePerMinute": 4.35,
+        "burnedPerMinute": 3.541666666666667,
+        "netPerMinute": 0.8083333333333331
+      },
+      "max": {
+        "netPerMinute": 11.64
+      }
+    },
+    "consumers": {
+      "N1": 24.2,
+      "N2": 24.2,
+      "N3": 19.4,
+      "N4": 46.5,
+      "N5": 21,
+      "yard": 902,
+      "NC": 21.535514951519602,
+      "SR": 3.541666666666667
+    },
+    "consumersPerMinute": 1062.3771816181863,
+    "requiredCraftsPerMinute": 15.201539965778542,
+    "utilization": 0.42226499904940396,
+    "perMinute": {
+      "bioflux": 76.00769982889271,
+      "nutrients": 1058.0271816181864,
+      "ownFuel": 21.535514951519602,
+      "yard": 902,
+      "srReturn": 4.35,
+      "srFuel": 3.541666666666667,
+      "toRequesters": 1040.8416666666667
+    },
+    "maxPerMinute": {
+      "bioflux": 180,
+      "nutrients": 2505.6
+    },
+    "inserterPerMinute": {
+      "perItemPerSwing": 138.6
+    },
+    "tripsPerMinute": 346.94722222222225
+  },
+  "requests": {
+    "RQ-N6": 44,
+    "RQ-N7": 8,
+    "RQ-SP": 720,
+    "RQ-N1": 49,
+    "RQ-N2": 49,
+    "RQ-N3": 39,
+    "RQ-N4": 93,
+    "RQ-N5": 42
+  },
+  "caps": {
+    "PN1": 96,
+    "PN2": 96,
+    "PN3": 63
+  },
+  "foreignTiles": [
+    {
+      "label": "brief 4 bioflux chambers BF1, BF2",
+      "tiles": 18
+    },
+    {
+      "label": "brief 4 inserters BF1 to NC (direct), BF2 out, provider PB",
+      "tiles": 4
+    },
+    {
+      "label": "brief 4 requesters RQ-M1, RQ-J1, RQ-M2, RQ-J2 and their inserters",
+      "tiles": 8
+    },
+    {
+      "label": "brief 4 requesters RQ-N4, RQ-N5 and their inserters",
+      "tiles": 4
+    },
+    {
+      "label": "brief 3 jellynut chamber JP1",
+      "tiles": 9
+    },
+    {
+      "label": "brief 3 jelly inserters and providers PJ1a, PJ1b",
+      "tiles": 4
+    },
+    {
+      "label": "brief 3 seeds provider S3, its inserter, requester RQ-N3 and its inserter",
+      "tiles": 4
+    },
+    {
+      "label": "brief 3 tower T2 and its requester RQ-S2",
+      "tiles": 26
+    },
+    {
+      "label": "existing roboport (173,68)",
+      "tiles": 25
+    },
+    {
+      "label": "brief 6 egg cell yard",
+      "tiles": 625
+    }
+  ],
+  "testFixtures": {
+    "description": "Stand-ins the native test adds around the blueprint (never part of the string): brief 4's bioflux chamber BF1 with its two bulk inserters into NC, its fuel requester RQ-N4 and inserter, the consumers (requester chests with their requests, drained at their figure), a spoilage source provider, the existing roboport (173,68) with the free robots, outside power.",
+    "frame": "every position below is a world tile (the top-left tile of a chamber, the tile of a chest or inserter) except the roboport, whose position is its centre point",
+    "bf1": {
+      "world": [
+        176,
+        55
+      ],
+      "inserters": [
+        [
+          179,
+          55
+        ],
+        [
+          179,
+          57
+        ]
+      ]
+    },
+    "rqN4": {
+      "chest": [
+        177,
+        53
+      ],
+      "inserter": [
+        177,
+        54
+      ],
+      "request": 93
+    },
+    "consumers": [
+      {
+        "id": "RQ-N1",
+        "world": [
+          166,
+          59
+        ],
+        "request": 49,
+        "perMinute": 24.2
+      },
+      {
+        "id": "RQ-N2",
+        "world": [
+          159,
+          60
+        ],
+        "request": 49,
+        "perMinute": 24.2
+      },
+      {
+        "id": "RQ-N3",
+        "world": [
+          188,
+          59
+        ],
+        "request": 39,
+        "perMinute": 19.4
+      },
+      {
+        "id": "RQ-N5",
+        "world": [
+          177,
+          64
+        ],
+        "request": 42,
+        "perMinute": 21
+      },
+      {
+        "id": "YE1",
+        "world": [
+          176,
+          78
+        ],
+        "request": 268,
+        "perMinute": 134
+      },
+      {
+        "id": "YE2",
+        "world": [
+          182,
+          78
+        ],
+        "request": 268,
+        "perMinute": 134
+      },
+      {
+        "id": "YE3",
+        "world": [
+          188,
+          78
+        ],
+        "request": 268,
+        "perMinute": 134
+      },
+      {
+        "id": "YE4",
+        "world": [
+          176,
+          90
+        ],
+        "request": 268,
+        "perMinute": 134
+      },
+      {
+        "id": "YE5",
+        "world": [
+          182,
+          90
+        ],
+        "request": 268,
+        "perMinute": 134
+      },
+      {
+        "id": "YE6",
+        "world": [
+          188,
+          90
+        ],
+        "request": 268,
+        "perMinute": 134
+      },
+      {
+        "id": "YP1",
+        "world": [
+          179,
+          84
+        ],
+        "request": 66,
+        "perMinute": 32.666666666666664
+      },
+      {
+        "id": "YP2",
+        "world": [
+          185,
+          84
+        ],
+        "request": 66,
+        "perMinute": 32.666666666666664
+      },
+      {
+        "id": "YP3",
+        "world": [
+          182,
+          92
+        ],
+        "request": 66,
+        "perMinute": 32.666666666666664
+      }
+    ],
+    "spoilageSource": {
+      "id": "SPOIL-OUT",
+      "world": [
+        173,
+        58
+      ]
+    },
+    "roboport": {
+      "world": [
+        173,
+        68
+      ]
+    },
+    "chargers": [
+      [
+        183,
+        47
+      ],
+      [
+        195,
+        66
+      ],
+      [
+        165,
+        47
+      ],
+      [
+        160,
+        72
+      ],
+      [
+        185,
+        72
+      ],
+      [
+        150,
+        56
+      ],
+      [
+        196,
+        80
+      ],
+      [
+        166,
+        82
+      ]
+    ],
+    "topUp": {
+      "yumako-mash": 30,
+      "jelly": 24
+    }
+  },
+  "status": {
+    "static": "static-audit.json",
+    "native": "native-report.json; qualified only when that report passed for candidateSha256"
+  },
+  "measured": {
+    "outputsPerMinute": {
+      "nutrients": 1058.7,
+      "PN3": 4.4
+    },
+    "inputsPerMinute": {
+      "bioflux": 76.1,
+      "spoilage": 25.3
+    },
+    "steady": {
+      "minutes": 30,
+      "nutrientsMadePerMinute": 1058.7,
+      "biofluxIntoNCPerMinute": 76.1,
+      "takenPerMinute": 990.8,
+      "srTakesSpoilagePerMinute": 25.3,
+      "srMakesPerMinute": 4.4,
+      "nutrientsBurnedPerMinute": 71.9,
+      "ncWorkingShare": 0.43,
+      "maxHeld": {
+        "PN1": 99,
+        "PN2": 36,
+        "PN3": 2
+      },
+      "lowestRequester": {
+        "requester": "YP3",
+        "share": 0.86
+      },
+      "minStockShare": {
+        "RQ-N1": 0.9,
+        "RQ-N2": 0.9,
+        "RQ-N3": 0.92,
+        "RQ-N5": 0.9,
+        "YE1": 0.94,
+        "YE2": 0.93,
+        "YE3": 0.93,
+        "YE4": 0.91,
+        "YE5": 0.9,
+        "YE6": 0.91,
+        "YP1": 0.88,
+        "YP2": 0.89,
+        "YP3": 0.86,
+        "RQ-N4": 0.97,
+        "RQ-N6": 1,
+        "RQ-N7": 0.88
+      },
+      "handFedNutrients": 30,
+      "botsInFlight": {
+        "mean": 21.6,
+        "p95": 27
+      },
+      "botsSeen": 56,
+      "spoiledAtConsumers": 0
+    },
+    "blackStart": {
+      "selfFeedingMinute": 3,
+      "handFedNutrients": 30,
+      "takenPerMinute": 939.9
+    },
+    "spoilage": {
+      "design": {
+        "injectedPerMinute": 24.9,
+        "srTakesPerMinute": 25.5,
+        "srMakesPerMinute": 4.43,
+        "pn3SpoilPercentMax": 0.53,
+        "sourceAtEnd": 0,
+        "sourceMax": 3,
+        "srWorkingShare": 0.07
+      },
+      "maximum": {
+        "injectedPerMinute": 360,
+        "srTakesPerMinute": 359.6,
+        "srMakesPerMinute": 62.6,
+        "burnedPerMinute": 122.9,
+        "srWorkingShare": 0.99,
+        "sourceMax": 18,
+        "srInputPeak": 22,
+        "takenByConsumersPerMinute": 990.4,
+        "srFuelEmptySeconds": 0
+      },
+      "drainedSourceAtEnd": 0
+    },
+    "capped": {
+      "stoppedMinutes": 3,
+      "maxHeld": {
+        "PN1": 99,
+        "PN2": 99,
+        "PN3": 2
+      },
+      "ncStatusAtEnd": "full_output",
+      "ncOutputAtEnd": 76,
+      "takenWhileStopped": 0,
+      "spoiledAtConsumersAfterStop": 387,
+      "recoverySeconds": 60,
+      "takenAfterRelease": 990.7
+    },
+    "limit": {
+      "insertersAlonePerMinute": 1194.4,
+      "insertersAlonePerSecond": 19.9,
+      "ncWorkingShare": 0.74,
+      "robotsDeliveredPerMinute": 1156.5,
+      "robotsTripsPerMinute": 385.5,
+      "botsInFlightMean": 21.2,
+      "botsInFlightP95": 26,
+      "botMinEnergyJ": 82643
+    },
+    "findings": {
+      "insertersFirstStack": {
+        "minutes": 15,
+        "spoiledInConsumerChestsPerMinute": 166.7,
+        "ncNutrientsPerMinute": 1178.7,
+        "lowestRequester": {
+          "requester": "YE5",
+          "share": 0.19
+        },
+        "note": "a request above one stack (100) leaves stale stacks when the consumer's inserter takes from the first stack"
+      }
+    }
+  },
+  "outputsPerMinute": {
+    "nutrients": 1058.7,
+    "PN3": 4.4
+  },
+  "inputsPerMinute": {
+    "bioflux": 76.1,
+    "spoilage": 25.3
+  }
+}

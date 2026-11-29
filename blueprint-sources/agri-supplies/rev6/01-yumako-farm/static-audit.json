@@ -1,0 +1,126 @@
+{
+  "passed": true,
+  "errors": [],
+  "checks": [
+    {
+      "name": "manifest hash is the string hash",
+      "passed": true
+    },
+    {
+      "name": "no two entities share a tile",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "the blueprint has no tiles (the natural soil is never replaced or extended)",
+      "passed": true
+    },
+    {
+      "name": "exactly one agricultural tower, T1, at (162.5, 56.5)",
+      "passed": true
+    },
+    {
+      "name": "the tower stands on the natural soil square (x 120..164, y 15..59)",
+      "passed": true
+    },
+    {
+      "name": "only the listed tiles are built on soil: the tower, the two output inserters at (164, 56) and (162, 58), the seed chest and its inserter (the brief tiles) and the spoilage inserter and chest at (163, 53) and (163, 54) (one addition)",
+      "passed": true,
+      "detail": [
+        "161,55",
+        "161,56",
+        "161,57",
+        "162,53",
+        "162,54",
+        "162,55",
+        "162,56",
+        "162,57",
+        "162,58",
+        "163,53",
+        "163,54",
+        "163,55",
+        "163,56",
+        "163,57",
+        "164,56"
+      ]
+    },
+    {
+      "name": "the substation is off the soil (x >= 165) at tiles 165..166, 50..51",
+      "passed": true
+    },
+    {
+      "name": "two bulk inserters take from the tower and drop on the chamber contact tiles (165, 56) in YP1 and (162, 59) in YP2: east face (164.5, 56.5) facing west, south face (162.5, 58.5) facing north",
+      "passed": true,
+      "detail": [
+        [
+          "163,56",
+          "165,56"
+        ],
+        [
+          "162,57",
+          "162,59"
+        ]
+      ]
+    },
+    {
+      "name": "the drop tiles lie inside the chambers YP1 (166.5, 56.5) and YP2 (162.5, 60.5), whose 3 x 3 boxes touch no entity of this blueprint",
+      "passed": true
+    },
+    {
+      "name": "the chambers are fed by direct insertion: one inserter stands between the tower and each chamber (no belt, no chest between)",
+      "passed": true
+    },
+    {
+      "name": "every output inserter passes only yumako (whitelist), so spoilage can never reach a chamber",
+      "passed": true
+    },
+    {
+      "name": "one filtered inserter (spoilage only) takes from the tower at (163.5, 54.5) into a passive provider chest at (163.5, 53.5)",
+      "passed": true
+    },
+    {
+      "name": "one plain inserter takes from the requester chest and drops into the tower",
+      "passed": true
+    },
+    {
+      "name": "the requester chest is at (162.5, 53.5) and requests yumako-seed 30",
+      "passed": true
+    },
+    {
+      "name": "the tower has 3 input slots of 10 seeds: the 30 seeds the chest asks for fill them exactly",
+      "passed": true
+    },
+    {
+      "name": "the one substation covers every electric entity (tower, two bulk inserters, two inserters; the chests take no power)",
+      "passed": true
+    },
+    {
+      "name": "the same substation also reaches both chambers YP1 and YP2 (brief 2 may use it as their power pole)",
+      "passed": true
+    },
+    {
+      "name": "the substation stands at y 50..51, above brief 2 box (rows 53 and below)",
+      "passed": true
+    },
+    {
+      "name": "only the eight entities of the design, no modules, quality, recipes, belts or chambers (rev 6: no belts)",
+      "passed": true
+    },
+    {
+      "name": "the yumako tree stands only on soil the pinned prototype lists (natural soil is one of them)",
+      "passed": true
+    },
+    {
+      "name": "the target is the coordinator figure: 60 packs x 1.14 = 68.4, quoted 68.5; one seed per harvested tree",
+      "passed": true
+    },
+    {
+      "name": "the seed return of the pinned recipe with the chamber productivity covers the need (2% x 1.74 x 68.5 > 1.37 a minute)",
+      "passed": true
+    },
+    {
+      "name": "the tower needs pressure 1000..2000: nauvis has 1000 (pinned condition)",
+      "passed": true
+    }
+  ]
+}

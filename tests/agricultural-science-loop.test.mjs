@@ -7,7 +7,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {createHash} from 'node:crypto';
-import {BUILDS,ID,TITLE,SAVE,VIEWS,FAMILY,STRING_URL,loadBuilds,verifyBuild,describe,renderPage,originOf,mapData,pointOf,handoffRows,supplyItems,checkSave} from '../scripts/agricultural-science-loop.mjs';
+import {BUILDS,ID,TITLE,SAVE,VIEWS,FAMILY,STRING_URL,loadBuilds,verifyBuild,describe,renderPage,rev6YardOverlap,originOf,mapData,pointOf,handoffRows,supplyItems,checkSave} from '../scripts/agricultural-science-loop.mjs';
 import {readmeLines} from '../scripts/vulcanus-foundry-builds.mjs';
 import '../site/flight-plans.js';
 
@@ -91,8 +91,8 @@ test('evidence gate: a changed string, a failed report, a report for another str
  assert.throws(()=>describe({...b,readme:b.readme.replace('## Open numbers','## Other')},names),/no "Open numbers" section/);
 });
 
-test('stale-page check: the committed page is a fresh render of the committed blueprint files, and follows a re-released blueprint',()=>{
- const fresh=renderPage(views,nav(),builds);
+test('stale-page check: the committed page is a fresh render of the committed blueprint files, and follows a re-released blueprint',async()=>{
+ const fresh=renderPage(views,nav(),builds,await rev6YardOverlap());
  assert.equal(fresh,html,'run npm run build: the page on disk is out of date');
  const edited=structuredClone(builds.map(b=>({...b})));
  const b=edited[4];b.m={...b.m,candidateSha256:'f'.repeat(64)};b.ports={...b.ports,candidateSha256:'f'.repeat(64)};b.code='x';b.hash='f'.repeat(64);

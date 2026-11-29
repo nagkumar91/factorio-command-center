@@ -1,0 +1,252 @@
+{
+  "passed": true,
+  "checksTotal": 34,
+  "checks": [
+    {
+      "name": "All entity names exist in the pinned prototypes",
+      "passed": true
+    },
+    {
+      "name": "Unique entity IDs",
+      "passed": true
+    },
+    {
+      "name": "Blueprint version is 2.1.25",
+      "passed": true
+    },
+    {
+      "name": "Only the entities the brief allows: biochambers, fast inserters (seed and fuel arms), bulk inserters (the mash arms only), medium poles, passive provider and requester chests, display panels",
+      "passed": true
+    },
+    {
+      "name": "No belt, underground belt, pipe, splitter, loader, roboport, robot, beacon, tile, nonnormal quality or custom inserter reach (no belts anywhere)",
+      "passed": true
+    },
+    {
+      "name": "Native collision boxes do not overlap",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Published footprint is the selection-box envelope of all entities, with its top-left tile at the anchor",
+      "passed": true,
+      "detail": {
+        "bounds": {
+          "left": 0,
+          "top": 0,
+          "right": 11,
+          "bottom": 11
+        },
+        "width": 11,
+        "height": 11,
+        "area": 121
+      }
+    },
+    {
+      "name": "Footprint entity counts match",
+      "passed": true
+    },
+    {
+      "name": "In world tiles the footprint lies inside the brief's box x158-172, y52-65 and clear of the roboport (171-175, 66-70); every chest is inside the roboport's logistic area (y <= 92.5)",
+      "passed": true,
+      "detail": {
+        "left": 159,
+        "right": 170,
+        "top": 53,
+        "bottom": 64
+      }
+    },
+    {
+      "name": "Machines are exactly the manifest list (entity, name, recipe, direction)",
+      "passed": true
+    },
+    {
+      "name": "Two biochambers on the fixed recipe yumako-processing, centred where the brief says (world (166.5, 56.5) and (162.5, 60.5)); the recipe is makeable in a biochamber",
+      "passed": true
+    },
+    {
+      "name": "Each biochamber requests exactly 4 productivity-module-2 (it has 4 slots, allows productivity, and the recipe allows productivity); no other entity carries items",
+      "passed": true
+    },
+    {
+      "name": "The brief's cell: productivity 1.74 (base 0.5 plus four modules), crafting speed 1.2, 1.7 MW = 0.85 nutrients a second while crafting",
+      "passed": true,
+      "detail": {
+        "productivity": 0.74,
+        "speed": 1.2,
+        "power": 1700000
+      }
+    },
+    {
+      "name": "One chamber alone can carry the target (case (c)): 68.5 fruit a minute <= 72; two chambers have 2.1 times the need",
+      "passed": true,
+      "detail": {
+        "craftsPerMinuteEach": 72
+      }
+    },
+    {
+      "name": "Figures follow from the recipe: mash 2 x 1.74 = 3.48 and seeds 0.02 x 1.74 per craft; 68.5 fruit a minute give 238.4 mash, 2.38 seeds, 48.5 nutrients",
+      "passed": true,
+      "detail": {
+        "yumako": 68.5,
+        "yumako-mash": 238.38,
+        "yumako-seed": 2.3838,
+        "nutrients": 48.520833333333336,
+        "nutrientsEach": 24.260416666666668
+      }
+    },
+    {
+      "name": "The biochamber burns nutrients (its only fuel); yumako, mash and seeds are chemical fuel and cannot",
+      "passed": true
+    },
+    {
+      "name": "Every inserter has exactly one declared route: a mash arm, a seed arm and a fuel arm for each chamber (six)",
+      "passed": true
+    },
+    {
+      "name": "Every inserter picks up from and drops onto exactly the entities of its route",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Mash arms: one bulk-inserter per chamber at the brief's (168.5, 56.5) and (164.5, 60.5), whitelist yumako-mash only, dropping into the passive provider crates PM1 (169.5, 56.5) and PM2 (165.5, 60.5)",
+      "passed": true
+    },
+    {
+      "name": "The circuit cap: each mash arm has a red wire to its crate and works only while the crate holds fewer than 120 mash (one minute of a chamber's 119 a minute, half the 3 minute life); wire length within reach",
+      "passed": true
+    },
+    {
+      "name": "Seed arms are the brief's (166.5, 54.5) and (162.5, 62.5): fast inserter whitelisted to yumako-seed and spoilage, into the crates S1 (166.5, 53.5) and S2 (162.5, 63.5)",
+      "passed": true
+    },
+    {
+      "name": "Fuel arms are the brief's (166.5, 58.5) and (160.5, 60.5): fast inserters without a filter, from the requester crates RQ-N1 (166.5, 59.5) and RQ-N2 (159.5, 60.5) into the chambers",
+      "passed": true
+    },
+    {
+      "name": "Four passive provider crates (PM1, PM2, S1, S2; 48 slots) and two requester crates (RQ-N1, RQ-N2); no inserter takes from a provider crate (only robots do)",
+      "passed": true
+    },
+    {
+      "name": "Each requester crate asks for exactly 49 nutrients (two minutes of 24.3 a minute, rounded up) and nothing else; nutrients spoil in 5 minutes, so two minutes of stock stays fresh",
+      "passed": true
+    },
+    {
+      "name": "Brief 1's tiles are clear: the tower (162.5, 56.5), its seed requester (162.5, 53.5) with inserter (162.5, 54.5), and the two tower inserters (164.5, 56.5) and (162.5, 58.5)",
+      "passed": true
+    },
+    {
+      "name": "A tower inserter at (164.5, 56.5) facing east drops into YP1 and one at (162.5, 58.5) facing south drops into YP2",
+      "passed": true,
+      "detail": [
+        1,
+        2
+      ]
+    },
+    {
+      "name": "Every inserter is inside a medium pole's supply area (the biochambers burn nutrients and need no power)",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Three medium poles joined by copper wire (all within reach); the entry pole is (164.5, 58.5) and also powers brief 1's two tower inserters; room outside for an external pole within wire reach",
+      "passed": true,
+      "detail": {
+        "wires": 2
+      }
+    },
+    {
+      "name": "No other wire in the string: two red wires (mash arm to crate) and two copper wires (poles)",
+      "passed": true
+    },
+    {
+      "name": "Port world coordinates are the brief's: fruit (164.5, 56.5) and (162.5, 58.5); nutrients RQ-N1 (166.5, 59.5), RQ-N2 (159.5, 60.5); mash PM1 (169.5, 56.5), PM2 (165.5, 60.5); seeds S1 (166.5, 53.5), S2 (162.5, 63.5)",
+      "passed": true,
+      "detail": [
+        [
+          "IN-FRUIT-1",
+          {
+            "x": 164.5,
+            "y": 56.5
+          }
+        ],
+        [
+          "IN-FRUIT-2",
+          {
+            "x": 162.5,
+            "y": 58.5
+          }
+        ],
+        [
+          "RQ-N1",
+          {
+            "x": 166.5,
+            "y": 59.5
+          }
+        ],
+        [
+          "RQ-N2",
+          {
+            "x": 159.5,
+            "y": 60.5
+          }
+        ],
+        [
+          "PM1",
+          {
+            "x": 169.5,
+            "y": 56.5
+          }
+        ],
+        [
+          "PM2",
+          {
+            "x": 165.5,
+            "y": 60.5
+          }
+        ],
+        [
+          "S1",
+          {
+            "x": 166.5,
+            "y": 53.5
+          }
+        ],
+        [
+          "S2",
+          {
+            "x": 162.5,
+            "y": 63.5
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Every port has a display panel with its item icon, \"IN:\"/\"OUT:\" text and the per-minute figure, within three tiles",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "The port set is exactly: fruit (two tower inserters) and nutrients (two requester crates) in; mash (two provider crates) and seeds (two provider crates) out; nine panels (eight ports and the power label)",
+      "passed": true
+    },
+    {
+      "name": "Robot arithmetic from the pinned technologies: speed research 1-4 gives +175% (8.25 tiles a second), storage 1-2 a payload of 3; the four mash legs need 3, 2, 3, 2 robots (the brief: 3+3+2+2), nutrients 2+2, seeds 1",
+      "passed": true,
+      "detail": {
+        "mash": [
+          3,
+          2,
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "name": "Blueprint label and description are set, four icons",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

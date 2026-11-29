@@ -1,0 +1,874 @@
+{
+  "schema": 1,
+  "id": "02-yumako-processing",
+  "revision": 6,
+  "candidateSha256": "c13385201eb1c72c8b5b8f7f5ecd9dc6a0ed331d2edf9305f76b6d6c421dbc81",
+  "requiredGameVersion": "2.1.25",
+  "prototypeSha256": "225a2df669d0de7e41528c9a8801762f8826b40136111db87f7e6f2ef4cc2baa",
+  "intendedUse": "yumako fruit in direct from the tower, nutrients in by robots, yumako mash and yumako seeds out into passive provider crates, from two biochambers with productivity modules",
+  "products": [
+    "yumako-mash",
+    "yumako-seed"
+  ],
+  "targets": {
+    "yumako": 68.5
+  },
+  "equipment": {
+    "machines": [
+      "biochamber"
+    ],
+    "inserter": "fast-inserter, bulk-inserter",
+    "transport": "robots and chests",
+    "power": "medium-electric-pole",
+    "modules": 8,
+    "moduleName": "productivity-module-2",
+    "beacons": 0,
+    "quality": "normal"
+  },
+  "footprint": {
+    "bounds": {
+      "left": 0,
+      "top": 0,
+      "right": 11,
+      "bottom": 11
+    },
+    "width": 11,
+    "height": 11,
+    "area": 121,
+    "includes": "all entities, panels, poles and crates; the tower and its two inserters (brief 1) and external supply excluded",
+    "counts": {
+      "biochamber": 2,
+      "bulk-inserter": 2,
+      "display-panel": 9,
+      "fast-inserter": 4,
+      "medium-electric-pole": 3,
+      "passive-provider-chest": 4,
+      "requester-chest": 2
+    },
+    "entities": 26,
+    "anchor": {
+      "x": 159,
+      "y": 53
+    }
+  },
+  "anchor": {
+    "x": 159,
+    "y": 53
+  },
+  "inputPorts": [
+    {
+      "id": "IN-FRUIT-1",
+      "item": "yumako",
+      "kind": "direct",
+      "side": "west",
+      "entity": 1,
+      "entityName": "biochamber",
+      "tile": {
+        "x": 5,
+        "y": 3
+      },
+      "world": {
+        "x": 164.5,
+        "y": 56.5
+      },
+      "panel": 18,
+      "label": "IN: fruit T1 east inserter (164.5, 56.5) 34.3/min",
+      "perMinute": 34.3,
+      "maxPerMinute": 72,
+      "note": "inserter of brief 1 (tower T1), not part of this string; drops into the chamber on this face"
+    },
+    {
+      "id": "IN-FRUIT-2",
+      "item": "yumako",
+      "kind": "direct",
+      "side": "north",
+      "entity": 2,
+      "entityName": "biochamber",
+      "tile": {
+        "x": 3,
+        "y": 5
+      },
+      "world": {
+        "x": 162.5,
+        "y": 58.5
+      },
+      "panel": 19,
+      "label": "IN: fruit T1 south inserter (162.5, 58.5) 34.3/min",
+      "perMinute": 34.3,
+      "maxPerMinute": 72,
+      "note": "inserter of brief 1 (tower T1), not part of this string; drops into the chamber on this face"
+    },
+    {
+      "id": "RQ-N1",
+      "item": "nutrients",
+      "kind": "requester",
+      "side": "south",
+      "entity": 11,
+      "entityName": "requester-chest",
+      "tile": {
+        "x": 7,
+        "y": 6
+      },
+      "world": {
+        "x": 166.5,
+        "y": 59.5
+      },
+      "panel": 20,
+      "label": "IN: nutrients RQ-N1 request 49 24.3/min",
+      "perMinute": 24.3,
+      "maxPerMinute": 51,
+      "request": 49
+    },
+    {
+      "id": "RQ-N2",
+      "item": "nutrients",
+      "kind": "requester",
+      "side": "west",
+      "entity": 12,
+      "entityName": "requester-chest",
+      "tile": {
+        "x": 0,
+        "y": 7
+      },
+      "world": {
+        "x": 159.5,
+        "y": 60.5
+      },
+      "panel": 21,
+      "label": "IN: nutrients RQ-N2 request 49 24.3/min",
+      "perMinute": 24.3,
+      "maxPerMinute": 51,
+      "request": 49
+    }
+  ],
+  "outputPorts": [
+    {
+      "id": "PM1",
+      "item": "yumako-mash",
+      "kind": "provider",
+      "side": "east",
+      "entity": 3,
+      "entityName": "passive-provider-chest",
+      "tile": {
+        "x": 10,
+        "y": 3
+      },
+      "world": {
+        "x": 169.5,
+        "y": 56.5
+      },
+      "panel": 22,
+      "label": "OUT: mash PM1 cap 120 119.2/min",
+      "perMinute": 119.2,
+      "maxPerMinute": 250.6,
+      "cap": 120
+    },
+    {
+      "id": "PM2",
+      "item": "yumako-mash",
+      "kind": "provider",
+      "side": "east",
+      "entity": 4,
+      "entityName": "passive-provider-chest",
+      "tile": {
+        "x": 6,
+        "y": 7
+      },
+      "world": {
+        "x": 165.5,
+        "y": 60.5
+      },
+      "panel": 23,
+      "label": "OUT: mash PM2 cap 120 119.2/min",
+      "perMinute": 119.2,
+      "maxPerMinute": 250.6,
+      "cap": 120
+    },
+    {
+      "id": "S1",
+      "item": "yumako-seed",
+      "kind": "provider",
+      "side": "north",
+      "entity": 7,
+      "entityName": "passive-provider-chest",
+      "tile": {
+        "x": 7,
+        "y": 0
+      },
+      "world": {
+        "x": 166.5,
+        "y": 53.5
+      },
+      "panel": 24,
+      "label": "OUT: seeds S1 1.2/min",
+      "perMinute": 1.2,
+      "maxPerMinute": 2.5
+    },
+    {
+      "id": "S2",
+      "item": "yumako-seed",
+      "kind": "provider",
+      "side": "south",
+      "entity": 8,
+      "entityName": "passive-provider-chest",
+      "tile": {
+        "x": 3,
+        "y": 10
+      },
+      "world": {
+        "x": 162.5,
+        "y": 63.5
+      },
+      "panel": 25,
+      "label": "OUT: seeds S2 1.2/min",
+      "perMinute": 1.2,
+      "maxPerMinute": 2.5
+    }
+  ],
+  "power": {
+    "entry": 15,
+    "panel": 26,
+    "label": "POWER: connect pole (164.5, 58.5)",
+    "externalPole": {
+      "x": 10,
+      "y": 9
+    },
+    "poles": [
+      15,
+      16,
+      17
+    ]
+  },
+  "machines": [
+    {
+      "entity": 1,
+      "name": "biochamber",
+      "recipe": "yumako-processing",
+      "role": "YP1",
+      "tile": {
+        "x": 6,
+        "y": 2
+      },
+      "world": {
+        "x": 166.5,
+        "y": 56.5
+      },
+      "direction": 0,
+      "modules": {
+        "name": "productivity-module-2",
+        "count": 4
+      }
+    },
+    {
+      "entity": 2,
+      "name": "biochamber",
+      "recipe": "yumako-processing",
+      "role": "YP2",
+      "tile": {
+        "x": 2,
+        "y": 6
+      },
+      "world": {
+        "x": 162.5,
+        "y": 60.5
+      },
+      "direction": 0,
+      "modules": {
+        "name": "productivity-module-2",
+        "count": 4
+      }
+    }
+  ],
+  "roles": {
+    "1": "YP1",
+    "2": "YP2"
+  },
+  "routes": [
+    {
+      "inserter": 5,
+      "label": "YP1 -> PM1 (yumako-mash only, enabled while PM1 holds fewer than 120)",
+      "sourceEntity": 1,
+      "destEntity": 3,
+      "filters": [
+        "yumako-mash"
+      ],
+      "cap": 120
+    },
+    {
+      "inserter": 6,
+      "label": "YP2 -> PM2 (yumako-mash only, enabled while PM2 holds fewer than 120)",
+      "sourceEntity": 2,
+      "destEntity": 4,
+      "filters": [
+        "yumako-mash"
+      ],
+      "cap": 120
+    },
+    {
+      "inserter": 9,
+      "label": "YP1 -> S1 (yumako-seed, spoilage)",
+      "sourceEntity": 1,
+      "destEntity": 7,
+      "filters": [
+        "yumako-seed",
+        "spoilage"
+      ]
+    },
+    {
+      "inserter": 10,
+      "label": "YP2 -> S2 (yumako-seed, spoilage)",
+      "sourceEntity": 2,
+      "destEntity": 8,
+      "filters": [
+        "yumako-seed",
+        "spoilage"
+      ]
+    },
+    {
+      "inserter": 13,
+      "label": "RQ-N1 -> YP1 (nutrients, fuel)",
+      "sourceEntity": 11,
+      "destEntity": 1
+    },
+    {
+      "inserter": 14,
+      "label": "RQ-N2 -> YP2 (nutrients, fuel)",
+      "sourceEntity": 12,
+      "destEntity": 2
+    }
+  ],
+  "technologyClosure": [
+    "steam-power",
+    "electronics",
+    "automation-science-pack",
+    "steel-processing",
+    "logistic-science-pack",
+    "advanced-material-processing",
+    "automation",
+    "automation-2",
+    "concrete",
+    "engine",
+    "fluid-handling",
+    "oil-gathering",
+    "oil-processing",
+    "flammables",
+    "plastics",
+    "advanced-circuit",
+    "sulfur-processing",
+    "chemical-science-pack",
+    "advanced-oil-processing",
+    "rocket-fuel",
+    "processing-unit",
+    "lubricant",
+    "electric-engine",
+    "battery",
+    "robotics",
+    "logistic-robotics",
+    "low-density-structure",
+    "advanced-material-processing-2",
+    "rocket-silo",
+    "space-platform",
+    "space-science-pack",
+    "space-platform-thruster",
+    "landfill",
+    "planet-discovery-gleba",
+    "agriculture",
+    "yumako",
+    "jellynut",
+    "biochamber",
+    "construction-robotics",
+    "fast-inserter",
+    "logistics",
+    "logistics-2",
+    "bulk-inserter",
+    "logistic-system",
+    "electric-energy-distribution-1",
+    "circuit-network",
+    "modules",
+    "productivity-module",
+    "productivity-module-2"
+  ],
+  "requirements": [
+    {
+      "recipe": "biochamber",
+      "technology": "biochamber"
+    },
+    {
+      "recipe": "passive-provider-chest",
+      "technology": "construction-robotics"
+    },
+    {
+      "recipe": "bulk-inserter",
+      "technology": "bulk-inserter"
+    },
+    {
+      "recipe": "fast-inserter",
+      "technology": "fast-inserter"
+    },
+    {
+      "recipe": "requester-chest",
+      "technology": "logistic-system"
+    },
+    {
+      "recipe": "medium-electric-pole",
+      "technology": "electric-energy-distribution-1"
+    },
+    {
+      "recipe": "display-panel",
+      "technology": "circuit-network"
+    },
+    {
+      "recipe": "yumako-processing",
+      "technology": "yumako"
+    },
+    {
+      "recipe": "productivity-module-2",
+      "technology": "productivity-module-2"
+    }
+  ],
+  "sizing": {
+    "targets": {
+      "yumako": 68.5
+    },
+    "chambers": 2,
+    "modulesPerChamber": 4,
+    "module": "productivity-module-2",
+    "baseProductivity": 0.5,
+    "productivity": 0.74,
+    "speed": 1.2,
+    "recipeTime": 1,
+    "powerWatts": 1700000,
+    "nutrientsPerSecondWhileCrafting": 0.85,
+    "craftsPerMinuteEach": 72,
+    "perCraft": {
+      "yumako": 1,
+      "yumako-mash": 3.48,
+      "yumako-seed": 0.0348,
+      "nutrients": 0.7083333333333334
+    },
+    "perMinute": {
+      "yumako": 68.5,
+      "yumako-mash": 238.38,
+      "yumako-seed": 2.3838,
+      "nutrients": 48.520833333333336,
+      "nutrientsEach": 24.260416666666668
+    },
+    "maxPerMinute": {
+      "yumako": 144,
+      "yumako-mash": 501.12,
+      "yumako-seed": 5.0112,
+      "nutrients": 102,
+      "nutrientsEach": 51
+    },
+    "maxPerMinuteEach": {
+      "yumako": 72,
+      "yumako-mash": 250.56
+    },
+    "utilization": 0.4756944444444444,
+    "seedStack": 10,
+    "chestSlots": 48,
+    "mashLifeSeconds": 180,
+    "robots": {
+      "speedBonus": 1.75,
+      "storageBonus": 2,
+      "tilesPerSecond": 8.25,
+      "payload": 3,
+      "handlingSeconds": 4,
+      "mash": {
+        "PM1 -> RQ-M1": {
+          "distance": 5.099019513592785,
+          "tripSeconds": 5.23612594268916,
+          "perBotPerMinute": 34.37656045140044,
+          "perMinute": 82,
+          "busyBots": 2.3853462627806175,
+          "botsPlanned": 3
+        },
+        "PM1 -> RQ-M2": {
+          "distance": 6.4031242374328485,
+          "tripSeconds": 5.552272542407963,
+          "perBotPerMinute": 32.419157853864256,
+          "perMinute": 37,
+          "busyBots": 1.1413004670505258,
+          "botsPlanned": 2
+        },
+        "PM2 -> RQ-M1": {
+          "distance": 10.295630140987,
+          "tripSeconds": 6.49591033720897,
+          "perBotPerMinute": 27.70974207709565,
+          "perMinute": 82,
+          "busyBots": 2.959248042506309,
+          "botsPlanned": 3
+        },
+        "PM2 -> RQ-M2": {
+          "distance": 9,
+          "tripSeconds": 6.181818181818182,
+          "perBotPerMinute": 29.11764705882353,
+          "perMinute": 37,
+          "busyBots": 1.2707070707070707,
+          "botsPlanned": 2
+        }
+      },
+      "nutrients": {
+        "RQ-N1": {
+          "distance": 18,
+          "tripSeconds": 8.363636363636363,
+          "perBotPerMinute": 21.521739130434785,
+          "perMinute": 24.260416666666668,
+          "busyBots": 1.1272516835016835,
+          "botsPlanned": 2
+        },
+        "RQ-N2": {
+          "distance": 25.01999200639361,
+          "tripSeconds": 10.065452607610572,
+          "perBotPerMinute": 17.88295141978022,
+          "perMinute": 24.260416666666668,
+          "busyBots": 1.3566226344401056,
+          "botsPlanned": 2
+        }
+      },
+      "seeds": {
+        "S1 -> RQ-S": {
+          "distance": 4,
+          "tripSeconds": 4.96969696969697,
+          "perBotPerMinute": 36.21951219512195,
+          "perMinute": 1.1919,
+          "busyBots": 0.032907676767676766,
+          "botsPlanned": 1
+        },
+        "S2 -> RQ-S": {
+          "distance": 10,
+          "tripSeconds": 6.424242424242424,
+          "perBotPerMinute": 28.018867924528305,
+          "perMinute": 1.1919,
+          "busyBots": 0.042539191919191914,
+          "botsPlanned": 1
+        }
+      },
+      "mashBots": 10,
+      "seedBots": 1,
+      "nutrientBots": 4
+    },
+    "mashCap": 120,
+    "requestNutrients": 49
+  },
+  "neighbours": {
+    "towerInserters": [
+      {
+        "id": "T1-east",
+        "x": 164.5,
+        "y": 56.5
+      },
+      {
+        "id": "T1-south",
+        "x": 162.5,
+        "y": 58.5
+      }
+    ],
+    "requesterSeeds": {
+      "id": "RQ-S",
+      "x": 162.5,
+      "y": 53.5,
+      "request": 30,
+      "perMinute": 1.37
+    },
+    "mashRequesters": [
+      {
+        "id": "RQ-M1",
+        "x": 174.5,
+        "y": 55.5,
+        "request": 327,
+        "perMinute": 164
+      },
+      {
+        "id": "RQ-M2",
+        "x": 174.5,
+        "y": 60.5,
+        "request": 149,
+        "perMinute": 74
+      }
+    ],
+    "roboport": {
+      "x": 173,
+      "y": 68
+    },
+    "nutrientProvider": {
+      "id": "PN (brief 5, stand-in)",
+      "x": 184.5,
+      "y": 59.5
+    }
+  },
+  "status": {
+    "static": "static-audit.json",
+    "native": "native-report.json; qualified only when that report passed for candidateSha256"
+  },
+  "measured": {
+    "outputsPerMinute": {
+      "yumako-mash": 238.4,
+      "yumako-seed": 2.5,
+      "PM1": 119.1,
+      "PM2": 119.3,
+      "S1": 1.23,
+      "S2": 1.23
+    },
+    "inputsPerMinute": {
+      "yumako": 68.5,
+      "nutrients": 48.6,
+      "IN-FRUIT-1": 34.2,
+      "IN-FRUIT-2": 34.3,
+      "RQ-N1": 24.3,
+      "RQ-N2": 24.3
+    },
+    "steady": {
+      "outputsPerMinute": {
+        "yumako-mash": 238.4,
+        "yumako-seed": 2.5,
+        "PM1": 119.1,
+        "PM2": 119.3,
+        "S1": 1.23,
+        "S2": 1.23
+      },
+      "inputsPerMinute": {
+        "yumako": 68.5,
+        "nutrients": 48.6,
+        "IN-FRUIT-1": 34.2,
+        "IN-FRUIT-2": 34.3,
+        "RQ-N1": 24.3,
+        "RQ-N2": 24.3
+      },
+      "mashDeliveredToBrief4PerMinute": 238,
+      "minutes": 30,
+      "chamberProductsPerMinute": {
+        "YP1": 59.6,
+        "YP2": 59.6
+      },
+      "machineStatusPercent": {
+        "YP1": {
+          "working": 47.5,
+          "item_ingredient_shortage": 52.5
+        },
+        "YP2": {
+          "item_ingredient_shortage": 52.5,
+          "working": 47.5
+        }
+      },
+      "worstMashAgeAtBioFluxInserterSeconds": 64.1,
+      "meanMashAgeAtBioFluxInserterSeconds": {
+        "RQ-M1": 7.8,
+        "RQ-M2": 60.5
+      },
+      "worstMashAgeInCratesSeconds": 64.2,
+      "pmMaxMash": {
+        "PM1": 7,
+        "PM2": 8
+      },
+      "pmMeanMash": {
+        "PM1": 1.9,
+        "PM2": 2.3
+      },
+      "requesterMashMax": {
+        "RQ-M1": 22,
+        "RQ-M2": 74
+      },
+      "rqSeedRange": [
+        29,
+        32
+      ],
+      "seedsAtEnd": {
+        "S1": 2,
+        "S2": 43,
+        "RQS": 30
+      },
+      "fuelCrateRange": {
+        "min": {
+          "RQ-N1": 46,
+          "RQ-N2": 45
+        },
+        "max": {
+          "RQ-N1": 50,
+          "RQ-N2": 50
+        }
+      },
+      "robotsCarryingMean": 2.2,
+      "robotsCarryingMax": 6,
+      "spoilageSecondsAnywhere": {},
+      "mostSpoilageInOneCrate": {}
+    },
+    "cratesHeld": {
+      "minutes": 2.5,
+      "worstMashAgeAtBioFluxInserterAfterTheStopSeconds": 159,
+      "pmMaxMash": {
+        "PM1": 120,
+        "PM2": 120
+      },
+      "pmOldestMashSeconds": {
+        "PM1": 126.1,
+        "PM2": 124.3
+      },
+      "craftsInLast30s": [
+        [
+          "YP1",
+          0
+        ],
+        [
+          "YP2",
+          0
+        ]
+      ],
+      "chamberStatusAtEnd": {
+        "YP1": "full_output",
+        "YP2": "full_output"
+      },
+      "outputMashMax": {
+        "YP1": 8,
+        "YP2": 6
+      },
+      "spoilageSecondsAnywhere": {},
+      "mostSpoilageInOneCrate": {}
+    },
+    "recoverySeconds": {
+      "requesters ask again after 2.5 min": 60,
+      "requesters ask again after 10 min": 60
+    },
+    "twoMinuteRequests": {
+      "outputsPerMinute": {
+        "yumako-mash": 238.4,
+        "yumako-seed": 2.5,
+        "PM1": 119.1,
+        "PM2": 119.3,
+        "S1": 1.23,
+        "S2": 1.23
+      },
+      "inputsPerMinute": {
+        "yumako": 68.5,
+        "nutrients": 48.6,
+        "IN-FRUIT-1": 34.2,
+        "IN-FRUIT-2": 34.3,
+        "RQ-N1": 24.3,
+        "RQ-N2": 24.3
+      },
+      "mashDeliveredToBrief4PerMinute": 215.9,
+      "mashLostToSpoilageInBrief4PerMinute": {
+        "RQ-M1": 0,
+        "RQ-M2": 20
+      },
+      "worstMashAgeAtBioFluxInserterSeconds": 93.1,
+      "worstMashAgeInRequesterSeconds": 180,
+      "requesterSpoilageItems": {
+        "RQ-M2": 99
+      },
+      "requesterMashMin": 43,
+      "spoilageSecondsAnywhere": {},
+      "mostSpoilageInOneCrate": {}
+    },
+    "fuelCut": {
+      "N1CutMashPerMinute": 238,
+      "chamberProductsPerMinute": {
+        "YP1": 0,
+        "YP2": 119.2
+      },
+      "craftsInLast10Min": {
+        "YP1": 0,
+        "YP2": 1192
+      },
+      "fruitTakenPerMinute": 68.5,
+      "nutrientsBurnedPerMinute": 48.6,
+      "restoredMashPerMinute": 238,
+      "restoredChamberProductsPerMinute": {
+        "YP1": 59.6,
+        "YP2": 59.6
+      }
+    },
+    "longBlock": {
+      "minutes": 10,
+      "pmMaxMash": {
+        "PM1": 120,
+        "PM2": 120
+      },
+      "spoilageSecondsAnywhere": {
+        "S1": 417,
+        "S2": 416,
+        "PM2": 397,
+        "PM1": 395
+      },
+      "mostSpoilageInOneCrate": {
+        "S1": 45,
+        "S2": 45,
+        "PM2": 300,
+        "PM1": 300
+      },
+      "holdingsAtEnd": {
+        "RQ-N1": {
+          "nutrients": 50
+        },
+        "RQ-N2": {
+          "nutrients": 50
+        },
+        "PM1": {
+          "spoilage": 300,
+          "yumako-mash": 120
+        },
+        "PM2": {
+          "spoilage": 300,
+          "yumako-mash": 120
+        },
+        "S1": {
+          "yumako-seed": 9,
+          "spoilage": 45
+        },
+        "S2": {
+          "yumako-seed": 15,
+          "spoilage": 45
+        }
+      },
+      "releaseMashPerMinute": 238
+    },
+    "atTheLimit": {
+      "outputsPerMinute": {
+        "yumako-mash": 501,
+        "yumako-seed": 5.3,
+        "PM1": 250.5,
+        "PM2": 250.5,
+        "S1": 2.63,
+        "S2": 2.63
+      },
+      "inputsPerMinute": {
+        "yumako": 144,
+        "nutrients": 102,
+        "IN-FRUIT-1": 72,
+        "IN-FRUIT-2": 72,
+        "RQ-N1": 51,
+        "RQ-N2": 51
+      },
+      "mashDeliveredToBrief4PerMinute": 0,
+      "minutes": 8,
+      "chamberProductsPerMinute": {
+        "YP1": 125.3,
+        "YP2": 125.3
+      },
+      "mashPerChamberPerMinute": {
+        "YP1": 250.5,
+        "YP2": 250.5
+      },
+      "mashPerChamberPerSecond": {
+        "YP1": 4.18,
+        "YP2": 4.18
+      }
+    }
+  },
+  "outputsPerMinute": {
+    "yumako-mash": 238.4,
+    "yumako-seed": 2.5,
+    "PM1": 119.1,
+    "PM2": 119.3,
+    "S1": 1.23,
+    "S2": 1.23
+  },
+  "inputsPerMinute": {
+    "yumako": 68.5,
+    "nutrients": 48.6,
+    "IN-FRUIT-1": 34.2,
+    "IN-FRUIT-2": 34.3,
+    "RQ-N1": 24.3,
+    "RQ-N2": 24.3
+  }
+}

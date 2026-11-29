@@ -1,0 +1,777 @@
+{
+  "schema": 1,
+  "id": "03-jellynut-processing",
+  "revision": 6,
+  "candidateSha256": "afa079738017f30494fc8ddd6364a7302d5ec1479adde8bef0b7a515cfa9c736",
+  "requiredGameVersion": "2.1.25",
+  "prototypeSha256": "95c9202505aafc59f4a3a2a650bba48284bfb48b15b342682316b0b55d8326f2",
+  "intendedUse": "jellynut tower T2 harvest to jelly (bioflux ingredient) and seeds (back to the tower) in one biochamber with productivity modules, every hand-off by logistic chests",
+  "products": [
+    "jelly",
+    "jellynut-seed"
+  ],
+  "targets": {
+    "jelly": 191
+  },
+  "equipment": {
+    "machines": [
+      "biochamber",
+      "agricultural-tower"
+    ],
+    "inserter": "fast-inserter, bulk-inserter (jelly)",
+    "transport": "none (no belts)",
+    "power": "substation",
+    "modules": "4 x productivity-module-2",
+    "beacons": 0,
+    "quality": "normal",
+    "logistic": "passive-provider-chest, requester-chest"
+  },
+  "footprint": {
+    "bounds": {
+      "left": 0,
+      "top": 0,
+      "right": 10,
+      "bottom": 8
+    },
+    "width": 10,
+    "height": 8,
+    "area": 80,
+    "includes": "all entities, panels, substation and chests; external supply excluded",
+    "counts": {
+      "agricultural-tower": 1,
+      "biochamber": 1,
+      "bulk-inserter": 2,
+      "display-panel": 6,
+      "fast-inserter": 4,
+      "passive-provider-chest": 3,
+      "requester-chest": 2,
+      "substation": 1
+    },
+    "entities": 20,
+    "worldOrigin": {
+      "x": 184,
+      "y": 53
+    },
+    "worldBounds": {
+      "x0": 184,
+      "y0": 53,
+      "x1": 193,
+      "y1": 60
+    }
+  },
+  "worldOrigin": {
+    "x": 184,
+    "y": 53
+  },
+  "tower": {
+    "entity": 1,
+    "world": {
+      "x": 192.5,
+      "y": 56.5
+    }
+  },
+  "inputPorts": [
+    {
+      "id": "IN-1",
+      "io": "in",
+      "item": "nutrients",
+      "kind": "requester-chest",
+      "name": "RQ-N3 (requester chest, nutrients 39, the chamber's fuel)",
+      "side": "south",
+      "request": 39,
+      "entity": 12,
+      "tile": {
+        "x": 4,
+        "y": 6
+      },
+      "worldTile": {
+        "x": 188,
+        "y": 59
+      },
+      "worldCentre": {
+        "x": 188.5,
+        "y": 59.5
+      },
+      "vector": [
+        0,
+        1
+      ],
+      "panel": 15,
+      "label": "IN: nutrients 19.4/min",
+      "perMinute": 19.4,
+      "maxPerMinute": 51
+    },
+    {
+      "id": "IN-2",
+      "io": "in",
+      "item": "jellynut-seed",
+      "kind": "requester-chest",
+      "name": "RQ-S2 (requester chest, jellynut-seed 30, seeds back to the tower)",
+      "side": "north",
+      "request": 30,
+      "entity": 10,
+      "tile": {
+        "x": 8,
+        "y": 0
+      },
+      "worldTile": {
+        "x": 192,
+        "y": 53
+      },
+      "worldCentre": {
+        "x": 192.5,
+        "y": 53.5
+      },
+      "vector": [
+        0,
+        -1
+      ],
+      "panel": 16,
+      "label": "IN: jellynut-seed 0.95/min",
+      "perMinute": 0.95,
+      "maxPerMinute": 2.51
+    }
+  ],
+  "outputPorts": [
+    {
+      "id": "OUT-1",
+      "io": "out",
+      "item": "jelly",
+      "kind": "provider-chest",
+      "name": "PJ1a (passive provider chest, jelly, enabled below 95)",
+      "side": "west",
+      "entity": 4,
+      "tile": {
+        "x": 1,
+        "y": 2
+      },
+      "worldTile": {
+        "x": 185,
+        "y": 55
+      },
+      "worldCentre": {
+        "x": 185.5,
+        "y": 55.5
+      },
+      "vector": [
+        -1,
+        0
+      ],
+      "panel": 17,
+      "label": "OUT: jelly 95.5/min",
+      "perMinute": 95.5,
+      "maxPerMinute": 138.6
+    },
+    {
+      "id": "OUT-2",
+      "io": "out",
+      "item": "jelly",
+      "kind": "provider-chest",
+      "name": "PJ1b (passive provider chest, jelly, enabled below 95)",
+      "side": "west",
+      "entity": 5,
+      "tile": {
+        "x": 1,
+        "y": 4
+      },
+      "worldTile": {
+        "x": 185,
+        "y": 57
+      },
+      "worldCentre": {
+        "x": 185.5,
+        "y": 57.5
+      },
+      "vector": [
+        -1,
+        0
+      ],
+      "panel": 18,
+      "label": "OUT: jelly 95.5/min",
+      "perMinute": 95.5,
+      "maxPerMinute": 138.6
+    },
+    {
+      "id": "OUT-3",
+      "io": "out",
+      "item": "jellynut-seed",
+      "kind": "provider-chest",
+      "name": "S3 (passive provider chest, jellynut-seed)",
+      "side": "north",
+      "entity": 8,
+      "tile": {
+        "x": 4,
+        "y": 0
+      },
+      "worldTile": {
+        "x": 188,
+        "y": 53
+      },
+      "worldCentre": {
+        "x": 188.5,
+        "y": 53.5
+      },
+      "vector": [
+        0,
+        -1
+      ],
+      "panel": 19,
+      "label": "OUT: jellynut-seed 0.95/min",
+      "perMinute": 0.95,
+      "maxPerMinute": 2.51
+    }
+  ],
+  "power": {
+    "entry": 14,
+    "panel": 20,
+    "label": "POWER: connect substation",
+    "externalPole": {
+      "x": 2,
+      "y": 9
+    },
+    "externalPoleWorld": {
+      "x": 186,
+      "y": 62
+    },
+    "poles": [
+      14
+    ]
+  },
+  "machines": [
+    {
+      "entity": 2,
+      "name": "biochamber",
+      "recipe": "jellynut-processing",
+      "role": "jelly-processing",
+      "tile": {
+        "x": 3,
+        "y": 2
+      },
+      "direction": 0
+    }
+  ],
+  "roles": {
+    "2": "jelly-processing"
+  },
+  "routes": [
+    {
+      "inserter": 3,
+      "label": "tower -> biochamber (jellynut)",
+      "sourceEntity": 1,
+      "destEntity": 2
+    },
+    {
+      "inserter": 6,
+      "label": "biochamber -> jelly provider chest (jelly, spoilage if it ever stands; only while the chest holds under 20 jelly)",
+      "sourceEntity": 2,
+      "destEntity": 4,
+      "filters": [
+        "jelly",
+        "spoilage"
+      ],
+      "circuit": {
+        "chest": 4,
+        "signal": "jelly",
+        "comparator": "<",
+        "constant": 20
+      }
+    },
+    {
+      "inserter": 7,
+      "label": "biochamber -> jelly provider chest (jelly, spoilage if it ever stands; only while the chest holds under 20 jelly)",
+      "sourceEntity": 2,
+      "destEntity": 5,
+      "filters": [
+        "jelly",
+        "spoilage"
+      ],
+      "circuit": {
+        "chest": 5,
+        "signal": "jelly",
+        "comparator": "<",
+        "constant": 20
+      }
+    },
+    {
+      "inserter": 9,
+      "label": "biochamber -> provider chest S3 (jellynut-seed only)",
+      "sourceEntity": 2,
+      "destEntity": 8,
+      "filters": [
+        "jellynut-seed"
+      ]
+    },
+    {
+      "inserter": 11,
+      "label": "requester chest RQ-S2 -> tower (jellynut-seed)",
+      "sourceEntity": 10,
+      "destEntity": 1
+    },
+    {
+      "inserter": 13,
+      "label": "requester chest RQ-N3 -> biochamber (nutrients, fuel)",
+      "sourceEntity": 12,
+      "destEntity": 2,
+      "filters": [
+        "nutrients"
+      ]
+    }
+  ],
+  "technologyClosure": [
+    "steam-power",
+    "electronics",
+    "automation-science-pack",
+    "steel-processing",
+    "logistic-science-pack",
+    "advanced-material-processing",
+    "automation",
+    "automation-2",
+    "concrete",
+    "engine",
+    "fluid-handling",
+    "oil-gathering",
+    "oil-processing",
+    "flammables",
+    "plastics",
+    "advanced-circuit",
+    "sulfur-processing",
+    "chemical-science-pack",
+    "advanced-oil-processing",
+    "rocket-fuel",
+    "processing-unit",
+    "lubricant",
+    "electric-engine",
+    "battery",
+    "robotics",
+    "logistic-robotics",
+    "low-density-structure",
+    "advanced-material-processing-2",
+    "rocket-silo",
+    "space-platform",
+    "space-science-pack",
+    "space-platform-thruster",
+    "landfill",
+    "planet-discovery-gleba",
+    "agriculture",
+    "yumako",
+    "jellynut",
+    "biochamber",
+    "fast-inserter",
+    "construction-robotics",
+    "logistics",
+    "logistics-2",
+    "bulk-inserter",
+    "logistic-system",
+    "electric-energy-distribution-1",
+    "electric-energy-distribution-2",
+    "circuit-network",
+    "modules",
+    "productivity-module",
+    "productivity-module-2"
+  ],
+  "requirements": [
+    {
+      "recipe": "agricultural-tower",
+      "technology": "agriculture"
+    },
+    {
+      "recipe": "biochamber",
+      "technology": "biochamber"
+    },
+    {
+      "recipe": "fast-inserter",
+      "technology": "fast-inserter"
+    },
+    {
+      "recipe": "passive-provider-chest",
+      "technology": "construction-robotics"
+    },
+    {
+      "recipe": "bulk-inserter",
+      "technology": "bulk-inserter"
+    },
+    {
+      "recipe": "requester-chest",
+      "technology": "logistic-system"
+    },
+    {
+      "recipe": "substation",
+      "technology": "electric-energy-distribution-2"
+    },
+    {
+      "recipe": "display-panel",
+      "technology": "circuit-network"
+    },
+    {
+      "recipe": "jellynut-processing",
+      "technology": "jellynut"
+    },
+    {
+      "recipe": "productivity-module-2",
+      "technology": "productivity-module-2"
+    }
+  ],
+  "sizing": {
+    "targets": {
+      "jelly": 191
+    },
+    "modules": {
+      "name": "productivity-module-2",
+      "count": 4
+    },
+    "speed": 1.2,
+    "productivity": 0.74,
+    "powerWatts": 1700000,
+    "recipeTime": 1,
+    "craftsPerMinuteMax": 72,
+    "requiredCraftsPerMinute": 27.442528735632184,
+    "duty": 0.3811462324393359,
+    "perCraft": {
+      "jellynut": 1,
+      "jelly": 6.96,
+      "jellynut-seed": 0.0348
+    },
+    "perMinute": {
+      "jellynut": 27.442528735632184,
+      "jelly": 191,
+      "jellynut-seed": 0.955,
+      "nutrients": 19.438457854406128
+    },
+    "maxPerMinute": {
+      "jellynut": 72,
+      "jelly": 501.12,
+      "jellynut-seed": 2.5056,
+      "nutrients": 51
+    },
+    "armsPerMinute": {
+      "fruitIn": 138.6,
+      "jellyOut": 277.2
+    },
+    "requests": {
+      "RQ-S2": 30,
+      "RQ-N3": 39,
+      "nutrientsTwoMinutes": 38.9,
+      "jellyCapPerChest": 20,
+      "jellyOneMinutePerChest": 95.5
+    },
+    "robots": {
+      "speedTilesPerSecond": 8.25,
+      "payload": 3,
+      "handlingSeconds": 4,
+      "links": [
+        {
+          "name": "PJ1a -> RQ-J1",
+          "item": "jelly",
+          "from": {
+            "x": 185.5,
+            "y": 55.5
+          },
+          "to": {
+            "x": 174.5,
+            "y": 57.5,
+            "request": 262
+          },
+          "distance": 11.18,
+          "tripSeconds": 6.71,
+          "perBotMinute": 26.8,
+          "ratePerMinute": 65.67,
+          "busyBots": 2.45
+        },
+        {
+          "name": "PJ1a -> RQ-J2",
+          "item": "jelly",
+          "from": {
+            "x": 185.5,
+            "y": 55.5
+          },
+          "to": {
+            "x": 174.5,
+            "y": 62.5,
+            "request": 119
+          },
+          "distance": 13.04,
+          "tripSeconds": 7.16,
+          "perBotMinute": 25.1,
+          "ratePerMinute": 29.83,
+          "busyBots": 1.19
+        },
+        {
+          "name": "PJ1b -> RQ-J1",
+          "item": "jelly",
+          "from": {
+            "x": 185.5,
+            "y": 57.5
+          },
+          "to": {
+            "x": 174.5,
+            "y": 57.5,
+            "request": 262
+          },
+          "distance": 11,
+          "tripSeconds": 6.67,
+          "perBotMinute": 27,
+          "ratePerMinute": 65.67,
+          "busyBots": 2.43
+        },
+        {
+          "name": "PJ1b -> RQ-J2",
+          "item": "jelly",
+          "from": {
+            "x": 185.5,
+            "y": 57.5
+          },
+          "to": {
+            "x": 174.5,
+            "y": 62.5,
+            "request": 119
+          },
+          "distance": 12.08,
+          "tripSeconds": 6.93,
+          "perBotMinute": 26,
+          "ratePerMinute": 29.83,
+          "busyBots": 1.15
+        },
+        {
+          "name": "S3 -> RQ-S2",
+          "item": "jellynut-seed",
+          "from": {
+            "x": 188.5,
+            "y": 53.5
+          },
+          "to": {
+            "x": 192.5,
+            "y": 53.5
+          },
+          "distance": 4,
+          "tripSeconds": 4.97,
+          "perBotMinute": 36.2,
+          "ratePerMinute": 0.95,
+          "busyBots": 0.03
+        },
+        {
+          "name": "nutrient provider -> RQ-N3",
+          "item": "nutrients",
+          "from": {
+            "x": 183.5,
+            "y": 59.5
+          },
+          "to": {
+            "x": 188.5,
+            "y": 59.5
+          },
+          "distance": 5,
+          "tripSeconds": 5.21,
+          "perBotMinute": 34.5,
+          "ratePerMinute": 19.44,
+          "busyBots": 0.56
+        }
+      ],
+      "busyBots": 7.81
+    },
+    "tree": {
+      "fruitPerHarvest": 50,
+      "growthMinutes": 5,
+      "fruitPerTreeMinute": 10,
+      "treesNeeded": 2.7442528735632186,
+      "seedsNeeded": 0.5488505747126436
+    },
+    "tower": {
+      "radius": 3,
+      "inputSlots": 3,
+      "usage": "100kW"
+    },
+    "spoilTicks": {
+      "jelly": 14400,
+      "jellynut": 216000,
+      "nutrients": 18000
+    }
+  },
+  "lines": {
+    "jellyChests": [
+      4,
+      5
+    ],
+    "seedChest": 8,
+    "requesters": {
+      "seeds": 10,
+      "nutrients": 12
+    },
+    "jellyArms": [
+      6,
+      7
+    ]
+  },
+  "status": {
+    "static": "static-audit.json",
+    "native": "native-report.json; qualified only when that report passed for candidateSha256"
+  },
+  "measured": {
+    "steady": {
+      "minutes": 30,
+      "jellyPerMinute": 191,
+      "jellyMadePerMinute": 195.74,
+      "fruitPerMinute": 28.13,
+      "nutrientsPerMinute": 19.93,
+      "seedsPerMinute": 0.97,
+      "treesMin": 19,
+      "treesMax": 22,
+      "towerKW": 3.31,
+      "inserterKW": 9.93,
+      "starved": {
+        "chamberNoFuelOrPowerShare": 0,
+        "chamberIngredientShortageShare": 0.029444444444444447,
+        "towerNoPowerShare": 0,
+        "fruitBeltAndTowerEmptyShare": 0,
+        "missedDrawShare": 0
+      },
+      "chamberStatus": {
+        "working": 705,
+        "full_output": 1042,
+        "item_ingredient_shortage": 53
+      },
+      "towerStatus": {
+        "not_enough_space_in_output": 1748,
+        "waiting_for_plants_to_grow": 9,
+        "working": 43
+      },
+      "maxAgeAtDrawMinutes": 1.42,
+      "meanAgeAtDrawMinutes": 1.3,
+      "oldestStandingMinutes": 4,
+      "providerChestMax": 21,
+      "requesterAverage": 191,
+      "busyBotsMax": 7,
+      "busyBotsMean": 5.3
+    },
+    "requestVariants": {
+      "262-119": {
+        "jellyPerMinute": 191.04,
+        "jellyMadePerMinute": 261.74,
+        "fruitPerMinute": 37.6,
+        "spoiledPerMinute": 66.67,
+        "spoiledProviderPerMinute": 0,
+        "spoiledRequesterPerMinute": 66.67,
+        "spoiledByChest": {},
+        "maxAgeAtDrawMinutes": 2.29,
+        "meanAgeAtDrawMinutes": 0.83
+      },
+      "131-60": {
+        "jellyPerMinute": 191,
+        "jellyMadePerMinute": 218.8,
+        "fruitPerMinute": 31.47,
+        "spoiledPerMinute": 28.03,
+        "spoiledProviderPerMinute": 4.7,
+        "spoiledRequesterPerMinute": 23.33,
+        "spoiledByChest": {
+          "PJ1a": 4.7
+        },
+        "maxAgeAtDrawMinutes": 1.46,
+        "meanAgeAtDrawMinutes": 0.76
+      },
+      "100-100": {
+        "jellyPerMinute": 191,
+        "jellyMadePerMinute": 195.74,
+        "fruitPerMinute": 28.13,
+        "spoiledPerMinute": 4.67,
+        "spoiledProviderPerMinute": 4.67,
+        "spoiledRequesterPerMinute": 0,
+        "spoiledByChest": {
+          "PJ1a": 4.67
+        },
+        "maxAgeAtDrawMinutes": 1.42,
+        "meanAgeAtDrawMinutes": 1.3
+      },
+      "cap95": {
+        "jellyPerMinute": 191,
+        "jellyMadePerMinute": 215.87,
+        "fruitPerMinute": 31,
+        "spoiledPerMinute": 22.4,
+        "spoiledProviderPerMinute": 22.4,
+        "spoiledRequesterPerMinute": 0,
+        "spoiledByChest": {
+          "PJ1a": 22.4
+        },
+        "maxAgeAtDrawMinutes": 1.79,
+        "meanAgeAtDrawMinutes": 1.69
+      }
+    },
+    "fullChests": {
+      "jellyPerMinute": 0,
+      "craftsInLastMinutes": 0,
+      "treesAtStart": 23,
+      "treesAtEnd": 23,
+      "fruitInChamberAtEnd": 0,
+      "fruitInTowerOutputAtEnd": 60,
+      "providerChests": [
+        20,
+        20
+      ],
+      "requesters": [
+        102,
+        102
+      ],
+      "providerChestMax": 20
+    },
+    "release": {
+      "recovery": {
+        "target": 191,
+        "share": 0.95,
+        "secondsToReach": 60,
+        "windowSeconds": 60
+      },
+      "jellyPerMinute": 500.33,
+      "allowedSpoilage": 0
+    },
+    "fuelCut": {
+      "jellyPerMinute": 0,
+      "craftsInLastMinutes": 0,
+      "treesAtStart": 22,
+      "treesAtEnd": 22,
+      "fruitInChamberAtEnd": 3,
+      "spoilageInChests": 0,
+      "recovery": {
+        "target": 191,
+        "share": 0.95,
+        "secondsToReach": 60,
+        "windowSeconds": 60
+      }
+    },
+    "ceiling": {
+      "fruitPerMinute": 190,
+      "treesMax": 19,
+      "treesMin": 18,
+      "armLimitPerMinute": 138.6,
+      "minutes": 20,
+      "plantableCells": 19
+    },
+    "coldLoop": {
+      "treesStart": 4,
+      "treesEnd": 19,
+      "jellyPerMinute": 191,
+      "seedsPerMinute": 0.85,
+      "minutes": 60,
+      "busyBotsMax": 8
+    },
+    "bootstrap": {
+      "crafts": 14,
+      "jelly": 96
+    },
+    "transitSeconds": 1.8,
+    "treesPlanted": 23,
+    "inputsPerMinute": {
+      "IN-1": 19.93,
+      "IN-2": 0.97
+    },
+    "outputsPerMinute": {
+      "jelly": 191,
+      "jellynut-seed": 0.97
+    }
+  },
+  "outputsPerMinute": {
+    "jelly": 191,
+    "jellynut-seed": 0.97
+  },
+  "inputsPerMinute": {
+    "IN-1": 19.93,
+    "IN-2": 0.97
+  }
+}

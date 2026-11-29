@@ -1,0 +1,325 @@
+{
+  "passed": true,
+  "checksTotal": 52,
+  "errors": [],
+  "checks": [
+    {
+      "name": "All entity names exist in the pinned prototypes",
+      "passed": true
+    },
+    {
+      "name": "Unique entity IDs",
+      "passed": true
+    },
+    {
+      "name": "Blueprint version is 2.1.25",
+      "passed": true
+    },
+    {
+      "name": "Only the allowed entities appear, and no belt, splitter, underground, pipe or beacon",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "No entity overlaps another",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Footprint starts at tile (0, 0) and matches the manifest",
+      "passed": true,
+      "detail": {
+        "bounds": {
+          "left": 0,
+          "top": 0,
+          "right": 9,
+          "bottom": 12
+        },
+        "width": 9,
+        "height": 12,
+        "area": 108
+      }
+    },
+    {
+      "name": "Blueprint tile (0, 0) is world tile (172, 53) in the manifest",
+      "passed": true
+    },
+    {
+      "name": "Every entity stands inside the cleared area x165-195, y50-72 (world tiles)",
+      "passed": true
+    },
+    {
+      "name": "The existing roboport (x171-175, y66-70) stays clear",
+      "passed": true
+    },
+    {
+      "name": "Every chest stands inside the roboport logistic area (x148-198, y43-93, so y <= 92.5)",
+      "passed": true
+    },
+    {
+      "name": "Two biochambers, both on the recipe bioflux",
+      "passed": true
+    },
+    {
+      "name": "The biochamber can craft the recipe category",
+      "passed": true,
+      "detail": {
+        "recipe": [
+          "organic"
+        ],
+        "machine": [
+          "organic"
+        ]
+      }
+    },
+    {
+      "name": "Each biochamber requests exactly four productivity-module-2 in its module slots",
+      "passed": true
+    },
+    {
+      "name": "The biochamber has 4 module slots and accepts productivity effects",
+      "passed": true
+    },
+    {
+      "name": "The biochamber burns nutrients (fuel category nutrients), so a nutrients feed is required",
+      "passed": true
+    },
+    {
+      "name": "Mash, jelly and bioflux are not nutrients fuel (only nutrients can enter the fuel slot)",
+      "passed": true
+    },
+    {
+      "name": "Machine arithmetic: speed 1.2, productivity 1.74, 1.7 MW, 4.25 nutrients a craft",
+      "passed": true
+    },
+    {
+      "name": "BF1 is centred on world (177.5, 56.5) and BF2 on (177.5, 61.5)",
+      "passed": true
+    },
+    {
+      "name": "Six requester chests and seven passive provider chests (PB and six spoilage out)",
+      "passed": true
+    },
+    {
+      "name": "Each requester stands on the brief's tile and asks for exactly its item and amount (one section, one filter, normal quality, =)",
+      "passed": true,
+      "detail": {
+        "RQ-M1": {
+          "index": 1,
+          "type": "item",
+          "name": "yumako-mash",
+          "quality": "normal",
+          "comparator": "=",
+          "count": 100
+        },
+        "RQ-J1": {
+          "index": 1,
+          "type": "item",
+          "name": "jelly",
+          "quality": "normal",
+          "comparator": "=",
+          "count": 100
+        },
+        "RQ-N4": {
+          "index": 1,
+          "type": "item",
+          "name": "nutrients",
+          "quality": "normal",
+          "comparator": "=",
+          "count": 93
+        },
+        "RQ-M2": {
+          "index": 1,
+          "type": "item",
+          "name": "yumako-mash",
+          "quality": "normal",
+          "comparator": "=",
+          "count": 100
+        },
+        "RQ-J2": {
+          "index": 1,
+          "type": "item",
+          "name": "jelly",
+          "quality": "normal",
+          "comparator": "=",
+          "count": 100
+        },
+        "RQ-N5": {
+          "index": 1,
+          "type": "item",
+          "name": "nutrients",
+          "quality": "normal",
+          "comparator": "=",
+          "count": 42
+        }
+      }
+    },
+    {
+      "name": "The brief's two-minute figures are what the manifest records as the brief's, each within 1% of 2 x the chamber's demand (327 against 2 x 164.0 = 328.0 for RQ-M1)",
+      "passed": true,
+      "detail": {
+        "RQ-M1": {
+          "brief": 327,
+          "twoMinutes": 328
+        },
+        "RQ-J1": {
+          "brief": 262,
+          "twoMinutes": 262.4
+        },
+        "RQ-N4": {
+          "brief": 93,
+          "twoMinutes": 92.9
+        },
+        "RQ-M2": {
+          "brief": 149,
+          "twoMinutes": 148.7
+        },
+        "RQ-J2": {
+          "brief": 119,
+          "twoMinutes": 119
+        },
+        "RQ-N5": {
+          "brief": 42,
+          "twoMinutes": 42.1
+        }
+      }
+    },
+    {
+      "name": "Every request is at most ONE stack (native finding: a second stack in a requester is dead stock that spoils); each is the lesser of the brief's amount and the stack",
+      "passed": true
+    },
+    {
+      "name": "One stack of mash or jelly still covers the chamber for 36 s or more at the target (robot trips are 5 to 13 s), nutrients for over a minute",
+      "passed": true,
+      "detail": {
+        "RQ-M1": "37 s",
+        "RQ-J1": "46 s",
+        "RQ-N4": "120 s",
+        "RQ-M2": "81 s",
+        "RQ-J2": "101 s",
+        "RQ-N5": "120 s"
+      }
+    },
+    {
+      "name": "The stock turns over inside the shelf life: mash 180 s, jelly 240 s, nutrients 300 s, each requester holds less than its shelf life of demand",
+      "passed": true
+    },
+    {
+      "name": "PB is a passive provider chest on world tile (180.5, 61.5)",
+      "passed": true
+    },
+    {
+      "name": "Chests carry no request, bar or filter other than the six requests",
+      "passed": true
+    },
+    {
+      "name": "Every inserter has a route in the manifest",
+      "passed": true
+    },
+    {
+      "name": "Every inserter picks up and drops on the tiles its route says",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Each requester has one feed inserter on its chamber face: mash and jelly a bulk inserter, nutrients a fast inserter, unfiltered",
+      "passed": true
+    },
+    {
+      "name": "Each mash and jelly requester is touched by exactly two inserters (feed and spoilage arm), each nutrients requester by exactly one",
+      "passed": true
+    },
+    {
+      "name": "Six spoilage arms (whitelist, spoilage only): four from the mash and jelly requesters and two from the chambers, each into a passive provider chest",
+      "passed": true
+    },
+    {
+      "name": "The four requester spoilage arms pick from RQ-M1, RQ-J1, RQ-M2, RQ-J2 (not from the nutrient requesters)",
+      "passed": true
+    },
+    {
+      "name": "Two bulk inserters take from BF1 and drop on world tiles (180.5, 55.5) and (180.5, 57.5), inside the nutrient chamber NC (centre (181.5, 56.5))",
+      "passed": true
+    },
+    {
+      "name": "One fast inserter takes from BF2 and drops into PB",
+      "passed": true
+    },
+    {
+      "name": "The three bioflux arms are filtered to bioflux only (no spoilage can ride into NC or PB)",
+      "passed": true
+    },
+    {
+      "name": "Only these nine arms carry filters; the six feed arms are unfiltered",
+      "passed": true
+    },
+    {
+      "name": "PB cap: the arm is enabled while bioflux < 300 (condition on the contents PB reports on a red wire between PB and the arm), and no other entity has a circuit condition",
+      "passed": true
+    },
+    {
+      "name": "One substation; every electric entity is inside its supply area",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "The entry substation is the manifest power entry and has a panel",
+      "passed": true
+    },
+    {
+      "name": "The six IN ports are the requesters on the brief's tiles; OUT-2 is PB on its tile; OUT-1 is the pair of bulk inserters",
+      "passed": true
+    },
+    {
+      "name": "Every port has a visible display panel with its icon and text",
+      "passed": true
+    },
+    {
+      "name": "Every IN and OUT panel text carries its per-minute figure; every panel stands within two tiles of its port",
+      "passed": true
+    },
+    {
+      "name": "No panel in the top row or the bottom row (its selection box would grow the footprint)",
+      "passed": true
+    },
+    {
+      "name": "One bulk inserter carries the mash (180/min) and the jelly (144/min) a chamber can use at full speed",
+      "passed": true,
+      "detail": {
+        "oneBulk": 277.2
+      }
+    },
+    {
+      "name": "One fast inserter carries the fuel a chamber burns at full speed (51/min)",
+      "passed": true
+    },
+    {
+      "name": "Two bulk arms carry BF1 at full speed (83.5/min) into NC; one fast arm carries the PB target (34.5/min)",
+      "passed": true
+    },
+    {
+      "name": "BF1 duty 0.91 and BF2 duty 0.41 at the targets; total crafts 15.9 a minute",
+      "passed": true
+    },
+    {
+      "name": "Mash 238 and jelly 191 a minute (brief) are what the targets need, within 0.5%",
+      "passed": true
+    },
+    {
+      "name": "Fuel: BF1 46.5 and BF2 21.1 nutrients a minute at the targets",
+      "passed": true
+    },
+    {
+      "name": "Shelf life: mash 180 s, jelly 240 s, bioflux 7200 s",
+      "passed": true
+    },
+    {
+      "name": "Robots: speed 4 = 8.25 tiles a second and storage 2 = payload 3 from the pinned technologies",
+      "passed": true
+    },
+    {
+      "name": "Closure includes the robots research (worker-robots-speed-4, worker-robots-storage-2) and the chests",
+      "passed": true
+    }
+  ]
+}

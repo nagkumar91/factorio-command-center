@@ -1,0 +1,216 @@
+{
+  "passed": true,
+  "checksTotal": 42,
+  "checks": [
+    {
+      "name": "All entity names exist in the pinned prototypes",
+      "passed": true
+    },
+    {
+      "name": "Unique entity IDs",
+      "passed": true
+    },
+    {
+      "name": "Blueprint version is 2.1.25",
+      "passed": true
+    },
+    {
+      "name": "Only the entities the brief allows: no belt, splitter, loader, roboport, active provider, buffer or storage chest, stack or bulk inserter",
+      "passed": true
+    },
+    {
+      "name": "Native collision boxes do not overlap",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Published footprint is the selection-box envelope of all entities, the 25 x 25 yard",
+      "passed": true,
+      "detail": {
+        "bounds": {
+          "left": 0,
+          "top": 0,
+          "right": 25,
+          "bottom": 25
+        },
+        "width": 25,
+        "height": 25,
+        "area": 625
+      }
+    },
+    {
+      "name": "Footprint entity counts match",
+      "passed": true
+    },
+    {
+      "name": "The wall ring is closed: a stone wall on every one of the 96 tiles of the yard outline, no gap, no belt or pipe through it",
+      "passed": true
+    },
+    {
+      "name": "Nothing crosses the wall: no entity stands outside the 25 x 25 yard",
+      "passed": true
+    },
+    {
+      "name": "Machines are exactly the manifest list (entity, name, recipe, direction)",
+      "passed": true
+    },
+    {
+      "name": "Six egg chambers (three pairs) and three pack chambers, every chamber with four productivity-module-2",
+      "passed": true
+    },
+    {
+      "name": "Pinned speed 1.2 and productivity +74% with four productivity-module-2; each pack chamber 1.74 packs a craft, each egg craft nets 1.74 eggs",
+      "passed": true
+    },
+    {
+      "name": "Capacity covers the target with the pinned recipes: 6 egg chambers do at least the egg crafts needed, 3 pack chambers the pack crafts, duty about 0.69 and 0.64",
+      "passed": true,
+      "detail": {
+        "pentapod-egg": 0.6881137975073764,
+        "agricultural-science-pack": 0.6385696040868455
+      }
+    },
+    {
+      "name": "Eggs spoil in 15 minutes into a big premature wriggler (400 health, 50% laser resistance); the lasers and the wall ring contain it",
+      "passed": true
+    },
+    {
+      "name": "The nine chambers stand at the brief's centres (world tiles)",
+      "passed": true
+    },
+    {
+      "name": "Every inserter has exactly one declared route",
+      "passed": true
+    },
+    {
+      "name": "Every inserter picks up from and drops onto exactly the entities of its route",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Every egg inserter (6 loop arms, 3 pack arms, the burner arm) has stack size one and a whitelist filter for pentapod-egg; each picks up from a chamber and drops into a chamber or the boiler, never into a chest or onto the ground",
+      "passed": true
+    },
+    {
+      "name": "Every inserter that picks from a chamber is an egg arm, or is filtered to exactly one item that is not an egg (spoilage or agricultural science packs): so no egg can reach a chest",
+      "passed": true
+    },
+    {
+      "name": "Every inserter that drops into a chest is filtered to spoilage or packs (pack, overflow and spoilage arms) or takes the empty barrels out of the unbarreler (no egg anywhere near)",
+      "passed": true
+    },
+    {
+      "name": "Nutrient and bioflux arms pick from requester chests and drop into a chamber; the barrel arms pick from a barrel chest and drop into the unbarreler",
+      "passed": true
+    },
+    {
+      "name": "No chest, robot or logistic entity touches an egg: eggs stand only in the nine chambers, the boiler (fuel) and the hands of the ten egg inserters",
+      "passed": true
+    },
+    {
+      "name": "Every requester chest has exactly one request, normal quality, and none asks for more than one stack: 100 nutrients for each of the two chests of an egg chamber (the brief's 134 would need a second slot that ages unused and spoils), 66 nutrients and 23 bioflux for a pack chamber",
+      "passed": true,
+      "detail": {
+        "minutes": 2,
+        "eggNutrientsPerChest": 100,
+        "eggNutrientsTwoMinutes": 268,
+        "packNutrients": 66,
+        "bioflux": 23
+      }
+    },
+    {
+      "name": "Two requester chests feed every egg chamber (one fast inserter moves 2.3 items a second, an egg chamber takes 2.2), one feeds every pack chamber for nutrients and one for bioflux",
+      "passed": true
+    },
+    {
+      "name": "Three pack chests (passive provider, 3 slots = 600 packs = 30 minutes, half the shelf life), three overflow chests (plain steel chests, not in the logistic network), nine spoilage chests (passive provider)",
+      "passed": true
+    },
+    {
+      "name": "Every logistic chest (requester or provider) stands at world y <= 92.5 and inside the existing roboport's logistic area x148-198, y43-93",
+      "passed": true
+    },
+    {
+      "name": "The pack chests are the only way packs leave: no inserter drops anything onto the ground or a belt, and nothing but pack, spoilage and barrel inserters ends in a chest",
+      "passed": true
+    },
+    {
+      "name": "One water network joins the tank, the unbarreler's output, all six egg chambers (each by its one active water point) and the boiler",
+      "passed": true,
+      "detail": {
+        "joined": [
+          105,
+          106,
+          108,
+          109,
+          111,
+          112,
+          189,
+          250
+        ]
+      }
+    },
+    {
+      "name": "The boiler's steam output meets the steam engine directly (the water pipe passes the engine's other steam end underground, no pipe touches it), and the burner arm picks from lineage A's second egg chamber",
+      "passed": true
+    },
+    {
+      "name": "Every underground pipe piece finds its partner in line",
+      "passed": true
+    },
+    {
+      "name": "Every electric entity (inserters, lasers, the unbarreler, controls) is inside a pole supply area",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "One power connection: the entry substation, labelled by its display panel, with room for the outside substation within wire reach",
+      "passed": true
+    },
+    {
+      "name": "Eight laser turrets inside the ring at exactly the brief's eight places (172,76) (192,76) (172,96) (192,96) (172,86) (192,86) (182,76) (182,96)",
+      "passed": true
+    },
+    {
+      "name": "Every wire joins two entities of the blueprint; circuit wires are no longer than 9 tiles (the shortest circuit reach in the cell), copper wires no longer than the substation reach",
+      "passed": true,
+      "detail": {
+        "circuit": 56,
+        "copper": 7
+      }
+    },
+    {
+      "name": "Every pole is joined to the entry substation by copper wires, so the outside connection powers all of them",
+      "passed": true
+    },
+    {
+      "name": "Controls exist as specified: every chamber reads its contents (the egg in the craft not counted), the first egg chamber and the return arm of every lineage are gated by the lineage egg count, three pack arms, three overflow arms and 80% flags, the burner arm, the keep-alive pulse and the alarm (speaker and panel)",
+      "passed": true
+    },
+    {
+      "name": "The caps and thresholds are the published ones: lineage gate 3 and return cap 2 (E1 + E2 eggs), burner at 18 eggs in the cell, pulse 14 s every 10 min after a minute without a pack, overflow at 600 packs, alarm at 480",
+      "passed": true
+    },
+    {
+      "name": "The circuit-controlled arms are exactly the three return arms (E2 to E1), the three pack arms (E2 to P), the burner arm and the three overflow arms; the forward arms (E1 to E2) always work",
+      "passed": true
+    },
+    {
+      "name": "Spoilage (nutrients idle for five minutes) cannot block a chamber: one spoilage-only arm on every egg chamber and every pack chamber into a passive provider chest, never into a chamber",
+      "passed": true
+    },
+    {
+      "name": "Every pack chest port has a display panel with the pack icon, \"OUT:\" text, the per-minute figure and its name, within five tiles; the water barrels and the power entry have panels too",
+      "passed": true
+    },
+    {
+      "name": "The ports are exactly: nutrients (15 requester chests) and bioflux (3) in, packs out of three pack chests (spoilage out of nine provider chests); barrels by hand into the three steel chests; one power entry",
+      "passed": true
+    },
+    {
+      "name": "Blueprint label and description are set, four icons",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

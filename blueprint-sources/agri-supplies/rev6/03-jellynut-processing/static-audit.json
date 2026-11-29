@@ -1,0 +1,212 @@
+{
+  "passed": true,
+  "checksTotal": 33,
+  "checks": [
+    {
+      "name": "All entity names exist in the pinned prototypes",
+      "passed": true
+    },
+    {
+      "name": "Unique entity IDs",
+      "passed": true
+    },
+    {
+      "name": "Blueprint version is 2.1.25",
+      "passed": true
+    },
+    {
+      "name": "Only the entities the brief allows: tower, biochamber, fast and bulk inserters, two kinds of logistic chest, substation, display panels",
+      "passed": true
+    },
+    {
+      "name": "No belt, underground, pipe, splitter, loader, roboport or other pole; power by one substation",
+      "passed": true
+    },
+    {
+      "name": "Nothing else on any entity: no nonnormal quality, custom inserter reach, tiles or beacons; control behaviour only on the two jelly inserters; wires only the two chest-to-inserter circuit links",
+      "passed": true
+    },
+    {
+      "name": "Native collision boxes do not overlap",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Published footprint is the selection-box envelope of all entities",
+      "passed": true,
+      "detail": {
+        "bounds": {
+          "left": 0,
+          "top": 0,
+          "right": 10,
+          "bottom": 8
+        },
+        "width": 10,
+        "height": 8,
+        "area": 80
+      }
+    },
+    {
+      "name": "Footprint entity counts match",
+      "passed": true
+    },
+    {
+      "name": "World placement (blueprint top-left on the origin tile): tower T2 (192.5,56.5), chamber JP1 (188.5,56.5), the brief's inserters and chests stand on exactly the brief's tiles",
+      "passed": true
+    },
+    {
+      "name": "Everything stands inside the brief's box x183-195, y52-62, and every chest at y <= 92.5 (the roboport (173,68) covers x148-198, y43-93)",
+      "passed": true
+    },
+    {
+      "name": "Machines are exactly the manifest list (entity, name, recipe, direction)",
+      "passed": true
+    },
+    {
+      "name": "The one machine is a biochamber on the fixed recipe jellynut-processing (category organic, makeable in a biochamber)",
+      "passed": true
+    },
+    {
+      "name": "The biochamber carries an item request for 4 productivity-module-2, one in each of the 4 module slots",
+      "passed": true
+    },
+    {
+      "name": "Speed 1.2, productivity 1.74x and 1.7 MW with the four modules, from the pinned data",
+      "passed": true
+    },
+    {
+      "name": "Crafting capacity covers the target (191 jelly a minute) and the figures follow from the recipe: 4 jelly + 2% seed, times 1.74",
+      "passed": true,
+      "detail": {
+        "crafts": 72
+      }
+    },
+    {
+      "name": "Fewest machines: one chamber at duty below 0.5, so a second would add nothing",
+      "passed": true,
+      "detail": 0.3811462324393359
+    },
+    {
+      "name": "The biochamber burns nutrients (its only fuel) and the recipe takes only jellynut; the fuel arm is the only nutrients route",
+      "passed": true
+    },
+    {
+      "name": "The tower is the pinned agricultural tower (radius 3, 3 input slots) and the planted jellystem is a 5 minute, 50 fruit plant on natural jellynut soil",
+      "passed": true,
+      "detail": {
+        "fruitPerHarvest": 50,
+        "growthMinutes": 5,
+        "fruitPerTreeMinute": 10,
+        "treesNeeded": 2.7442528735632186,
+        "seedsNeeded": 0.5488505747126436
+      }
+    },
+    {
+      "name": "Every inserter has exactly one declared route, and every route is chest or machine to chest or machine (no belt)",
+      "passed": true
+    },
+    {
+      "name": "Every inserter picks up from and drops onto exactly the entities of its route",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Filtered arms are whitelist filters on exactly their list (jelly arms: jelly and its spoilage; seed arm: jellynut-seed only; fuel arm: nutrients only); the fruit and return arms carry no filter",
+      "passed": true
+    },
+    {
+      "name": "Exactly the two jelly arms are bulk inserters; each is wired (red circuit) to the jelly provider chest it drops into and enabled only while that chest holds less than the cap (20) jelly",
+      "passed": true
+    },
+    {
+      "name": "Arm capacity: the two jelly arms carry the target with margin (277 a minute at one item a swing, 1.4 times the target) and the one fruit arm carries the target 3 times over; one arm each for seeds, fuel and the seed return",
+      "passed": true,
+      "detail": {
+        "jellyArms": 277.2,
+        "fruitArm": 138.6
+      }
+    },
+    {
+      "name": "Two requester chests, each asking for one item only: RQ-S2 jellynut-seed 30 and RQ-N3 nutrients 39 (two minutes of 19.4 a minute); no passive provider chest has a request",
+      "passed": true
+    },
+    {
+      "name": "Every electric entity (tower, inserters, panels) is inside the substation supply area (the biochamber burns nutrients)",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "One power connection: the entry substation, labelled by its display panel, with room for the outside substation within wire reach",
+      "passed": true
+    },
+    {
+      "name": "World coordinates of the ports: RQ-N3 (188.5,59.5), RQ-S2 (192.5,53.5), PJ1a (185.5,55.5), PJ1b (185.5,57.5), S3 (188.5,53.5)",
+      "passed": true
+    },
+    {
+      "name": "Every port has a display panel with its item icon, \"IN:\"/\"OUT:\" text and the per-minute figure",
+      "passed": true
+    },
+    {
+      "name": "The port set is exactly: nutrients and seed requesters in, two jelly provider chests and one seed provider chest out, one power entry",
+      "passed": true
+    },
+    {
+      "name": "Robot arithmetic (storage 2, payload 3, speed 4 = 8.25 tiles/s, trip = 2d/8.25 + 4 s): every link runs on a handful of bots (jelly links, seeds 1 bot, nutrients 1 bot)",
+      "passed": true,
+      "detail": [
+        [
+          "PJ1a -> RQ-J1",
+          11.18,
+          6.71,
+          26.8,
+          2.45
+        ],
+        [
+          "PJ1a -> RQ-J2",
+          13.04,
+          7.16,
+          25.1,
+          1.19
+        ],
+        [
+          "PJ1b -> RQ-J1",
+          11,
+          6.67,
+          27,
+          2.43
+        ],
+        [
+          "PJ1b -> RQ-J2",
+          12.08,
+          6.93,
+          26,
+          1.15
+        ],
+        [
+          "S3 -> RQ-S2",
+          4,
+          4.97,
+          36.2,
+          0.03
+        ],
+        [
+          "nutrient provider -> RQ-N3",
+          5,
+          5.21,
+          34.5,
+          0.56
+        ]
+      ]
+    },
+    {
+      "name": "Jelly spoils in 4 minutes: a provider chest holds at most one minute of production (95 + one hand), a requester two minutes (262 and 119 for the next blueprint)",
+      "passed": true
+    },
+    {
+      "name": "Blueprint label and description are set, four icons",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

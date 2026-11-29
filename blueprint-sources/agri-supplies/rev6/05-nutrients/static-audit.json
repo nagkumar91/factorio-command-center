@@ -1,0 +1,204 @@
+{
+  "passed": true,
+  "checksTotal": 35,
+  "checks": [
+    {
+      "name": "All entity names exist in the pinned prototypes",
+      "passed": true
+    },
+    {
+      "name": "Unique entity IDs",
+      "passed": true
+    },
+    {
+      "name": "Blueprint version is 2.1.25",
+      "passed": true
+    },
+    {
+      "name": "Only the entities this design allows: biochamber, bulk and fast inserters, passive provider and requester chests, a substation, display panels (no belt, splitter, tunnel, pipe, loader, roboport or beacon)",
+      "passed": true
+    },
+    {
+      "name": "No custom inserter reach, nonnormal quality, stack override or tile; the only item requests are the 4 modules of each chamber and the three requester chests' requests",
+      "passed": true
+    },
+    {
+      "name": "Native collision boxes do not overlap",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Published footprint is the selection-box envelope of all entities",
+      "passed": true,
+      "detail": {
+        "bounds": {
+          "left": 0,
+          "top": 0,
+          "right": 10,
+          "bottom": 12
+        },
+        "width": 10,
+        "height": 12,
+        "area": 120
+      }
+    },
+    {
+      "name": "Footprint entity counts match",
+      "passed": true
+    },
+    {
+      "name": "No entity stands on a tile the neighbouring blueprints use (briefs 3 and 4, the roboport, the yard)",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "The footprint lies inside the cleared area x165-195, y50-72",
+      "passed": true,
+      "detail": {
+        "left": 180,
+        "top": 53,
+        "right": 189,
+        "bottom": 64
+      }
+    },
+    {
+      "name": "Every chest stands inside the roboport (173,68) logistic area x148-198, y43-93 (centre y at most 92.5)",
+      "passed": true
+    },
+    {
+      "name": "Machines are exactly the manifest list (entity, name, recipe, direction)",
+      "passed": true
+    },
+    {
+      "name": "Two biochambers: NC on the fixed recipe nutrients-from-bioflux (technology bioflux) and SR on the fixed recipe nutrients-from-spoilage (technology agriculture), both category organic, productivity allowed",
+      "passed": true
+    },
+    {
+      "name": "Each chamber carries exactly four productivity-module-2 (one request: inventory 4, stacks 0 to 3), which its four module slots hold and its recipes allow",
+      "passed": true
+    },
+    {
+      "name": "Speed 1.2 and productivity 1.74 follow from the pinned chamber and module; NC: 5 bioflux make 69.6 nutrients a craft; SR: 10 spoilage make 1.74 nutrients a craft, output 50% spoiled",
+      "passed": true,
+      "detail": {
+        "speed": 1.2,
+        "productivity": 0.74
+      }
+    },
+    {
+      "name": "NC covers the loop (duty below 0.5, 15.2 crafts a minute of 36) and makes about 1,058 nutrients a minute from about 76 bioflux a minute",
+      "passed": true,
+      "detail": {
+        "crafts": 36,
+        "needed": 15.201539965778542,
+        "utilization": 0.42226499904940396
+      }
+    },
+    {
+      "name": "SR at its maximum takes 360 spoilage a minute (6 a second), makes 62.64 nutrients, burns 51, net +11.64; at the design 25 a minute it makes 4.35, burns 3.54, net +0.81",
+      "passed": true
+    },
+    {
+      "name": "The chambers burn nutrients (their only fuel: 1.7 MW with four modules, 0.85 a second), not spoilage",
+      "passed": true
+    },
+    {
+      "name": "Every inserter picks up from and drops onto exactly the entities of its route: RQ-N6 to NC, NC to PN1 and PN2, RQ-SP to SR, RQ-N7 to SR, SR to PN3",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "The two NC output inserters and the SR spoilage inserter are bulk inserters; the NC fuel, SR fuel and SR output inserters are fast inserters; no inserter has a filter (every source holds one item kind)",
+      "passed": true
+    },
+    {
+      "name": "Three requester chests ask for exactly one item each: RQ-N6 44 nutrients, RQ-N7 8 nutrients, RQ-SP 720 spoilage (2 minutes of demand at NC's fuel burn, SR's fuel burn and SR's maximum intake)",
+      "passed": true
+    },
+    {
+      "name": "Request arithmetic: 44 = 2 minutes of NC fuel (21.5/min, rounded up), 8 = 2 minutes of SR fuel at the design (3.5/min), 720 = 2 minutes of SR's maximum spoilage intake (360/min) in 3.6 stacks of 200, all inside the chest's 48 slots",
+      "passed": true
+    },
+    {
+      "name": "Three passive provider chests of 48 slots, each capped by its inserter's circuit condition at one stack or less (the stack of nutrients is 100, a bulk inserter's hand adds at most 4): PN1 and PN2 at 96, PN3 at 63 (1 minute of SR's maximum), so no stale stack can stand in a provider",
+      "passed": true,
+      "detail": {
+        "caps": {
+          "PN1": 96,
+          "PN2": 96,
+          "PN3": 63
+        }
+      }
+    },
+    {
+      "name": "Exactly the three output inserters carry a circuit condition (nutrients < cap, enabled by the circuit), each wired by one red wire to its own provider chest; those three wires are the only wires",
+      "passed": true
+    },
+    {
+      "name": "Capacity: each of the two NC output inserters must carry half the output (8.82/s) at 2.31 swings a second: 4 items a swing, i.e. a bulk capacity bonus of 3 (bulk-inserter + inserter-capacity-bonus-1 and -2); the manifest's operating research gives it; the SR spoilage inserter needs 3 items a swing",
+      "passed": true,
+      "detail": {
+        "list": [
+          "bulk-inserter",
+          "inserter-capacity-bonus-1",
+          "inserter-capacity-bonus-2",
+          "worker-robots-speed-1",
+          "worker-robots-speed-2",
+          "worker-robots-speed-3",
+          "worker-robots-speed-4",
+          "worker-robots-storage-1",
+          "worker-robots-storage-2"
+        ],
+        "bulkBonus": 3,
+        "itemsPerSwing": 4,
+        "needPerSwing": 4,
+        "speedBonus": 1.75,
+        "storageBonus": 2,
+        "payload": 3,
+        "tilesPerSecond": 8.25
+      }
+    },
+    {
+      "name": "Robots: storage 2 gives payload 3 and speed 4 gives 8.25 tiles a second (pinned bot 0.05 x 2.75); about 347 trips a minute leave the requesters' providers",
+      "passed": true
+    },
+    {
+      "name": "Every inserter is inside the substation supply area (the chambers burn nutrients and the chests need no power)",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "One power connection: the entry substation, labelled by its display panel, with room for the outside substation within wire reach",
+      "passed": true
+    },
+    {
+      "name": "The brief's ports are where it names them: RQ-N6 (181.5,53.5), RQ-N7 (185.5,64.5), RQ-SP (188.5,61.5), PN1 (184.5,55.5), PN2 (184.5,57.5), PN3 (185.5,58.5); the NC and SR chambers at (181.5,56.5) and (185.5,61.5)",
+      "passed": true
+    },
+    {
+      "name": "The brief's inserter tiles hold: RQ-N6 (181.5,54.5), NC output (183.5,55.5) and (183.5,57.5), SR output (185.5,59.5), RQ-SP (187.5,61.5), RQ-N7 (185.5,63.5)",
+      "passed": true
+    },
+    {
+      "name": "Every port has a display panel with an item icon and its text (id, figure) within four tiles",
+      "passed": true
+    },
+    {
+      "name": "The port set is exactly: bioflux in (direct from BF1), requesters RQ-N6, RQ-N7 and RQ-SP in, providers PN1, PN2 and PN3 out, one power entry",
+      "passed": true
+    },
+    {
+      "name": "The bioflux port is brief 4's two bulk inserters at (179.5,55.5) and (179.5,57.5) dropping on NC's west face: both tiles touch NC and neither is in this blueprint",
+      "passed": true
+    },
+    {
+      "name": "Figures: the consumer table (N1 to N5, the yard 902) plus the chambers' own fuel less SR's return sums to the chamber's output",
+      "passed": true
+    },
+    {
+      "name": "Blueprint label and description are set, four icons",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

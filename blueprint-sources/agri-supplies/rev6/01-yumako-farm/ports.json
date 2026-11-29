@@ -1,0 +1,192 @@
+{
+  "id": "01-yumako-farm",
+  "candidateSha256": "ec54525cb68fa21cd886eeec414064c274a9b51a667f90daad2b5685472396b3",
+  "coordinates": "tile centres in the save frame, x east and y south; a tile (x, y) has centre (x + 0.5, y + 0.5)",
+  "footprint": {
+    "left": 161,
+    "top": 50,
+    "right": 167,
+    "bottom": 60
+  },
+  "inputs": [
+    {
+      "id": "SEED-IN",
+      "item": "yumako-seed",
+      "kind": "requester-chest",
+      "entity": 4,
+      "entityName": "requester-chest",
+      "position": {
+        "x": 162.5,
+        "y": 53.5
+      },
+      "tile": {
+        "x": 162,
+        "y": 53
+      },
+      "side": "north",
+      "perMinute": 1.37,
+      "requested": 30,
+      "returnedByProcessingPerMinute": 2.4,
+      "inserter": 5,
+      "label": "SEED-IN: requester chest (162.5, 53.5) requesting yumako-seed 30; seeds come from brief 2's chests S1 (166.5, 53.5) and S2 (162.5, 63.5) by robots"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "YP1-IN",
+      "item": "yumako",
+      "kind": "direct insertion into the chamber YP1 of brief 2 (no belt, no chest)",
+      "entity": 2,
+      "entityName": "bulk-inserter",
+      "position": {
+        "x": 165.5,
+        "y": 56.5
+      },
+      "tile": {
+        "x": 165,
+        "y": 56
+      },
+      "side": "east",
+      "chamber": "YP1",
+      "chamberCentre": {
+        "x": 166.5,
+        "y": 56.5
+      },
+      "perMinute": 34.25,
+      "perMinuteTogether": 68.5,
+      "maxPerMinute": 72,
+      "ceilingPerMinuteBothPorts": 100,
+      "label": "YP1-IN: contact tile (165.5, 56.5) inside chamber YP1 (166.5, 56.5), fed straight from the tower by the bulk inserter at (164.5, 56.5); 68.5 yumako a minute with the other chamber (each chamber takes up to 72)"
+    },
+    {
+      "id": "YP2-IN",
+      "item": "yumako",
+      "kind": "direct insertion into the chamber YP2 of brief 2 (no belt, no chest)",
+      "entity": 3,
+      "entityName": "bulk-inserter",
+      "position": {
+        "x": 162.5,
+        "y": 59.5
+      },
+      "tile": {
+        "x": 162,
+        "y": 59
+      },
+      "side": "south",
+      "chamber": "YP2",
+      "chamberCentre": {
+        "x": 162.5,
+        "y": 60.5
+      },
+      "perMinute": 34.25,
+      "perMinuteTogether": 68.5,
+      "maxPerMinute": 72,
+      "ceilingPerMinuteBothPorts": 100,
+      "label": "YP2-IN: contact tile (162.5, 59.5) inside chamber YP2 (162.5, 60.5), fed straight from the tower by the bulk inserter at (162.5, 58.5); 68.5 yumako a minute with the other chamber (each chamber takes up to 72)"
+    }
+  ],
+  "spoilage": {
+    "id": "SPOIL-OUT",
+    "item": "spoilage",
+    "kind": "passive-provider-chest",
+    "entity": 7,
+    "entityName": "passive-provider-chest",
+    "position": {
+      "x": 163.5,
+      "y": 53.5
+    },
+    "tile": {
+      "x": 163,
+      "y": 53
+    },
+    "side": "north",
+    "inserter": 6,
+    "why": "fruit left in the tower output over 60 minutes becomes spoilage (seen natively); it leaves here, never into a chamber (the output inserters pass yumako only)",
+    "label": "SPOIL-OUT: passive provider chest (163.5, 53.5) holding the tower's spoilage (a few a day); brief 5's spoilage chamber may request it over the logistic network"
+  },
+  "power": {
+    "entity": 8,
+    "position": {
+      "x": 166,
+      "y": 51
+    },
+    "tile": {
+      "x": 165,
+      "y": 50
+    },
+    "substations": [
+      8
+    ],
+    "label": "POWER IN: substation (166, 51), connect it to the grid"
+  },
+  "entities": [
+    {
+      "number": 1,
+      "name": "agricultural-tower",
+      "position": {
+        "x": 162.5,
+        "y": 56.5
+      }
+    },
+    {
+      "number": 2,
+      "name": "bulk-inserter",
+      "position": {
+        "x": 164.5,
+        "y": 56.5
+      },
+      "direction": 12
+    },
+    {
+      "number": 3,
+      "name": "bulk-inserter",
+      "position": {
+        "x": 162.5,
+        "y": 58.5
+      },
+      "direction": 0
+    },
+    {
+      "number": 4,
+      "name": "requester-chest",
+      "position": {
+        "x": 162.5,
+        "y": 53.5
+      }
+    },
+    {
+      "number": 5,
+      "name": "inserter",
+      "position": {
+        "x": 162.5,
+        "y": 54.5
+      },
+      "direction": 0
+    },
+    {
+      "number": 6,
+      "name": "inserter",
+      "position": {
+        "x": 163.5,
+        "y": 54.5
+      },
+      "direction": 8
+    },
+    {
+      "number": 7,
+      "name": "passive-provider-chest",
+      "position": {
+        "x": 163.5,
+        "y": 53.5
+      }
+    },
+    {
+      "number": 8,
+      "name": "substation",
+      "position": {
+        "x": 166,
+        "y": 51
+      }
+    }
+  ]
+}
