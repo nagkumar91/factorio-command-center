@@ -1,0 +1,219 @@
+{
+  "passed": true,
+  "checksTotal": 38,
+  "checks": [
+    {
+      "name": "All entity names exist in the pinned prototypes",
+      "passed": true
+    },
+    {
+      "name": "Unique entity IDs",
+      "passed": true
+    },
+    {
+      "name": "Blueprint version is 2.1.25",
+      "passed": true
+    },
+    {
+      "name": "Only the entities this design allows: biochamber, bulk and fast inserters, turbo belts, tunnels and splitters, passive provider chest, substations, display panels",
+      "passed": true
+    },
+    {
+      "name": "No pipe, loader, roboport, circuit wire, control behaviour, beacon, custom inserter reach, nonnormal quality or tile; the only item request is the 4 modules of the chamber; the only wires join the substations",
+      "passed": true
+    },
+    {
+      "name": "Native collision boxes do not overlap",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Published footprint is the selection-box envelope of all entities",
+      "passed": true,
+      "detail": {
+        "bounds": {
+          "left": 0,
+          "top": 0,
+          "right": 22,
+          "bottom": 25
+        },
+        "width": 22,
+        "height": 25,
+        "area": 550
+      }
+    },
+    {
+      "name": "Footprint entity counts match",
+      "passed": true
+    },
+    {
+      "name": "No entity stands on a tile the neighbouring blueprints use (briefs 1 to 4, 6 and 7, the roboport and the yard ring)",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "The footprint lies inside the cleared area x165-195, y50-72 except the one tile row of the north gate (y74) that holds the trunk end",
+      "passed": true,
+      "detail": {
+        "world": {
+          "left": 165,
+          "top": 50,
+          "right": 186,
+          "bottom": 74
+        }
+      }
+    },
+    {
+      "name": "Machines are exactly the manifest list (entity, name, recipe, direction)",
+      "passed": true
+    },
+    {
+      "name": "The one machine is a biochamber on the fixed recipe nutrients-from-bioflux (category organic, enabled by the bioflux technology)",
+      "passed": true
+    },
+    {
+      "name": "The chamber carries exactly four productivity-module-2 (one request: inventory 4, stacks 0 to 3), which its four module slots hold and its recipe allows",
+      "passed": true
+    },
+    {
+      "name": "Speed 1.2 and productivity 1.74 follow from the pinned chamber and module; one craft gives 69.6 nutrients from 5 bioflux",
+      "passed": true,
+      "detail": {
+        "speed": 1.2,
+        "productivity": 0.74
+      }
+    },
+    {
+      "name": "Crafting capacity covers the loop: crafts a minute at the pinned speed against the crafts the consumer table needs, duty below 0.5",
+      "passed": true,
+      "detail": {
+        "crafts": 36,
+        "needed": 15.21339525788316,
+        "utilization": 0.4225943127189767
+      }
+    },
+    {
+      "name": "The chamber burns nutrients (its only fuel, 1.7 MW with four modules: 0.85 a second) and takes its own fuel from the trunk",
+      "passed": true
+    },
+    {
+      "name": "Belt lines end only where a port says (N1, N2, N3, N-GATE and the sink belt in front of its inserter); no belt faces head-on or a dead tile by accident",
+      "passed": true,
+      "detail": [
+        37,
+        47,
+        57,
+        69,
+        79
+      ]
+    },
+    {
+      "name": "Exactly two belt lines start from an inserter (the trunk on y=50 and the west branch); everything else is fed by a splitter or the belt behind it",
+      "passed": true,
+      "detail": [
+        5,
+        49
+      ]
+    },
+    {
+      "name": "No belt or tunnel is entered from two places (no side-loading, no merging): every line is one lane of one stream",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Every belt, tunnel half and splitter is reached from the two inserter-fed heads",
+      "passed": true
+    },
+    {
+      "name": "Each tunnel is an input half and an output half on one line, the same way round, no longer than the pinned maximum of 11 tiles between them, and every underground half belongs to a tunnel",
+      "passed": true
+    },
+    {
+      "name": "The sink splitter filters spoilage to its left (east) output, which leads to the sink belt; its right (west) output leads on to the gate; the two branch splitters carry no filter and no priority (a filter would send every nutrient to one side)",
+      "passed": true
+    },
+    {
+      "name": "Splitter outputs: sink splitter east output is the first sink belt tile, west output is the belt to the N-GATE tile",
+      "passed": true
+    },
+    {
+      "name": "One lane of the turbo belt carries the whole trunk: the nutrients the chamber makes (and its own fuel) against the lane capacity",
+      "passed": true,
+      "detail": {
+        "lanePerMinute": 1800,
+        "nutrients": 1058.8523099486679
+      }
+    },
+    {
+      "name": "Every inserter that fills the trunk drops on the same (left-hand) lane, so the trunk is one lane",
+      "passed": true,
+      "detail": [
+        "left",
+        "left",
+        "left",
+        "left",
+        "left"
+      ]
+    },
+    {
+      "name": "Every inserter has exactly one declared route",
+      "passed": true
+    },
+    {
+      "name": "Every inserter picks up from and drops onto exactly the entities of its route (N4 and N5 drop on the neighbouring chambers BF1 and BF2, which stand on the declared tiles outside this blueprint)",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "The two outside drop tiles are inside the footprint's neighbours BF1 (176-178, 56-58) and BF2 (176-178, 60-62) in world tiles",
+      "passed": true
+    },
+    {
+      "name": "Exactly four inserters have a filter: the tail sink arm and the three dead-end sink arms, each a whitelist of spoilage only; the others carry none",
+      "passed": true
+    },
+    {
+      "name": "Capacity of the chamber's trunk inserters: the bulk inserters (2.31 swings a second, 2 items a swing without capacity research) carry what goes on the trunk with room to spare, and the west and fuel arms cover N1 and the chamber's own fuel",
+      "passed": true,
+      "detail": {
+        "bulk": 5,
+        "bulkPerMinute": 277.2,
+        "loadOnTrunk": 988.1523099486678
+      }
+    },
+    {
+      "name": "Every inserter is inside a substation supply area (the chamber burns nutrients and needs no power)",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "One power connection: the entry substation, labelled by its display panel, joined by wires to the other three, all four connected, with room for the outside substation within wire reach",
+      "passed": true
+    },
+    {
+      "name": "The brief's ports are where it names them: N1 (167.5,54.5), N2 (167.5,64.5), N3 (185.5,54.5) belt ends, the north gate (179.5,74.5), each end tile flowing towards the consumer's fuel inserter or the yard",
+      "passed": true
+    },
+    {
+      "name": "Every port has a display panel with its item icon and its text (id, per-minute figure) within three tiles",
+      "passed": true
+    },
+    {
+      "name": "The port set is exactly: bioflux in (BF1), nutrients out at N1 to N5 and N-GATE, four spoilage chests (tail and the three dead ends), one power entry",
+      "passed": true
+    },
+    {
+      "name": "The four spoilage chests are passive provider chests of 48 slots, each fed only by its own filtered sink arm",
+      "passed": true
+    },
+    {
+      "name": "Figures: the consumer table sums to the chamber's output (1,058.9 a minute) and the gate takes 902 a minute (15 a second)",
+      "passed": true
+    },
+    {
+      "name": "Blueprint label and description are set, four icons",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

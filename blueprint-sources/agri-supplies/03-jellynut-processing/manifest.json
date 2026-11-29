@@ -1,0 +1,647 @@
+{
+  "schema": 1,
+  "id": "03-jellynut-processing",
+  "revision": 1,
+  "candidateSha256": "4dfaee24f16b545fea849d3d3fb0392644f3983f07e4f8a832ddadc8d703d51e",
+  "requiredGameVersion": "2.1.25",
+  "prototypeSha256": "21d74bc3437e5224601218927ae8200fb3c9dddca89118ea13524871f31c4aa1",
+  "intendedUse": "jellynut tower T2 harvest to jelly (bioflux ingredient) and seeds (back to the tower) in one biochamber with productivity modules",
+  "products": [
+    "jelly",
+    "jellynut-seed"
+  ],
+  "targets": {
+    "jelly": 191
+  },
+  "equipment": {
+    "machines": [
+      "biochamber",
+      "agricultural-tower"
+    ],
+    "inserter": "fast-inserter",
+    "transport": "fast-transport-belt",
+    "power": "substation",
+    "modules": "4 x productivity-module-2",
+    "beacons": 0,
+    "quality": "normal",
+    "logistic": "passive-provider-chest, requester-chest"
+  },
+  "footprint": {
+    "bounds": {
+      "left": 0,
+      "top": 0,
+      "right": 14,
+      "bottom": 8
+    },
+    "width": 14,
+    "height": 8,
+    "area": 112,
+    "includes": "all entities, panels, substation, chests and belts; external supply excluded",
+    "counts": {
+      "agricultural-tower": 1,
+      "biochamber": 1,
+      "display-panel": 5,
+      "fast-inserter": 8,
+      "fast-transport-belt": 10,
+      "passive-provider-chest": 1,
+      "requester-chest": 1,
+      "substation": 1
+    },
+    "entities": 28,
+    "worldOrigin": {
+      "x": 180,
+      "y": 53
+    },
+    "worldBounds": {
+      "x0": 180,
+      "y0": 53,
+      "x1": 193,
+      "y1": 60
+    }
+  },
+  "worldOrigin": {
+    "x": 180,
+    "y": 53
+  },
+  "tower": {
+    "entity": 1,
+    "world": {
+      "x": 192.5,
+      "y": 56.5
+    }
+  },
+  "inputPorts": [
+    {
+      "id": "IN-1",
+      "io": "in",
+      "item": "nutrients",
+      "kind": "belt",
+      "name": "N3 (nutrients, the chamber's fuel)",
+      "side": "north",
+      "flow": "south",
+      "entity": 21,
+      "tile": {
+        "x": 5,
+        "y": 1
+      },
+      "worldTile": {
+        "x": 185,
+        "y": 54
+      },
+      "worldCentre": {
+        "x": 185.5,
+        "y": 54.5
+      },
+      "externalContact": {
+        "x": 5,
+        "y": 0
+      },
+      "vector": [
+        0,
+        -1
+      ],
+      "approach": [
+        {
+          "x": 5,
+          "y": 0
+        },
+        {
+          "x": 5,
+          "y": -1
+        },
+        {
+          "x": 5,
+          "y": -2
+        }
+      ],
+      "panel": 24,
+      "label": "IN: nutrients 19.4/min",
+      "perMinute": 19.4,
+      "maxPerMinute": 51
+    },
+    {
+      "id": "IN-2",
+      "io": "in",
+      "item": "jellynut-seed",
+      "kind": "requester-chest",
+      "name": "requester chest (jellynut-seed 30, seeds back to the tower)",
+      "side": "north",
+      "entity": 19,
+      "tile": {
+        "x": 12,
+        "y": 0
+      },
+      "worldTile": {
+        "x": 192,
+        "y": 53
+      },
+      "worldCentre": {
+        "x": 192.5,
+        "y": 53.5
+      },
+      "externalContact": {
+        "x": 12,
+        "y": -1
+      },
+      "vector": [
+        0,
+        -1
+      ],
+      "approach": [
+        {
+          "x": 12,
+          "y": -1
+        },
+        {
+          "x": 12,
+          "y": -2
+        },
+        {
+          "x": 12,
+          "y": -3
+        }
+      ],
+      "panel": 25,
+      "label": "IN: jellynut-seed 0.95/min",
+      "perMinute": 0.95,
+      "maxPerMinute": 2.51
+    }
+  ],
+  "outputPorts": [
+    {
+      "id": "OUT-1",
+      "io": "out",
+      "item": "jelly",
+      "kind": "belt",
+      "name": "J-OUT (jelly)",
+      "side": "south",
+      "flow": "south",
+      "entity": 14,
+      "tile": {
+        "x": 0,
+        "y": 4
+      },
+      "worldTile": {
+        "x": 180,
+        "y": 57
+      },
+      "worldCentre": {
+        "x": 180.5,
+        "y": 57.5
+      },
+      "externalContact": {
+        "x": 0,
+        "y": 5
+      },
+      "vector": [
+        0,
+        1
+      ],
+      "approach": [
+        {
+          "x": 0,
+          "y": 5
+        },
+        {
+          "x": 0,
+          "y": 6
+        },
+        {
+          "x": 0,
+          "y": 7
+        }
+      ],
+      "panel": 26,
+      "label": "OUT: jelly 191/min",
+      "perMinute": 191,
+      "maxPerMinute": 277.2
+    },
+    {
+      "id": "OUT-2",
+      "io": "out",
+      "item": "jellynut-seed",
+      "kind": "provider-chest",
+      "name": "provider chest (jellynut-seed)",
+      "side": "north",
+      "entity": 17,
+      "tile": {
+        "x": 6,
+        "y": 1
+      },
+      "worldTile": {
+        "x": 186,
+        "y": 54
+      },
+      "worldCentre": {
+        "x": 186.5,
+        "y": 54.5
+      },
+      "externalContact": {
+        "x": 6,
+        "y": 0
+      },
+      "vector": [
+        0,
+        -1
+      ],
+      "approach": [
+        {
+          "x": 6,
+          "y": 0
+        },
+        {
+          "x": 6,
+          "y": -1
+        },
+        {
+          "x": 6,
+          "y": -2
+        }
+      ],
+      "panel": 27,
+      "label": "OUT: jellynut-seed 0.95/min",
+      "perMinute": 0.95,
+      "maxPerMinute": 2.51
+    }
+  ],
+  "power": {
+    "entry": 23,
+    "panel": 28,
+    "label": "POWER: connect substation",
+    "externalPole": {
+      "x": 6,
+      "y": 9
+    },
+    "externalPoleWorld": {
+      "x": 186,
+      "y": 62
+    },
+    "poles": [
+      23
+    ]
+  },
+  "machines": [
+    {
+      "entity": 2,
+      "name": "biochamber",
+      "recipe": "jellynut-processing",
+      "role": "jelly-processing",
+      "tile": {
+        "x": 5,
+        "y": 3
+      },
+      "direction": 0
+    }
+  ],
+  "roles": {
+    "2": "jelly-processing"
+  },
+  "routes": [
+    {
+      "inserter": 6,
+      "label": "tower -> fruit belt (jellynut)",
+      "sourceEntity": 1,
+      "destBelts": [
+        3
+      ]
+    },
+    {
+      "inserter": 7,
+      "label": "tower -> fruit belt (jellynut)",
+      "sourceEntity": 1,
+      "destBelts": [
+        5
+      ]
+    },
+    {
+      "inserter": 8,
+      "label": "fruit belt -> biochamber (jellynut)",
+      "sourceBelts": [
+        5
+      ],
+      "destEntity": 2
+    },
+    {
+      "inserter": 15,
+      "label": "biochamber -> jelly belt (jelly only, spoilage if it ever stands)",
+      "sourceEntity": 2,
+      "destBelts": [
+        9
+      ],
+      "filters": [
+        "jelly",
+        "spoilage"
+      ]
+    },
+    {
+      "inserter": 16,
+      "label": "biochamber -> jelly belt (jelly only, spoilage if it ever stands)",
+      "sourceEntity": 2,
+      "destBelts": [
+        10
+      ],
+      "filters": [
+        "jelly",
+        "spoilage"
+      ]
+    },
+    {
+      "inserter": 18,
+      "label": "biochamber -> provider chest (jellynut-seed only)",
+      "sourceEntity": 2,
+      "destEntity": 17,
+      "filters": [
+        "jellynut-seed"
+      ]
+    },
+    {
+      "inserter": 20,
+      "label": "requester chest -> tower (jellynut-seed)",
+      "sourceEntity": 19,
+      "destEntity": 1
+    },
+    {
+      "inserter": 22,
+      "label": "nutrients belt -> biochamber (fuel)",
+      "sourceBelts": [
+        21
+      ],
+      "destEntity": 2,
+      "filters": [
+        "nutrients"
+      ]
+    }
+  ],
+  "technologyClosure": [
+    "steam-power",
+    "electronics",
+    "automation-science-pack",
+    "steel-processing",
+    "logistic-science-pack",
+    "advanced-material-processing",
+    "automation",
+    "automation-2",
+    "concrete",
+    "engine",
+    "fluid-handling",
+    "oil-gathering",
+    "oil-processing",
+    "flammables",
+    "plastics",
+    "advanced-circuit",
+    "sulfur-processing",
+    "chemical-science-pack",
+    "advanced-oil-processing",
+    "rocket-fuel",
+    "processing-unit",
+    "lubricant",
+    "electric-engine",
+    "battery",
+    "robotics",
+    "logistic-robotics",
+    "low-density-structure",
+    "advanced-material-processing-2",
+    "rocket-silo",
+    "space-platform",
+    "space-science-pack",
+    "space-platform-thruster",
+    "landfill",
+    "planet-discovery-gleba",
+    "agriculture",
+    "yumako",
+    "jellynut",
+    "biochamber",
+    "logistics",
+    "logistics-2",
+    "fast-inserter",
+    "construction-robotics",
+    "logistic-system",
+    "electric-energy-distribution-1",
+    "electric-energy-distribution-2",
+    "circuit-network",
+    "modules",
+    "productivity-module",
+    "productivity-module-2"
+  ],
+  "requirements": [
+    {
+      "recipe": "agricultural-tower",
+      "technology": "agriculture"
+    },
+    {
+      "recipe": "biochamber",
+      "technology": "biochamber"
+    },
+    {
+      "recipe": "fast-transport-belt",
+      "technology": "logistics-2"
+    },
+    {
+      "recipe": "fast-inserter",
+      "technology": "fast-inserter"
+    },
+    {
+      "recipe": "passive-provider-chest",
+      "technology": "construction-robotics"
+    },
+    {
+      "recipe": "requester-chest",
+      "technology": "logistic-system"
+    },
+    {
+      "recipe": "substation",
+      "technology": "electric-energy-distribution-2"
+    },
+    {
+      "recipe": "display-panel",
+      "technology": "circuit-network"
+    },
+    {
+      "recipe": "jellynut-processing",
+      "technology": "jellynut"
+    },
+    {
+      "recipe": "productivity-module-2",
+      "technology": "productivity-module-2"
+    }
+  ],
+  "sizing": {
+    "targets": {
+      "jelly": 191
+    },
+    "modules": {
+      "name": "productivity-module-2",
+      "count": 4
+    },
+    "speed": 1.2,
+    "productivity": 0.74,
+    "powerWatts": 1700000,
+    "recipeTime": 1,
+    "craftsPerMinuteMax": 72,
+    "requiredCraftsPerMinute": 27.442528735632184,
+    "duty": 0.3811462324393359,
+    "perCraft": {
+      "jellynut": 1,
+      "jelly": 6.96,
+      "jellynut-seed": 0.0348
+    },
+    "perMinute": {
+      "jellynut": 27.442528735632184,
+      "jelly": 191,
+      "jellynut-seed": 0.955,
+      "nutrients": 19.438457854406128
+    },
+    "maxPerMinute": {
+      "jellynut": 72,
+      "jelly": 501.12,
+      "jellynut-seed": 2.5056,
+      "nutrients": 51
+    },
+    "armsPerMinute": {
+      "fruitIn": 277.2,
+      "jellyOut": 277.2
+    },
+    "tree": {
+      "fruitPerHarvest": 50,
+      "growthMinutes": 5,
+      "fruitPerTreeMinute": 10,
+      "treesNeeded": 2.7442528735632186,
+      "seedsNeeded": 0.5488505747126436
+    },
+    "tower": {
+      "radius": 3,
+      "inputSlots": 3,
+      "usage": "100kW"
+    },
+    "spoilTicks": {
+      "jelly": 14400,
+      "jellynut": 216000,
+      "nutrients": 18000
+    }
+  },
+  "lines": {
+    "fruit": [
+      3,
+      4,
+      5
+    ],
+    "jellyEntries": [
+      9,
+      10
+    ],
+    "jellyExit": 14,
+    "nutrients": 21
+  },
+  "status": {
+    "static": "static-audit.json",
+    "native": "native-report.json; qualified only when that report passed for candidateSha256"
+  },
+  "measured": {
+    "steady": {
+      "minutes": 30,
+      "jellyPerMinute": 191,
+      "jellyMadePerMinute": 191.2,
+      "fruitPerMinute": 27.43,
+      "nutrientsPerMinute": 19.43,
+      "seedsPerMinute": 0.9,
+      "treesMin": 19,
+      "treesMax": 23,
+      "towerKW": 3.23,
+      "inserterKW": 47.32,
+      "starved": {
+        "chamberNoFuelOrPowerShare": 0,
+        "chamberIngredientShortageShare": 0.03111111111111111,
+        "towerNoPowerShare": 0,
+        "fruitBeltAndTowerEmptyShare": 0,
+        "missedDrawShare": 0
+      },
+      "chamberStatus": {
+        "working": 687,
+        "full_output": 1057,
+        "item_ingredient_shortage": 56
+      },
+      "towerStatus": {
+        "not_enough_space_in_output": 1747,
+        "waiting_for_plants_to_grow": 10,
+        "working": 43
+      }
+    },
+    "blocked": {
+      "jellyPerMinute": 0,
+      "craftsInLastMinutes": 0,
+      "treesAtStart": 19,
+      "treesAtEnd": 19,
+      "fruitOnBeltAtEnd": 11,
+      "fruitInTowerOutputAtEnd": 69
+    },
+    "release": {
+      "recovery": {
+        "target": 191,
+        "share": 0.95,
+        "secondsToReach": 60,
+        "windowSeconds": 60
+      },
+      "jellyPerMinute": 300,
+      "allowedSpoilage": 58
+    },
+    "fuelCut": {
+      "jellyPerMinute": 0,
+      "craftsInLastMinutes": 0,
+      "treesAtStart": 23,
+      "treesAtEnd": 23,
+      "fruitOnBeltAtEnd": 11,
+      "recovery": {
+        "target": 191,
+        "share": 0.95,
+        "secondsToReach": 60,
+        "windowSeconds": 60
+      }
+    },
+    "ceiling": {
+      "fruitPerMinute": 190,
+      "treesMax": 19,
+      "treesMin": 18,
+      "armLimitPerMinute": 277.2,
+      "minutes": 20,
+      "plantableCells": 19
+    },
+    "longBlock": {
+      "recovery": {
+        "target": 191,
+        "share": 0.95,
+        "secondsToReach": 60,
+        "windowSeconds": 60
+      },
+      "allowedSpoilage": 55
+    },
+    "coldLoop": {
+      "treesStart": 5,
+      "treesEnd": 19,
+      "jellyPerMinute": 191,
+      "seedsPerMinute": 0.8,
+      "minutes": 60
+    },
+    "bootstrap": {
+      "crafts": 14,
+      "jelly": 96
+    },
+    "transitSeconds": 0.7333333333333333,
+    "treesPlanted": 24,
+    "inputsPerMinute": {
+      "nutrients": 19.43,
+      "jellynut-seed": 0.9
+    },
+    "outputsPerMinute": {
+      "jelly": 191,
+      "jellynut-seed": 0.9
+    }
+  },
+  "outputsPerMinute": {
+    "jelly": 191,
+    "jellynut-seed": 0.9
+  },
+  "inputsPerMinute": {
+    "nutrients": 19.43,
+    "jellynut-seed": 0.9
+  }
+}

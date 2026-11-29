@@ -1,0 +1,6691 @@
+{
+  "schema": 1,
+  "passed": true,
+  "failures": {
+    "steady": {},
+    "fuel cut": {},
+    "long block": {},
+    "overfed": {}
+  },
+  "blueprintSha256": "4ad1af17235bd8889edb20d1ffea68f46af6f0a8165a29185428de9c8c26561d",
+  "prototypeSha256": "28f455e40edda84a10cb982e40bc27561b9805e7dfe2ca28a14ec2fa457da947",
+  "gameVersion": "2.1.25",
+  "activeMods": {
+    "base": "2.1.25",
+    "elevated-rails": "2.1.25",
+    "quality": "2.1.25",
+    "recycler": "2.1.25",
+    "space-age": "2.1.25"
+  },
+  "nativeControlSha256": "5614d0fe46c0ce356452fd098cc3b5a69d7f01d19041edd37a8a496c2349771b",
+  "runnerSha256": "9098e03d25d3e88e727b676366071e5c75c64bf1a951f958de2e883b71371f92",
+  "scenarioSha256": "bc44e068de64bb535b2fd7443434cf2811566fd48c8a9bb9e902530ae76cc2dc",
+  "nativeCommand": "node scripts/agri-supplies/02-yumako-processing/native.mjs ",
+  "protocol": {
+    "seed": 21026,
+    "externalPowerWatts": 10000000,
+    "surface": "gleba (game.planets.gleba.create_surface, ground set to midland-turquoise-bark, all natural entities removed)",
+    "research": "exactly manifest.technologyClosure, nothing else; inserter capacity bonus zero",
+    "modules": "the four productivity module 2 the string requests are inserted into each biochamber by script, the item-request proxies removed (no robots); 10 nutrients hand-inserted into each biochamber before the first fruit (the brief's bootstrap)",
+    "feed": "belt tiles: items put on the first lane of the entrance tile (generous: kept full; otherwise a credit of perMinute/3600 per tick, capped at 8, one item per credit)",
+    "draw": "mash tiles: everything on the exit tile removed every four ticks (all), or not at all (blocked); seed chests: never emptied, their gain is counted once a second"
+  },
+  "technologyClosure": [
+    "steam-power",
+    "electronics",
+    "automation-science-pack",
+    "steel-processing",
+    "logistic-science-pack",
+    "advanced-material-processing",
+    "automation",
+    "automation-2",
+    "concrete",
+    "engine",
+    "fluid-handling",
+    "oil-gathering",
+    "oil-processing",
+    "flammables",
+    "plastics",
+    "advanced-circuit",
+    "sulfur-processing",
+    "chemical-science-pack",
+    "advanced-oil-processing",
+    "rocket-fuel",
+    "processing-unit",
+    "lubricant",
+    "electric-engine",
+    "battery",
+    "robotics",
+    "logistic-robotics",
+    "low-density-structure",
+    "advanced-material-processing-2",
+    "rocket-silo",
+    "space-platform",
+    "space-science-pack",
+    "space-platform-thruster",
+    "landfill",
+    "planet-discovery-gleba",
+    "agriculture",
+    "yumako",
+    "jellynut",
+    "biochamber",
+    "fast-inserter",
+    "construction-robotics",
+    "logistics",
+    "logistics-2",
+    "bulk-inserter",
+    "electric-energy-distribution-1",
+    "circuit-network",
+    "modules",
+    "productivity-module",
+    "productivity-module-2"
+  ],
+  "footprint": {
+    "bounds": {
+      "left": 0,
+      "top": 0,
+      "right": 7,
+      "bottom": 11
+    },
+    "width": 7,
+    "height": 11,
+    "area": 77,
+    "includes": "all entities, panels, poles, belt tiles and chests; external supply excluded",
+    "counts": {
+      "biochamber": 2,
+      "bulk-inserter": 2,
+      "display-panel": 8,
+      "fast-inserter": 6,
+      "medium-electric-pole": 2,
+      "passive-provider-chest": 2,
+      "transport-belt": 11
+    },
+    "entities": 33,
+    "anchor": {
+      "x": 165,
+      "y": 54
+    }
+  },
+  "wallSecondsTotal": 46.2,
+  "runs": {
+    "steady": {
+      "schema": 1,
+      "passed": true,
+      "failures": {},
+      "checks": [
+        {
+          "name": "surface is the Gleba planet with its own surface properties",
+          "passed": true,
+          "detail": {
+            "pressure": 2000,
+            "gravity": 20
+          }
+        },
+        {
+          "name": "every ghost lies where the blueprint puts it",
+          "passed": true,
+          "detail": {}
+        },
+        {
+          "name": "the blueprint asked for modules through item-request proxies (one per biochamber)",
+          "passed": true,
+          "detail": {
+            "proxies": 2
+          }
+        },
+        {
+          "name": "inserter filter as published #9",
+          "passed": true,
+          "detail": {
+            "filters": {}
+          }
+        },
+        {
+          "name": "inserter filter as published #11",
+          "passed": true,
+          "detail": {
+            "filters": {}
+          }
+        },
+        {
+          "name": "inserter filter as published #13",
+          "passed": true,
+          "detail": {
+            "filters": [
+              "yumako-seed",
+              "spoilage"
+            ]
+          }
+        },
+        {
+          "name": "inserter filter as published #15",
+          "passed": true,
+          "detail": {
+            "filters": [
+              "yumako-mash"
+            ]
+          }
+        },
+        {
+          "name": "inserter filter as published #17",
+          "passed": true,
+          "detail": {
+            "filters": {}
+          }
+        },
+        {
+          "name": "inserter filter as published #19",
+          "passed": true,
+          "detail": {
+            "filters": {}
+          }
+        },
+        {
+          "name": "inserter filter as published #21",
+          "passed": true,
+          "detail": {
+            "filters": [
+              "yumako-seed",
+              "spoilage"
+            ]
+          }
+        },
+        {
+          "name": "inserter filter as published #23",
+          "passed": true,
+          "detail": {
+            "filters": [
+              "yumako-mash"
+            ]
+          }
+        },
+        {
+          "name": "display panel visible #26",
+          "passed": true
+        },
+        {
+          "name": "display panel visible #27",
+          "passed": true
+        },
+        {
+          "name": "display panel visible #28",
+          "passed": true
+        },
+        {
+          "name": "display panel visible #29",
+          "passed": true
+        },
+        {
+          "name": "display panel visible #30",
+          "passed": true
+        },
+        {
+          "name": "display panel visible #31",
+          "passed": true
+        },
+        {
+          "name": "display panel visible #32",
+          "passed": true
+        },
+        {
+          "name": "display panel visible #33",
+          "passed": true
+        },
+        {
+          "name": "every entity imported at its exact position, direction and filter",
+          "passed": true,
+          "detail": {
+            "entities": 33
+          }
+        },
+        {
+          "name": "no entity beyond the blueprint",
+          "passed": true,
+          "detail": {
+            "found": 33
+          }
+        },
+        {
+          "name": "recipe preserved #8 yumako-processing",
+          "passed": true
+        },
+        {
+          "name": "recipe enabled by the researched closure alone yumako-processing",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe ingredients match the pin yumako-processing",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe products match the pin (amounts and probabilities) yumako-processing",
+          "passed": true,
+          "detail": {
+            "runtime": [
+              {
+                "independent_probability": 0.02,
+                "shared_probability": {
+                  "min": 0,
+                  "max": 1
+                },
+                "type": "item",
+                "name": "yumako-seed",
+                "amount": 1,
+                "affected_by_quality": true
+              },
+              {
+                "independent_probability": 1,
+                "shared_probability": {
+                  "min": 0,
+                  "max": 1
+                },
+                "type": "item",
+                "name": "yumako-mash",
+                "amount": 2,
+                "affected_by_quality": true
+              }
+            ],
+            "pinned": [
+              {
+                "type": "item",
+                "name": "yumako-seed",
+                "amount": 1,
+                "independent_probability": 0.02,
+                "probability": 0.02
+              },
+              {
+                "type": "item",
+                "name": "yumako-mash",
+                "amount": 2
+              }
+            ]
+          }
+        },
+        {
+          "name": "recipe time matches the pin yumako-processing",
+          "passed": true
+        },
+        {
+          "name": "exactly the requested modules (4 productivity-module-2) and a cold machine #8",
+          "passed": true,
+          "detail": {
+            "contents": [
+              {
+                "name": "productivity-module-2",
+                "quality": "normal",
+                "count": 4
+              }
+            ]
+          }
+        },
+        {
+          "name": "crafting speed matches the pin #8",
+          "passed": true,
+          "detail": {
+            "speed": 1.2
+          }
+        },
+        {
+          "name": "productivity bonus is the base 50% plus the modules (0.74) #8",
+          "passed": true,
+          "detail": {
+            "bonus": 0.74
+          }
+        },
+        {
+          "name": "energy consumption bonus matches the modules #8",
+          "passed": true,
+          "detail": {
+            "bonus": 2.4
+          }
+        },
+        {
+          "name": "the surface lets the machine work (Gleba, pressure 2000)",
+          "passed": true,
+          "detail": {
+            "pressure": 2000
+          }
+        },
+        {
+          "name": "recipe preserved #16 yumako-processing",
+          "passed": true
+        },
+        {
+          "name": "recipe enabled by the researched closure alone yumako-processing",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe ingredients match the pin yumako-processing",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe products match the pin (amounts and probabilities) yumako-processing",
+          "passed": true,
+          "detail": {
+            "runtime": [
+              {
+                "independent_probability": 0.02,
+                "shared_probability": {
+                  "min": 0,
+                  "max": 1
+                },
+                "type": "item",
+                "name": "yumako-seed",
+                "amount": 1,
+                "affected_by_quality": true
+              },
+              {
+                "independent_probability": 1,
+                "shared_probability": {
+                  "min": 0,
+                  "max": 1
+                },
+                "type": "item",
+                "name": "yumako-mash",
+                "amount": 2,
+                "affected_by_quality": true
+              }
+            ],
+            "pinned": [
+              {
+                "type": "item",
+                "name": "yumako-seed",
+                "amount": 1,
+                "independent_probability": 0.02,
+                "probability": 0.02
+              },
+              {
+                "type": "item",
+                "name": "yumako-mash",
+                "amount": 2
+              }
+            ]
+          }
+        },
+        {
+          "name": "recipe time matches the pin yumako-processing",
+          "passed": true
+        },
+        {
+          "name": "exactly the requested modules (4 productivity-module-2) and a cold machine #16",
+          "passed": true,
+          "detail": {
+            "contents": [
+              {
+                "name": "productivity-module-2",
+                "quality": "normal",
+                "count": 4
+              }
+            ]
+          }
+        },
+        {
+          "name": "crafting speed matches the pin #16",
+          "passed": true,
+          "detail": {
+            "speed": 1.2
+          }
+        },
+        {
+          "name": "productivity bonus is the base 50% plus the modules (0.74) #16",
+          "passed": true,
+          "detail": {
+            "bonus": 0.74
+          }
+        },
+        {
+          "name": "energy consumption bonus matches the modules #16",
+          "passed": true,
+          "detail": {
+            "bonus": 2.4
+          }
+        },
+        {
+          "name": "the surface lets the machine work (Gleba, pressure 2000)",
+          "passed": true,
+          "detail": {
+            "pressure": 2000
+          }
+        },
+        {
+          "name": "inserter capacity bonus is zero for this force",
+          "passed": true
+        },
+        {
+          "name": "fruit belt -> YP1 (yumako) #9",
+          "passed": true
+        },
+        {
+          "name": "nutrients belt N1 -> YP1 (fuel) #11",
+          "passed": true
+        },
+        {
+          "name": "YP1 -> seed chest (yumako-seed, spoilage) #13",
+          "passed": true
+        },
+        {
+          "name": "YP1 -> mash belt (yumako-mash only) #15",
+          "passed": true
+        },
+        {
+          "name": "fruit belt -> YP2 (yumako) #17",
+          "passed": true
+        },
+        {
+          "name": "nutrients belt N2 -> YP2 (fuel) #19",
+          "passed": true
+        },
+        {
+          "name": "YP2 -> seed chest (yumako-seed, spoilage) #21",
+          "passed": true
+        },
+        {
+          "name": "YP2 -> mash belt (yumako-mash only) #23",
+          "passed": true
+        },
+        {
+          "name": "entry substation joined to the outside substation",
+          "passed": true
+        },
+        {
+          "name": "the fuel slot takes nutrients but not yumako, yumako-mash or yumako-seed",
+          "passed": true
+        },
+        {
+          "name": "warm-up: no exit ever held anything but its own product",
+          "passed": true,
+          "detail": {
+            "count": 0
+          }
+        },
+        {
+          "name": "steady: yumako-mash at least 226.1 per minute",
+          "passed": true,
+          "detail": {
+            "measured": 238.33333333333331,
+            "floor": 226.1
+          }
+        },
+        {
+          "name": "steady: yumako-mash at most 249.9 per minute",
+          "passed": true,
+          "detail": {
+            "measured": 238.33333333333331,
+            "ceiling": 249.9
+          }
+        },
+        {
+          "name": "steady: yumako-seed between 1.6 and 3.2 per minute",
+          "passed": true,
+          "detail": {
+            "measured": 2.5666666666666664
+          }
+        },
+        {
+          "name": "steady: IN-FRUIT taken between 66.445 and 70.555 per minute",
+          "passed": true,
+          "detail": {
+            "measured": 68.5
+          }
+        },
+        {
+          "name": "steady: no exit ever held anything but its own product",
+          "passed": true,
+          "detail": {
+            "count": 0
+          }
+        },
+        {
+          "name": "steady: mash reaches the mash tiles at most 20 s after it was made",
+          "passed": true,
+          "detail": {
+            "worst": 3.1833333333333247
+          }
+        },
+        {
+          "name": "steady: every machine crafted",
+          "passed": true,
+          "detail": {}
+        },
+        {
+          "name": "mash blocked 2 min: yumako-mash at most 0 per minute",
+          "passed": true,
+          "detail": {
+            "measured": 0,
+            "ceiling": 0
+          }
+        },
+        {
+          "name": "mash blocked 2 min: no exit ever held anything but its own product",
+          "passed": true,
+          "detail": {
+            "count": 0
+          }
+        },
+        {
+          "name": "mash blocked 2 min: no machine crafted in the last 1 minutes",
+          "passed": true,
+          "detail": {}
+        },
+        {
+          "name": "mash blocked 2 min: the fruit entrance takes nothing in the last 1 minutes",
+          "passed": true,
+          "detail": {
+            "tail": 0
+          }
+        },
+        {
+          "name": "mash blocked 2 min: no spoilage anywhere (chambers, mash belt tiles, seed chests) at the end",
+          "passed": true,
+          "detail": {}
+        },
+        {
+          "name": "release: yumako-mash at least 226.1 per minute",
+          "passed": true,
+          "detail": {
+            "measured": 238.4,
+            "floor": 226.1
+          }
+        },
+        {
+          "name": "release: no exit ever held anything but its own product",
+          "passed": true,
+          "detail": {
+            "count": 0
+          }
+        },
+        {
+          "name": "release: yumako-mash back to 95% of 238.4 within 120 s",
+          "passed": true,
+          "detail": {
+            "seconds": 60
+          }
+        }
+      ],
+      "gameVersion": "2.1.25",
+      "activeMods": {
+        "base": "2.1.25",
+        "elevated-rails": "2.1.25",
+        "quality": "2.1.25",
+        "recycler": "2.1.25",
+        "space-age": "2.1.25"
+      },
+      "blueprintSha256": "4ad1af17235bd8889edb20d1ffea68f46af6f0a8165a29185428de9c8c26561d",
+      "prototypeSha256": "28f455e40edda84a10cb982e40bc27561b9805e7dfe2ca28a14ec2fa457da947",
+      "configurationSha256": "7a7097e53771ba8ce1c6dc86822bce07c1cf22909c97f3be1e710190d017a0d8",
+      "nativeControlSha256": "5614d0fe46c0ce356452fd098cc3b5a69d7f01d19041edd37a8a496c2349771b",
+      "actualTicks": 180000,
+      "scenario": {
+        "name": "steady",
+        "description": "every entrance offered exactly the figure on its panel: warm-up, steady, mash tiles blocked 2 minutes, released"
+      },
+      "protocol": {
+        "seed": 21026,
+        "externalPowerWatts": 10000000,
+        "surface": "gleba (game.planets.gleba.create_surface, ground set to midland-turquoise-bark, all natural entities removed)",
+        "research": "exactly manifest.technologyClosure, nothing else; inserter capacity bonus zero",
+        "modules": "the four productivity module 2 the string requests are inserted into each biochamber by script, the item-request proxies removed (no robots); 10 nutrients hand-inserted into each biochamber before the first fruit (the brief's bootstrap)",
+        "feed": "belt tiles: items put on the first lane of the entrance tile (generous: kept full; otherwise a credit of perMinute/3600 per tick, capped at 8, one item per credit)",
+        "draw": "mash tiles: everything on the exit tile removed every four ticks (all), or not at all (blocked); seed chests: never emptied, their gain is counted once a second"
+      },
+      "phases": [
+        {
+          "name": "warm-up",
+          "minutes": 10,
+          "measuredFromMinute": 0,
+          "measuredMinutes": 10,
+          "feed": {
+            "IN-FRUIT": 68.5,
+            "N1": 24.3,
+            "N2": 24.3
+          },
+          "draw": {
+            "M-OUT-1": "all",
+            "M-OUT-2": "all"
+          },
+          "fedPerMinute": {
+            "IN-FRUIT": {
+              "phase": 68.4,
+              "measured": 68.4
+            },
+            "N1": {
+              "phase": 24.3,
+              "measured": 24.3
+            },
+            "N2": {
+              "phase": 22.8,
+              "measured": 22.8
+            },
+            "yumako": {
+              "phase": 68.4,
+              "measured": 68.4
+            },
+            "nutrients": {
+              "phase": 47.1,
+              "measured": 47.1
+            }
+          },
+          "drawnPerMinute": {
+            "M-OUT-1": {
+              "phase": 123.6,
+              "measured": 123.6,
+              "total": 1236
+            },
+            "M-OUT-2": {
+              "phase": 111.8,
+              "measured": 111.8,
+              "total": 1118
+            },
+            "SEED-1": {
+              "phase": 1.1,
+              "measured": 1.1,
+              "total": 11
+            },
+            "SEED-2": {
+              "phase": 1.5,
+              "measured": 1.5,
+              "total": 15
+            },
+            "yumako-mash": {
+              "phase": 235.39999999999998,
+              "measured": 235.39999999999998,
+              "total": 2354
+            },
+            "yumako-seed": {
+              "phase": 2.6,
+              "measured": 2.6,
+              "total": 26
+            }
+          },
+          "consumedPerMinute": {
+            "IN-FRUIT": 67.9,
+            "N1": 48.1,
+            "N2": 48.1
+          },
+          "perMinute": [
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N1": 24,
+                "N2": 10
+              },
+              "drawn": {
+                "M-OUT-1": 160,
+                "M-OUT-2": 48,
+                "SEED-1": 0,
+                "SEED-2": 1
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N1": 24,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 122,
+                "M-OUT-2": 118,
+                "SEED-1": 2,
+                "SEED-2": 4
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 69,
+                "N1": 24,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 118,
+                "M-OUT-2": 118,
+                "SEED-1": 1,
+                "SEED-2": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N1": 25,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 118,
+                "M-OUT-2": 120,
+                "SEED-1": 1,
+                "SEED-2": 3
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 69,
+                "N1": 24,
+                "N2": 25
+              },
+              "drawn": {
+                "M-OUT-1": 122,
+                "M-OUT-2": 120,
+                "SEED-1": 1,
+                "SEED-2": 2
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N1": 24,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 118,
+                "M-OUT-2": 118,
+                "SEED-1": 1,
+                "SEED-2": 3
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 69,
+                "N1": 25,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 118,
+                "M-OUT-2": 120,
+                "SEED-1": 2,
+                "SEED-2": 1
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N1": 24,
+                "N2": 25
+              },
+              "drawn": {
+                "M-OUT-1": 122,
+                "M-OUT-2": 118,
+                "SEED-1": 1,
+                "SEED-2": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 69,
+                "N1": 24,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 120,
+                "M-OUT-2": 122,
+                "SEED-1": 2,
+                "SEED-2": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N1": 25,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 118,
+                "M-OUT-2": 116,
+                "SEED-1": 0,
+                "SEED-2": 1
+              }
+            }
+          ],
+          "machines": [
+            {
+              "entity": 8,
+              "role": "YP1",
+              "recipe": "yumako-processing",
+              "products": 618,
+              "productsPerMinute": 61.8,
+              "productsInLastMinutes": 618,
+              "statusSamples": {
+                "item_ingredient_shortage": 6,
+                "working": 295,
+                "no_fuel": 299
+              },
+              "statusAtEnd": "no_fuel",
+              "craftsInLast": {}
+            },
+            {
+              "entity": 16,
+              "role": "YP2",
+              "recipe": "yumako-processing",
+              "products": 560,
+              "productsPerMinute": 56,
+              "productsInLastMinutes": 560,
+              "statusSamples": {
+                "item_ingredient_shortage": 332,
+                "working": 268
+              },
+              "statusAtEnd": "working",
+              "craftsInLast": {}
+            }
+          ],
+          "foreign": {},
+          "allowedForeignItems": 0,
+          "holdingsAtEnd": {
+            "machine": {
+              "YP1": {
+                "output": {},
+                "fuel": {},
+                "input": {
+                  "yumako": 3
+                },
+                "status": "no_fuel",
+                "burning": 0
+              },
+              "YP2": {
+                "output": {},
+                "fuel": {
+                  "nutrients": 5
+                },
+                "input": {},
+                "status": "working",
+                "burning": 996555.5555559772
+              }
+            },
+            "exits": {
+              "M-OUT-1": {},
+              "M-OUT-2": {}
+            },
+            "chests": {
+              "SEED-1": {
+                "yumako-seed": 11
+              },
+              "SEED-2": {
+                "yumako-seed": 15
+              }
+            }
+          },
+          "ageOfMashAtExitSeconds": {
+            "M-OUT-1": {
+              "maxSeconds": 3.1666666666666687,
+              "meanSeconds": 1.9822276159654835,
+              "items": 1236
+            },
+            "M-OUT-2": {
+              "maxSeconds": 1.7333333333333378,
+              "meanSeconds": 1.1803518187239115,
+              "items": 1118
+            }
+          }
+        },
+        {
+          "name": "steady",
+          "minutes": 30,
+          "measuredFromMinute": 0,
+          "measuredMinutes": 30,
+          "feed": {
+            "IN-FRUIT": 68.5,
+            "N1": 24.3,
+            "N2": 24.3
+          },
+          "draw": {
+            "M-OUT-1": "all",
+            "M-OUT-2": "all"
+          },
+          "fedPerMinute": {
+            "IN-FRUIT": {
+              "phase": 68.5,
+              "measured": 68.5
+            },
+            "N1": {
+              "phase": 24.3,
+              "measured": 24.3
+            },
+            "N2": {
+              "phase": 24.266666666666666,
+              "measured": 24.266666666666666
+            },
+            "yumako": {
+              "phase": 68.5,
+              "measured": 68.5
+            },
+            "nutrients": {
+              "phase": 48.56666666666666,
+              "measured": 48.56666666666666
+            }
+          },
+          "drawnPerMinute": {
+            "M-OUT-1": {
+              "phase": 119.33333333333333,
+              "measured": 119.33333333333333,
+              "total": 3580
+            },
+            "M-OUT-2": {
+              "phase": 119,
+              "measured": 119,
+              "total": 3570
+            },
+            "SEED-1": {
+              "phase": 1.2333333333333334,
+              "measured": 1.2333333333333334,
+              "total": 37
+            },
+            "SEED-2": {
+              "phase": 1.3333333333333333,
+              "measured": 1.3333333333333333,
+              "total": 40
+            },
+            "yumako-mash": {
+              "phase": 238.33333333333331,
+              "measured": 238.33333333333331,
+              "total": 7150
+            },
+            "yumako-seed": {
+              "phase": 2.5666666666666664,
+              "measured": 2.5666666666666664,
+              "total": 77
+            }
+          },
+          "consumedPerMinute": {
+            "IN-FRUIT": 68.5,
+            "N1": 48.56666666666667,
+            "N2": 48.56666666666667
+          },
+          "perMinute": [
+            {
+              "fed": {
+                "IN-FRUIT": 69,
+                "N1": 24,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 118,
+                "M-OUT-2": 120,
+                "SEED-1": 0,
+                "SEED-2": 1
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N1": 24,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 122,
+                "M-OUT-2": 118,
+                "SEED-1": 1,
+                "SEED-2": 2
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 69,
+                "N1": 24,
+                "N2": 25
+              },
+              "drawn": {
+                "M-OUT-1": 118,
+                "M-OUT-2": 120,
+                "SEED-1": 1,
+                "SEED-2": 1
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N1": 25,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 118,
+                "M-OUT-2": 118,
+                "SEED-1": 0,
+                "SEED-2": 3
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 69,
+                "N1": 24,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 120,
+                "M-OUT-2": 120,
+                "SEED-1": 0,
+                "SEED-2": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N1": 24,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 120,
+                "M-OUT-2": 118,
+                "SEED-1": 0,
+                "SEED-2": 2
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 69,
+                "N1": 25,
+                "N2": 25
+              },
+              "drawn": {
+                "M-OUT-1": 118,
+                "M-OUT-2": 120,
+                "SEED-1": 5,
+                "SEED-2": 1
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N1": 24,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 121,
+                "M-OUT-2": 118,
+                "SEED-1": 2,
+                "SEED-2": 1
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 69,
+                "N1": 24,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 121,
+                "M-OUT-2": 122,
+                "SEED-1": 0,
+                "SEED-2": 1
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N1": 25,
+                "N2": 25
+              },
+              "drawn": {
+                "M-OUT-1": 118,
+                "M-OUT-2": 116,
+                "SEED-1": 1,
+                "SEED-2": 4
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 69,
+                "N1": 24,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 119,
+                "M-OUT-2": 120,
+                "SEED-1": 0,
+                "SEED-2": 2
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N1": 24,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 121,
+                "M-OUT-2": 118,
+                "SEED-1": 2,
+                "SEED-2": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 69,
+                "N1": 24,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 118,
+                "M-OUT-2": 120,
+                "SEED-1": 0,
+                "SEED-2": 2
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N1": 25,
+                "N2": 25
+              },
+              "drawn": {
+                "M-OUT-1": 118,
+                "M-OUT-2": 118,
+                "SEED-1": 1,
+                "SEED-2": 1
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 69,
+                "N1": 24,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 122,
+                "M-OUT-2": 120,
+                "SEED-1": 0,
+                "SEED-2": 1
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N1": 24,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 118,
+                "M-OUT-2": 120,
+                "SEED-1": 1,
+                "SEED-2": 1
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 69,
+                "N1": 25,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 118,
+                "M-OUT-2": 118,
+                "SEED-1": 4,
+                "SEED-2": 1
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N1": 24,
+                "N2": 25
+              },
+              "drawn": {
+                "M-OUT-1": 120,
+                "M-OUT-2": 120,
+                "SEED-1": 3,
+                "SEED-2": 1
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 69,
+                "N1": 24,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 120,
+                "M-OUT-2": 120,
+                "SEED-1": 2,
+                "SEED-2": 2
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N1": 25,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 118,
+                "M-OUT-2": 116,
+                "SEED-1": 0,
+                "SEED-2": 1
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 69,
+                "N1": 24,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 122,
+                "M-OUT-2": 120,
+                "SEED-1": 1,
+                "SEED-2": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N1": 24,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 119,
+                "M-OUT-2": 118,
+                "SEED-1": 0,
+                "SEED-2": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 69,
+                "N1": 24,
+                "N2": 25
+              },
+              "drawn": {
+                "M-OUT-1": 119,
+                "M-OUT-2": 120,
+                "SEED-1": 4,
+                "SEED-2": 1
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N1": 25,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 118,
+                "M-OUT-2": 118,
+                "SEED-1": 1,
+                "SEED-2": 2
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 69,
+                "N1": 24,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 122,
+                "M-OUT-2": 120,
+                "SEED-1": 2,
+                "SEED-2": 3
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N1": 24,
+                "N2": 25
+              },
+              "drawn": {
+                "M-OUT-1": 118,
+                "M-OUT-2": 120,
+                "SEED-1": 1,
+                "SEED-2": 1
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 69,
+                "N1": 25,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 118,
+                "M-OUT-2": 118,
+                "SEED-1": 2,
+                "SEED-2": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N1": 24,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 120,
+                "M-OUT-2": 120,
+                "SEED-1": 0,
+                "SEED-2": 1
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 69,
+                "N1": 24,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 122,
+                "M-OUT-2": 116,
+                "SEED-1": 2,
+                "SEED-2": 2
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N1": 25,
+                "N2": 25
+              },
+              "drawn": {
+                "M-OUT-1": 116,
+                "M-OUT-2": 120,
+                "SEED-1": 1,
+                "SEED-2": 2
+              }
+            }
+          ],
+          "machines": [
+            {
+              "entity": 8,
+              "role": "YP1",
+              "recipe": "yumako-processing",
+              "products": 1790,
+              "productsPerMinute": 59.666666666666664,
+              "productsInLastMinutes": 1790,
+              "statusSamples": {
+                "working": 864,
+                "no_fuel": 936
+              },
+              "statusAtEnd": "no_fuel",
+              "craftsInLast": {}
+            },
+            {
+              "entity": 16,
+              "role": "YP2",
+              "recipe": "yumako-processing",
+              "products": 1785,
+              "productsPerMinute": 59.5,
+              "productsInLastMinutes": 1785,
+              "statusSamples": {
+                "item_ingredient_shortage": 940,
+                "working": 860
+              },
+              "statusAtEnd": "working",
+              "craftsInLast": {}
+            }
+          ],
+          "foreign": {},
+          "allowedForeignItems": 0,
+          "holdingsAtEnd": {
+            "machine": {
+              "YP1": {
+                "output": {},
+                "fuel": {},
+                "input": {
+                  "yumako": 3
+                },
+                "status": "no_fuel",
+                "burning": 0
+              },
+              "YP2": {
+                "output": {},
+                "fuel": {
+                  "nutrients": 5
+                },
+                "input": {},
+                "status": "working",
+                "burning": 1558555.555557316
+              }
+            },
+            "exits": {
+              "M-OUT-1": {},
+              "M-OUT-2": {}
+            },
+            "chests": {
+              "SEED-1": {
+                "yumako-seed": 48
+              },
+              "SEED-2": {
+                "yumako-seed": 55
+              }
+            }
+          },
+          "ageOfMashAtExitSeconds": {
+            "M-OUT-2": {
+              "maxSeconds": 1.7333333333333378,
+              "meanSeconds": 1.1811764705882346,
+              "items": 3570
+            },
+            "M-OUT-1": {
+              "maxSeconds": 3.1833333333333247,
+              "meanSeconds": 2.0693947858472987,
+              "items": 3580
+            }
+          },
+          "worstMashAgeSeconds": 3.1833333333333247
+        },
+        {
+          "name": "mash blocked 2 min",
+          "minutes": 2,
+          "measuredFromMinute": 1,
+          "measuredMinutes": 1,
+          "feed": {
+            "IN-FRUIT": 68.5,
+            "N1": 24.3,
+            "N2": 24.3
+          },
+          "draw": {
+            "M-OUT-1": "none",
+            "M-OUT-2": "none"
+          },
+          "fedPerMinute": {
+            "IN-FRUIT": {
+              "phase": 14.5,
+              "measured": 0
+            },
+            "N1": {
+              "phase": 6,
+              "measured": 0
+            },
+            "N2": {
+              "phase": 0.5,
+              "measured": 0
+            },
+            "yumako": {
+              "phase": 14.5,
+              "measured": 0
+            },
+            "nutrients": {
+              "phase": 6.5,
+              "measured": 0
+            }
+          },
+          "drawnPerMinute": {
+            "M-OUT-1": {
+              "phase": 0,
+              "measured": 0,
+              "total": 0
+            },
+            "M-OUT-2": {
+              "phase": 0,
+              "measured": 0,
+              "total": 0
+            },
+            "SEED-1": {
+              "phase": 0.5,
+              "measured": 0,
+              "total": 1
+            },
+            "SEED-2": {
+              "phase": 0,
+              "measured": 0,
+              "total": 0
+            },
+            "yumako-mash": {
+              "phase": 0,
+              "measured": 0,
+              "total": 0
+            },
+            "yumako-seed": {
+              "phase": 0.5,
+              "measured": 0,
+              "total": 1
+            }
+          },
+          "consumedPerMinute": {
+            "IN-FRUIT": 3,
+            "N1": 2.5,
+            "N2": 2.5
+          },
+          "perMinute": [
+            {
+              "fed": {
+                "IN-FRUIT": 29,
+                "N1": 12,
+                "N2": 1
+              },
+              "drawn": {
+                "SEED-1": 1,
+                "SEED-2": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 0,
+                "N1": 0,
+                "N2": 0
+              },
+              "drawn": {
+                "SEED-1": 0,
+                "SEED-2": 0
+              }
+            }
+          ],
+          "machines": [
+            {
+              "entity": 8,
+              "role": "YP1",
+              "recipe": "yumako-processing",
+              "products": 10,
+              "productsPerMinute": 5,
+              "productsInLastMinutes": 0,
+              "statusSamples": {
+                "working": 4,
+                "no_fuel": 4,
+                "full_output": 112
+              },
+              "statusAtEnd": "full_output",
+              "craftsInLast": {
+                "1": 0
+              }
+            },
+            {
+              "entity": 16,
+              "role": "YP2",
+              "recipe": "yumako-processing",
+              "products": 4,
+              "productsPerMinute": 2,
+              "productsInLastMinutes": 0,
+              "statusSamples": {
+                "item_ingredient_shortage": 1,
+                "working": 1,
+                "full_output": 118
+              },
+              "statusAtEnd": "full_output",
+              "craftsInLast": {
+                "1": 0
+              }
+            }
+          ],
+          "foreign": {},
+          "allowedForeignItems": 0,
+          "holdingsAtEnd": {
+            "machine": {
+              "YP1": {
+                "output": {
+                  "yumako-mash": 16
+                },
+                "fuel": {
+                  "nutrients": 5
+                },
+                "input": {},
+                "status": "full_output",
+                "burning": 779777.7777777798
+              },
+              "YP2": {
+                "output": {
+                  "yumako-mash": 6
+                },
+                "fuel": {
+                  "nutrients": 5
+                },
+                "input": {},
+                "status": "full_output",
+                "burning": 950000.0000017635
+              }
+            },
+            "exits": {
+              "M-OUT-1": {
+                "yumako-mash": 3
+              },
+              "M-OUT-2": {
+                "yumako-mash": 3
+              }
+            },
+            "chests": {
+              "SEED-1": {
+                "yumako-seed": 49
+              },
+              "SEED-2": {
+                "yumako-seed": 55
+              }
+            }
+          },
+          "ageOfMashAtExitSeconds": {},
+          "tailFed_IN-FRUIT": 0,
+          "tailFed_N1": 0,
+          "tailFed_N2": 0
+        },
+        {
+          "name": "release",
+          "minutes": 8,
+          "measuredFromMinute": 3,
+          "measuredMinutes": 5,
+          "feed": {
+            "IN-FRUIT": 68.5,
+            "N1": 24.3,
+            "N2": 24.3
+          },
+          "draw": {
+            "M-OUT-1": "all",
+            "M-OUT-2": "all"
+          },
+          "fedPerMinute": {
+            "IN-FRUIT": {
+              "phase": 69.375,
+              "measured": 68.4
+            },
+            "N1": {
+              "phase": 25.125,
+              "measured": 24.4
+            },
+            "N2": {
+              "phase": 24.875,
+              "measured": 24.4
+            },
+            "yumako": {
+              "phase": 69.375,
+              "measured": 68.4
+            },
+            "nutrients": {
+              "phase": 50,
+              "measured": 48.8
+            }
+          },
+          "drawnPerMinute": {
+            "M-OUT-1": {
+              "phase": 131,
+              "measured": 119.2,
+              "total": 1048
+            },
+            "M-OUT-2": {
+              "phase": 123,
+              "measured": 119.2,
+              "total": 984
+            },
+            "SEED-1": {
+              "phase": 2,
+              "measured": 1.6,
+              "total": 16
+            },
+            "SEED-2": {
+              "phase": 1.625,
+              "measured": 1.6,
+              "total": 13
+            },
+            "yumako-mash": {
+              "phase": 254,
+              "measured": 238.4,
+              "total": 2032
+            },
+            "yumako-seed": {
+              "phase": 3.625,
+              "measured": 3.2,
+              "total": 29
+            }
+          },
+          "consumedPerMinute": {
+            "IN-FRUIT": 72.125,
+            "N1": 51.125,
+            "N2": 51.125
+          },
+          "perMinute": [
+            {
+              "fed": {
+                "IN-FRUIT": 76,
+                "N1": 31,
+                "N2": 29
+              },
+              "drawn": {
+                "M-OUT-1": 212,
+                "M-OUT-2": 152,
+                "SEED-1": 5,
+                "SEED-2": 2
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N1": 24,
+                "N2": 25
+              },
+              "drawn": {
+                "M-OUT-1": 120,
+                "M-OUT-2": 118,
+                "SEED-1": 2,
+                "SEED-2": 1
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 69,
+                "N1": 24,
+                "N2": 23
+              },
+              "drawn": {
+                "M-OUT-1": 120,
+                "M-OUT-2": 118,
+                "SEED-1": 1,
+                "SEED-2": 2
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N1": 24,
+                "N2": 25
+              },
+              "drawn": {
+                "M-OUT-1": 120,
+                "M-OUT-2": 120,
+                "SEED-1": 1,
+                "SEED-2": 1
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 69,
+                "N1": 25,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 118,
+                "M-OUT-2": 120,
+                "SEED-1": 2,
+                "SEED-2": 1
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N1": 24,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 120,
+                "M-OUT-2": 118,
+                "SEED-1": 0,
+                "SEED-2": 2
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 69,
+                "N1": 24,
+                "N2": 25
+              },
+              "drawn": {
+                "M-OUT-1": 120,
+                "M-OUT-2": 120,
+                "SEED-1": 3,
+                "SEED-2": 2
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N1": 25,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 118,
+                "M-OUT-2": 118,
+                "SEED-1": 2,
+                "SEED-2": 2
+              }
+            }
+          ],
+          "machines": [
+            {
+              "entity": 8,
+              "role": "YP1",
+              "recipe": "yumako-processing",
+              "products": 514,
+              "productsPerMinute": 64.25,
+              "productsInLastMinutes": 514,
+              "statusSamples": {
+                "full_output": 2,
+                "working": 248,
+                "no_fuel": 230
+              },
+              "statusAtEnd": "working",
+              "craftsInLast": {}
+            },
+            {
+              "entity": 16,
+              "role": "YP2",
+              "recipe": "yumako-processing",
+              "products": 487,
+              "productsPerMinute": 60.875,
+              "productsInLastMinutes": 487,
+              "statusSamples": {
+                "working": 232,
+                "item_ingredient_shortage": 248
+              },
+              "statusAtEnd": "working",
+              "craftsInLast": {}
+            }
+          ],
+          "foreign": {},
+          "allowedForeignItems": 0,
+          "holdingsAtEnd": {
+            "machine": {
+              "YP1": {
+                "output": {},
+                "fuel": {},
+                "input": {
+                  "yumako": 3
+                },
+                "status": "working",
+                "burning": 1686444.4444444452
+              },
+              "YP2": {
+                "output": {},
+                "fuel": {
+                  "nutrients": 5
+                },
+                "input": {},
+                "status": "working",
+                "burning": 651333.3333354659
+              }
+            },
+            "exits": {
+              "M-OUT-1": {},
+              "M-OUT-2": {}
+            },
+            "chests": {
+              "SEED-1": {
+                "yumako-seed": 65
+              },
+              "SEED-2": {
+                "yumako-seed": 68
+              }
+            }
+          },
+          "ageOfMashAtExitSeconds": {
+            "M-OUT-1": {
+              "maxSeconds": 122.23333333333333,
+              "meanSeconds": 4.219656488549618,
+              "items": 1048
+            },
+            "M-OUT-2": {
+              "maxSeconds": 121.25000000000001,
+              "meanSeconds": 2.9450203252032385,
+              "items": 984
+            }
+          },
+          "recovery": {
+            "yumako-mash": {
+              "target": 238.4,
+              "share": 0.95,
+              "secondsToReach": 60,
+              "windowSeconds": 60
+            }
+          }
+        }
+      ],
+      "routeEvidence": [
+        {
+          "label": "fruit belt -> YP1 (yumako)",
+          "inserter": 9,
+          "pickup": {
+            "y": -1.5,
+            "x": -2.5
+          },
+          "drop": {
+            "y": -1.5,
+            "x": -0.30078125
+          }
+        },
+        {
+          "label": "nutrients belt N1 -> YP1 (fuel)",
+          "inserter": 11,
+          "pickup": {
+            "y": -4.5,
+            "x": -0.5
+          },
+          "drop": {
+            "y": -2.30078125,
+            "x": -0.5
+          }
+        },
+        {
+          "label": "YP1 -> seed chest (yumako-seed, spoilage)",
+          "inserter": 13,
+          "pickup": {
+            "y": -2.5,
+            "x": 1.5
+          },
+          "drop": {
+            "y": -4.69921875,
+            "x": 1.5
+          }
+        },
+        {
+          "label": "YP1 -> mash belt (yumako-mash only)",
+          "inserter": 15,
+          "pickup": {
+            "y": -1.5,
+            "x": 1.5
+          },
+          "drop": {
+            "y": -1.5,
+            "x": 3.69921875
+          }
+        },
+        {
+          "label": "fruit belt -> YP2 (yumako)",
+          "inserter": 17,
+          "pickup": {
+            "y": 2.5,
+            "x": -2.5
+          },
+          "drop": {
+            "y": 2.5,
+            "x": -0.30078125
+          }
+        },
+        {
+          "label": "nutrients belt N2 -> YP2 (fuel)",
+          "inserter": 19,
+          "pickup": {
+            "y": 5.5,
+            "x": -0.5
+          },
+          "drop": {
+            "y": 3.30078125,
+            "x": -0.5
+          }
+        },
+        {
+          "label": "YP2 -> seed chest (yumako-seed, spoilage)",
+          "inserter": 21,
+          "pickup": {
+            "y": 3.5,
+            "x": 1.5
+          },
+          "drop": {
+            "y": 5.69921875,
+            "x": 1.5
+          }
+        },
+        {
+          "label": "YP2 -> mash belt (yumako-mash only)",
+          "inserter": 23,
+          "pickup": {
+            "y": 2.5,
+            "x": 1.5
+          },
+          "drop": {
+            "y": 2.5,
+            "x": 3.69921875
+          }
+        }
+      ],
+      "surface": {
+        "name": "gleba",
+        "pressure": 2000,
+        "gravity": 20
+      },
+      "blueprintEntityCount": 33,
+      "mashLifeSeconds": 180,
+      "fixtureEntityCount": 2,
+      "footprint": {
+        "bounds": {
+          "left": 0,
+          "top": 0,
+          "right": 7,
+          "bottom": 11
+        },
+        "width": 7,
+        "height": 11,
+        "area": 77,
+        "includes": "all entities, panels, poles, belt tiles and chests; external supply excluded",
+        "counts": {
+          "biochamber": 2,
+          "bulk-inserter": 2,
+          "display-panel": 8,
+          "fast-inserter": 6,
+          "medium-electric-pole": 2,
+          "passive-provider-chest": 2,
+          "transport-belt": 11
+        },
+        "entities": 33,
+        "anchor": {
+          "x": 165,
+          "y": 54
+        }
+      },
+      "technologyClosure": [
+        "steam-power",
+        "electronics",
+        "automation-science-pack",
+        "steel-processing",
+        "logistic-science-pack",
+        "advanced-material-processing",
+        "automation",
+        "automation-2",
+        "concrete",
+        "engine",
+        "fluid-handling",
+        "oil-gathering",
+        "oil-processing",
+        "flammables",
+        "plastics",
+        "advanced-circuit",
+        "sulfur-processing",
+        "chemical-science-pack",
+        "advanced-oil-processing",
+        "rocket-fuel",
+        "processing-unit",
+        "lubricant",
+        "electric-engine",
+        "battery",
+        "robotics",
+        "logistic-robotics",
+        "low-density-structure",
+        "advanced-material-processing-2",
+        "rocket-silo",
+        "space-platform",
+        "space-science-pack",
+        "space-platform-thruster",
+        "landfill",
+        "planet-discovery-gleba",
+        "agriculture",
+        "yumako",
+        "jellynut",
+        "biochamber",
+        "fast-inserter",
+        "construction-robotics",
+        "logistics",
+        "logistics-2",
+        "bulk-inserter",
+        "electric-energy-distribution-1",
+        "circuit-network",
+        "modules",
+        "productivity-module",
+        "productivity-module-2"
+      ],
+      "wallSeconds": 12.53
+    },
+    "fuel cut": {
+      "schema": 1,
+      "passed": true,
+      "failures": {},
+      "checks": [
+        {
+          "name": "surface is the Gleba planet with its own surface properties",
+          "passed": true,
+          "detail": {
+            "pressure": 2000,
+            "gravity": 20
+          }
+        },
+        {
+          "name": "every ghost lies where the blueprint puts it",
+          "passed": true,
+          "detail": {}
+        },
+        {
+          "name": "the blueprint asked for modules through item-request proxies (one per biochamber)",
+          "passed": true,
+          "detail": {
+            "proxies": 2
+          }
+        },
+        {
+          "name": "inserter filter as published #9",
+          "passed": true,
+          "detail": {
+            "filters": {}
+          }
+        },
+        {
+          "name": "inserter filter as published #11",
+          "passed": true,
+          "detail": {
+            "filters": {}
+          }
+        },
+        {
+          "name": "inserter filter as published #13",
+          "passed": true,
+          "detail": {
+            "filters": [
+              "yumako-seed",
+              "spoilage"
+            ]
+          }
+        },
+        {
+          "name": "inserter filter as published #15",
+          "passed": true,
+          "detail": {
+            "filters": [
+              "yumako-mash"
+            ]
+          }
+        },
+        {
+          "name": "inserter filter as published #17",
+          "passed": true,
+          "detail": {
+            "filters": {}
+          }
+        },
+        {
+          "name": "inserter filter as published #19",
+          "passed": true,
+          "detail": {
+            "filters": {}
+          }
+        },
+        {
+          "name": "inserter filter as published #21",
+          "passed": true,
+          "detail": {
+            "filters": [
+              "yumako-seed",
+              "spoilage"
+            ]
+          }
+        },
+        {
+          "name": "inserter filter as published #23",
+          "passed": true,
+          "detail": {
+            "filters": [
+              "yumako-mash"
+            ]
+          }
+        },
+        {
+          "name": "display panel visible #26",
+          "passed": true
+        },
+        {
+          "name": "display panel visible #27",
+          "passed": true
+        },
+        {
+          "name": "display panel visible #28",
+          "passed": true
+        },
+        {
+          "name": "display panel visible #29",
+          "passed": true
+        },
+        {
+          "name": "display panel visible #30",
+          "passed": true
+        },
+        {
+          "name": "display panel visible #31",
+          "passed": true
+        },
+        {
+          "name": "display panel visible #32",
+          "passed": true
+        },
+        {
+          "name": "display panel visible #33",
+          "passed": true
+        },
+        {
+          "name": "every entity imported at its exact position, direction and filter",
+          "passed": true,
+          "detail": {
+            "entities": 33
+          }
+        },
+        {
+          "name": "no entity beyond the blueprint",
+          "passed": true,
+          "detail": {
+            "found": 33
+          }
+        },
+        {
+          "name": "recipe preserved #8 yumako-processing",
+          "passed": true
+        },
+        {
+          "name": "recipe enabled by the researched closure alone yumako-processing",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe ingredients match the pin yumako-processing",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe products match the pin (amounts and probabilities) yumako-processing",
+          "passed": true,
+          "detail": {
+            "runtime": [
+              {
+                "independent_probability": 0.02,
+                "shared_probability": {
+                  "min": 0,
+                  "max": 1
+                },
+                "type": "item",
+                "name": "yumako-seed",
+                "amount": 1,
+                "affected_by_quality": true
+              },
+              {
+                "independent_probability": 1,
+                "shared_probability": {
+                  "min": 0,
+                  "max": 1
+                },
+                "type": "item",
+                "name": "yumako-mash",
+                "amount": 2,
+                "affected_by_quality": true
+              }
+            ],
+            "pinned": [
+              {
+                "type": "item",
+                "name": "yumako-seed",
+                "amount": 1,
+                "independent_probability": 0.02,
+                "probability": 0.02
+              },
+              {
+                "type": "item",
+                "name": "yumako-mash",
+                "amount": 2
+              }
+            ]
+          }
+        },
+        {
+          "name": "recipe time matches the pin yumako-processing",
+          "passed": true
+        },
+        {
+          "name": "exactly the requested modules (4 productivity-module-2) and a cold machine #8",
+          "passed": true,
+          "detail": {
+            "contents": [
+              {
+                "name": "productivity-module-2",
+                "quality": "normal",
+                "count": 4
+              }
+            ]
+          }
+        },
+        {
+          "name": "crafting speed matches the pin #8",
+          "passed": true,
+          "detail": {
+            "speed": 1.2
+          }
+        },
+        {
+          "name": "productivity bonus is the base 50% plus the modules (0.74) #8",
+          "passed": true,
+          "detail": {
+            "bonus": 0.74
+          }
+        },
+        {
+          "name": "energy consumption bonus matches the modules #8",
+          "passed": true,
+          "detail": {
+            "bonus": 2.4
+          }
+        },
+        {
+          "name": "the surface lets the machine work (Gleba, pressure 2000)",
+          "passed": true,
+          "detail": {
+            "pressure": 2000
+          }
+        },
+        {
+          "name": "recipe preserved #16 yumako-processing",
+          "passed": true
+        },
+        {
+          "name": "recipe enabled by the researched closure alone yumako-processing",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe ingredients match the pin yumako-processing",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe products match the pin (amounts and probabilities) yumako-processing",
+          "passed": true,
+          "detail": {
+            "runtime": [
+              {
+                "independent_probability": 0.02,
+                "shared_probability": {
+                  "min": 0,
+                  "max": 1
+                },
+                "type": "item",
+                "name": "yumako-seed",
+                "amount": 1,
+                "affected_by_quality": true
+              },
+              {
+                "independent_probability": 1,
+                "shared_probability": {
+                  "min": 0,
+                  "max": 1
+                },
+                "type": "item",
+                "name": "yumako-mash",
+                "amount": 2,
+                "affected_by_quality": true
+              }
+            ],
+            "pinned": [
+              {
+                "type": "item",
+                "name": "yumako-seed",
+                "amount": 1,
+                "independent_probability": 0.02,
+                "probability": 0.02
+              },
+              {
+                "type": "item",
+                "name": "yumako-mash",
+                "amount": 2
+              }
+            ]
+          }
+        },
+        {
+          "name": "recipe time matches the pin yumako-processing",
+          "passed": true
+        },
+        {
+          "name": "exactly the requested modules (4 productivity-module-2) and a cold machine #16",
+          "passed": true,
+          "detail": {
+            "contents": [
+              {
+                "name": "productivity-module-2",
+                "quality": "normal",
+                "count": 4
+              }
+            ]
+          }
+        },
+        {
+          "name": "crafting speed matches the pin #16",
+          "passed": true,
+          "detail": {
+            "speed": 1.2
+          }
+        },
+        {
+          "name": "productivity bonus is the base 50% plus the modules (0.74) #16",
+          "passed": true,
+          "detail": {
+            "bonus": 0.74
+          }
+        },
+        {
+          "name": "energy consumption bonus matches the modules #16",
+          "passed": true,
+          "detail": {
+            "bonus": 2.4
+          }
+        },
+        {
+          "name": "the surface lets the machine work (Gleba, pressure 2000)",
+          "passed": true,
+          "detail": {
+            "pressure": 2000
+          }
+        },
+        {
+          "name": "inserter capacity bonus is zero for this force",
+          "passed": true
+        },
+        {
+          "name": "fruit belt -> YP1 (yumako) #9",
+          "passed": true
+        },
+        {
+          "name": "nutrients belt N1 -> YP1 (fuel) #11",
+          "passed": true
+        },
+        {
+          "name": "YP1 -> seed chest (yumako-seed, spoilage) #13",
+          "passed": true
+        },
+        {
+          "name": "YP1 -> mash belt (yumako-mash only) #15",
+          "passed": true
+        },
+        {
+          "name": "fruit belt -> YP2 (yumako) #17",
+          "passed": true
+        },
+        {
+          "name": "nutrients belt N2 -> YP2 (fuel) #19",
+          "passed": true
+        },
+        {
+          "name": "YP2 -> seed chest (yumako-seed, spoilage) #21",
+          "passed": true
+        },
+        {
+          "name": "YP2 -> mash belt (yumako-mash only) #23",
+          "passed": true
+        },
+        {
+          "name": "entry substation joined to the outside substation",
+          "passed": true
+        },
+        {
+          "name": "the fuel slot takes nutrients but not yumako, yumako-mash or yumako-seed",
+          "passed": true
+        },
+        {
+          "name": "warm-up: no exit ever held anything but its own product",
+          "passed": true,
+          "detail": {
+            "count": 0
+          }
+        },
+        {
+          "name": "N1 cut: yumako-mash at least 226.1 per minute",
+          "passed": true,
+          "detail": {
+            "measured": 238.4,
+            "floor": 226.1
+          }
+        },
+        {
+          "name": "N1 cut: IN-FRUIT taken between 66.445 and 70.555 per minute",
+          "passed": true,
+          "detail": {
+            "measured": 68.5
+          }
+        },
+        {
+          "name": "N1 cut: N1 taken between 0 and 0 per minute",
+          "passed": true,
+          "detail": {
+            "measured": 0
+          }
+        },
+        {
+          "name": "N1 cut: no exit ever held anything but its own product",
+          "passed": true,
+          "detail": {
+            "count": 0
+          }
+        },
+        {
+          "name": "N1 cut: YP1 crafted nothing in the last 10 minutes",
+          "passed": true,
+          "detail": {
+            "crafts": 0
+          }
+        },
+        {
+          "name": "N1 cut: YP2 crafted in the last 10 minutes",
+          "passed": true,
+          "detail": {
+            "crafts": 1191
+          }
+        },
+        {
+          "name": "N1 restored: yumako-mash at least 226.1 per minute",
+          "passed": true,
+          "detail": {
+            "measured": 238.39999999999998,
+            "floor": 226.1
+          }
+        },
+        {
+          "name": "N1 restored: no exit ever held anything but its own product",
+          "passed": true,
+          "detail": {
+            "count": 0
+          }
+        },
+        {
+          "name": "N1 restored: YP1 crafted in the last 5 minutes",
+          "passed": true,
+          "detail": {
+            "crafts": 298
+          }
+        },
+        {
+          "name": "N1 restored: YP2 crafted in the last 5 minutes",
+          "passed": true,
+          "detail": {
+            "crafts": 298
+          }
+        }
+      ],
+      "gameVersion": "2.1.25",
+      "activeMods": {
+        "base": "2.1.25",
+        "elevated-rails": "2.1.25",
+        "quality": "2.1.25",
+        "recycler": "2.1.25",
+        "space-age": "2.1.25"
+      },
+      "blueprintSha256": "4ad1af17235bd8889edb20d1ffea68f46af6f0a8165a29185428de9c8c26561d",
+      "prototypeSha256": "28f455e40edda84a10cb982e40bc27561b9805e7dfe2ca28a14ec2fa457da947",
+      "configurationSha256": "30bf37aecdaf91a46e56d6de86c70222357d605a591572067cf395f04a01a02d",
+      "nativeControlSha256": "5614d0fe46c0ce356452fd098cc3b5a69d7f01d19041edd37a8a496c2349771b",
+      "actualTicks": 144000,
+      "scenario": {
+        "name": "fuel cut",
+        "description": "warm-up, then nutrients N1 cut for 20 minutes (fruit and N2 offered as before, N2 as much as its chamber burns), then N1 restored"
+      },
+      "protocol": {
+        "seed": 21026,
+        "externalPowerWatts": 10000000,
+        "surface": "gleba (game.planets.gleba.create_surface, ground set to midland-turquoise-bark, all natural entities removed)",
+        "research": "exactly manifest.technologyClosure, nothing else; inserter capacity bonus zero",
+        "modules": "the four productivity module 2 the string requests are inserted into each biochamber by script, the item-request proxies removed (no robots); 10 nutrients hand-inserted into each biochamber before the first fruit (the brief's bootstrap)",
+        "feed": "belt tiles: items put on the first lane of the entrance tile (generous: kept full; otherwise a credit of perMinute/3600 per tick, capped at 8, one item per credit)",
+        "draw": "mash tiles: everything on the exit tile removed every four ticks (all), or not at all (blocked); seed chests: never emptied, their gain is counted once a second"
+      },
+      "phases": [
+        {
+          "name": "warm-up",
+          "minutes": 10,
+          "measuredFromMinute": 0,
+          "measuredMinutes": 10,
+          "feed": {
+            "IN-FRUIT": 68.5,
+            "N1": 24.3,
+            "N2": 24.3
+          },
+          "draw": {
+            "M-OUT-1": "all",
+            "M-OUT-2": "all"
+          },
+          "fedPerMinute": {
+            "IN-FRUIT": {
+              "phase": 68.4,
+              "measured": 68.4
+            },
+            "N1": {
+              "phase": 24.3,
+              "measured": 24.3
+            },
+            "N2": {
+              "phase": 22.8,
+              "measured": 22.8
+            },
+            "yumako": {
+              "phase": 68.4,
+              "measured": 68.4
+            },
+            "nutrients": {
+              "phase": 47.1,
+              "measured": 47.1
+            }
+          },
+          "drawnPerMinute": {
+            "M-OUT-1": {
+              "phase": 123.6,
+              "measured": 123.6,
+              "total": 1236
+            },
+            "M-OUT-2": {
+              "phase": 111.8,
+              "measured": 111.8,
+              "total": 1118
+            },
+            "SEED-1": {
+              "phase": 1.1,
+              "measured": 1.1,
+              "total": 11
+            },
+            "SEED-2": {
+              "phase": 1.5,
+              "measured": 1.5,
+              "total": 15
+            },
+            "yumako-mash": {
+              "phase": 235.39999999999998,
+              "measured": 235.39999999999998,
+              "total": 2354
+            },
+            "yumako-seed": {
+              "phase": 2.6,
+              "measured": 2.6,
+              "total": 26
+            }
+          },
+          "consumedPerMinute": {
+            "IN-FRUIT": 67.9,
+            "N1": 48.1,
+            "N2": 48.1
+          },
+          "perMinute": [
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N1": 24,
+                "N2": 10
+              },
+              "drawn": {
+                "M-OUT-1": 160,
+                "M-OUT-2": 48,
+                "SEED-1": 0,
+                "SEED-2": 1
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N1": 24,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 122,
+                "M-OUT-2": 118,
+                "SEED-1": 2,
+                "SEED-2": 4
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 69,
+                "N1": 24,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 118,
+                "M-OUT-2": 118,
+                "SEED-1": 1,
+                "SEED-2": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N1": 25,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 118,
+                "M-OUT-2": 120,
+                "SEED-1": 1,
+                "SEED-2": 3
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 69,
+                "N1": 24,
+                "N2": 25
+              },
+              "drawn": {
+                "M-OUT-1": 122,
+                "M-OUT-2": 120,
+                "SEED-1": 1,
+                "SEED-2": 2
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N1": 24,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 118,
+                "M-OUT-2": 118,
+                "SEED-1": 1,
+                "SEED-2": 3
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 69,
+                "N1": 25,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 118,
+                "M-OUT-2": 120,
+                "SEED-1": 2,
+                "SEED-2": 1
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N1": 24,
+                "N2": 25
+              },
+              "drawn": {
+                "M-OUT-1": 122,
+                "M-OUT-2": 118,
+                "SEED-1": 1,
+                "SEED-2": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 69,
+                "N1": 24,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 120,
+                "M-OUT-2": 122,
+                "SEED-1": 2,
+                "SEED-2": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N1": 25,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 118,
+                "M-OUT-2": 116,
+                "SEED-1": 0,
+                "SEED-2": 1
+              }
+            }
+          ],
+          "machines": [
+            {
+              "entity": 8,
+              "role": "YP1",
+              "recipe": "yumako-processing",
+              "products": 618,
+              "productsPerMinute": 61.8,
+              "productsInLastMinutes": 618,
+              "statusSamples": {
+                "item_ingredient_shortage": 6,
+                "working": 295,
+                "no_fuel": 299
+              },
+              "statusAtEnd": "no_fuel",
+              "craftsInLast": {}
+            },
+            {
+              "entity": 16,
+              "role": "YP2",
+              "recipe": "yumako-processing",
+              "products": 560,
+              "productsPerMinute": 56,
+              "productsInLastMinutes": 560,
+              "statusSamples": {
+                "item_ingredient_shortage": 332,
+                "working": 268
+              },
+              "statusAtEnd": "working",
+              "craftsInLast": {}
+            }
+          ],
+          "foreign": {},
+          "allowedForeignItems": 0,
+          "holdingsAtEnd": {
+            "machine": {
+              "YP1": {
+                "output": {},
+                "fuel": {},
+                "input": {
+                  "yumako": 3
+                },
+                "status": "no_fuel",
+                "burning": 0
+              },
+              "YP2": {
+                "output": {},
+                "fuel": {
+                  "nutrients": 5
+                },
+                "input": {},
+                "status": "working",
+                "burning": 996555.5555559772
+              }
+            },
+            "exits": {
+              "M-OUT-1": {},
+              "M-OUT-2": {}
+            },
+            "chests": {
+              "SEED-1": {
+                "yumako-seed": 11
+              },
+              "SEED-2": {
+                "yumako-seed": 15
+              }
+            }
+          },
+          "ageOfMashAtExitSeconds": {
+            "M-OUT-1": {
+              "maxSeconds": 3.1666666666666687,
+              "meanSeconds": 1.9822276159654835,
+              "items": 1236
+            },
+            "M-OUT-2": {
+              "maxSeconds": 1.7333333333333378,
+              "meanSeconds": 1.1803518187239115,
+              "items": 1118
+            }
+          }
+        },
+        {
+          "name": "N1 cut",
+          "minutes": 20,
+          "measuredFromMinute": 10,
+          "measuredMinutes": 10,
+          "feed": {
+            "IN-FRUIT": 68.5,
+            "N1": "none",
+            "N2": "generous"
+          },
+          "draw": {
+            "M-OUT-1": "all",
+            "M-OUT-2": "all"
+          },
+          "fedPerMinute": {
+            "IN-FRUIT": {
+              "phase": 68.5,
+              "measured": 68.5
+            },
+            "N1": {
+              "phase": 0,
+              "measured": 0
+            },
+            "N2": {
+              "phase": 48.5,
+              "measured": 48.6
+            },
+            "yumako": {
+              "phase": 68.5,
+              "measured": 68.5
+            },
+            "nutrients": {
+              "phase": 48.5,
+              "measured": 48.6
+            }
+          },
+          "drawnPerMinute": {
+            "M-OUT-1": {
+              "phase": 0.3,
+              "measured": 0,
+              "total": 6
+            },
+            "M-OUT-2": {
+              "phase": 237.8,
+              "measured": 238.4,
+              "total": 4756
+            },
+            "SEED-1": {
+              "phase": 0,
+              "measured": 0,
+              "total": 0
+            },
+            "SEED-2": {
+              "phase": 2.75,
+              "measured": 2.2,
+              "total": 55
+            },
+            "yumako-mash": {
+              "phase": 238.10000000000002,
+              "measured": 238.4,
+              "total": 4762
+            },
+            "yumako-seed": {
+              "phase": 2.75,
+              "measured": 2.2,
+              "total": 55
+            }
+          },
+          "consumedPerMinute": {
+            "IN-FRUIT": 68.45,
+            "N1": 48.55,
+            "N2": 48.55
+          },
+          "perMinute": [
+            {
+              "fed": {
+                "IN-FRUIT": 69,
+                "N2": 46
+              },
+              "drawn": {
+                "M-OUT-1": 6,
+                "M-OUT-2": 228,
+                "SEED-1": 0,
+                "SEED-2": 1
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N2": 49
+              },
+              "drawn": {
+                "M-OUT-1": 0,
+                "M-OUT-2": 238,
+                "SEED-1": 0,
+                "SEED-2": 4
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 69,
+                "N2": 49
+              },
+              "drawn": {
+                "M-OUT-1": 0,
+                "M-OUT-2": 238,
+                "SEED-1": 0,
+                "SEED-2": 4
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N2": 48
+              },
+              "drawn": {
+                "M-OUT-1": 0,
+                "M-OUT-2": 238,
+                "SEED-1": 0,
+                "SEED-2": 3
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 69,
+                "N2": 49
+              },
+              "drawn": {
+                "M-OUT-1": 0,
+                "M-OUT-2": 240,
+                "SEED-1": 0,
+                "SEED-2": 1
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N2": 48
+              },
+              "drawn": {
+                "M-OUT-1": 0,
+                "M-OUT-2": 238,
+                "SEED-1": 0,
+                "SEED-2": 5
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 69,
+                "N2": 49
+              },
+              "drawn": {
+                "M-OUT-1": 0,
+                "M-OUT-2": 238,
+                "SEED-1": 0,
+                "SEED-2": 2
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N2": 49
+              },
+              "drawn": {
+                "M-OUT-1": 0,
+                "M-OUT-2": 238,
+                "SEED-1": 0,
+                "SEED-2": 4
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 69,
+                "N2": 48
+              },
+              "drawn": {
+                "M-OUT-1": 0,
+                "M-OUT-2": 238,
+                "SEED-1": 0,
+                "SEED-2": 3
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N2": 49
+              },
+              "drawn": {
+                "M-OUT-1": 0,
+                "M-OUT-2": 238,
+                "SEED-1": 0,
+                "SEED-2": 6
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 69,
+                "N2": 48
+              },
+              "drawn": {
+                "M-OUT-1": 0,
+                "M-OUT-2": 240,
+                "SEED-1": 0,
+                "SEED-2": 3
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N2": 49
+              },
+              "drawn": {
+                "M-OUT-1": 0,
+                "M-OUT-2": 238,
+                "SEED-1": 0,
+                "SEED-2": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 69,
+                "N2": 48
+              },
+              "drawn": {
+                "M-OUT-1": 0,
+                "M-OUT-2": 238,
+                "SEED-1": 0,
+                "SEED-2": 2
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N2": 49
+              },
+              "drawn": {
+                "M-OUT-1": 0,
+                "M-OUT-2": 238,
+                "SEED-1": 0,
+                "SEED-2": 3
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 69,
+                "N2": 49
+              },
+              "drawn": {
+                "M-OUT-1": 0,
+                "M-OUT-2": 238,
+                "SEED-1": 0,
+                "SEED-2": 1
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N2": 48
+              },
+              "drawn": {
+                "M-OUT-1": 0,
+                "M-OUT-2": 240,
+                "SEED-1": 0,
+                "SEED-2": 3
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 69,
+                "N2": 49
+              },
+              "drawn": {
+                "M-OUT-1": 0,
+                "M-OUT-2": 238,
+                "SEED-1": 0,
+                "SEED-2": 2
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N2": 48
+              },
+              "drawn": {
+                "M-OUT-1": 0,
+                "M-OUT-2": 238,
+                "SEED-1": 0,
+                "SEED-2": 3
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 69,
+                "N2": 49
+              },
+              "drawn": {
+                "M-OUT-1": 0,
+                "M-OUT-2": 238,
+                "SEED-1": 0,
+                "SEED-2": 3
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N2": 49
+              },
+              "drawn": {
+                "M-OUT-1": 0,
+                "M-OUT-2": 238,
+                "SEED-1": 0,
+                "SEED-2": 2
+              }
+            }
+          ],
+          "machines": [
+            {
+              "entity": 8,
+              "role": "YP1",
+              "recipe": "yumako-processing",
+              "products": 3,
+              "productsPerMinute": 0.15,
+              "productsInLastMinutes": 3,
+              "statusSamples": {
+                "working": 1,
+                "no_fuel": 1199
+              },
+              "statusAtEnd": "no_fuel",
+              "craftsInLast": {
+                "10": 0
+              }
+            },
+            {
+              "entity": 16,
+              "role": "YP2",
+              "recipe": "yumako-processing",
+              "products": 2378,
+              "productsPerMinute": 118.9,
+              "productsInLastMinutes": 2378,
+              "statusSamples": {
+                "item_ingredient_shortage": 63,
+                "working": 1137
+              },
+              "statusAtEnd": "working",
+              "craftsInLast": {
+                "10": 1191
+              }
+            }
+          ],
+          "foreign": {},
+          "allowedForeignItems": 0,
+          "holdingsAtEnd": {
+            "machine": {
+              "YP1": {
+                "output": {},
+                "fuel": {},
+                "input": {
+                  "yumako": 3
+                },
+                "status": "no_fuel",
+                "burning": 0
+              },
+              "YP2": {
+                "output": {},
+                "fuel": {
+                  "nutrients": 4
+                },
+                "input": {},
+                "status": "working",
+                "burning": 1831111.111113315
+              }
+            },
+            "exits": {
+              "M-OUT-1": {},
+              "M-OUT-2": {}
+            },
+            "chests": {
+              "SEED-1": {
+                "yumako-seed": 11
+              },
+              "SEED-2": {
+                "yumako-seed": 70
+              }
+            }
+          },
+          "ageOfMashAtExitSeconds": {
+            "M-OUT-2": {
+              "maxSeconds": 1.7333333333333378,
+              "meanSeconds": 1.2019063638912262,
+              "items": 4756
+            },
+            "M-OUT-1": {
+              "maxSeconds": 2.7333333333333343,
+              "meanSeconds": 1.900000000000004,
+              "items": 6
+            }
+          }
+        },
+        {
+          "name": "N1 restored",
+          "minutes": 10,
+          "measuredFromMinute": 5,
+          "measuredMinutes": 5,
+          "feed": {
+            "IN-FRUIT": 68.5,
+            "N1": 24.3,
+            "N2": 24.3
+          },
+          "draw": {
+            "M-OUT-1": "all",
+            "M-OUT-2": "all"
+          },
+          "fedPerMinute": {
+            "IN-FRUIT": {
+              "phase": 68.5,
+              "measured": 68.4
+            },
+            "N1": {
+              "phase": 24.3,
+              "measured": 24.4
+            },
+            "N2": {
+              "phase": 24.4,
+              "measured": 24.2
+            },
+            "yumako": {
+              "phase": 68.5,
+              "measured": 68.4
+            },
+            "nutrients": {
+              "phase": 48.7,
+              "measured": 48.599999999999994
+            }
+          },
+          "drawnPerMinute": {
+            "M-OUT-1": {
+              "phase": 118.6,
+              "measured": 119.6,
+              "total": 1186
+            },
+            "M-OUT-2": {
+              "phase": 120.2,
+              "measured": 118.8,
+              "total": 1202
+            },
+            "SEED-1": {
+              "phase": 0.5,
+              "measured": 0.4,
+              "total": 5
+            },
+            "SEED-2": {
+              "phase": 0.9,
+              "measured": 0.8,
+              "total": 9
+            },
+            "yumako-mash": {
+              "phase": 238.8,
+              "measured": 238.39999999999998,
+              "total": 2388
+            },
+            "yumako-seed": {
+              "phase": 1.4,
+              "measured": 1.2000000000000002,
+              "total": 14
+            }
+          },
+          "consumedPerMinute": {
+            "IN-FRUIT": 68.6,
+            "N1": 48.6,
+            "N2": 48.6
+          },
+          "perMinute": [
+            {
+              "fed": {
+                "IN-FRUIT": 69,
+                "N1": 24,
+                "N2": 26
+              },
+              "drawn": {
+                "M-OUT-1": 110,
+                "M-OUT-2": 132,
+                "SEED-1": 2,
+                "SEED-2": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N1": 24,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 122,
+                "M-OUT-2": 118,
+                "SEED-1": 0,
+                "SEED-2": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 69,
+                "N1": 24,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 118,
+                "M-OUT-2": 118,
+                "SEED-1": 1,
+                "SEED-2": 1
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N1": 25,
+                "N2": 25
+              },
+              "drawn": {
+                "M-OUT-1": 118,
+                "M-OUT-2": 120,
+                "SEED-1": 0,
+                "SEED-2": 1
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 69,
+                "N1": 24,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 120,
+                "M-OUT-2": 120,
+                "SEED-1": 0,
+                "SEED-2": 3
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N1": 24,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 120,
+                "M-OUT-2": 118,
+                "SEED-1": 0,
+                "SEED-2": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 69,
+                "N1": 25,
+                "N2": 25
+              },
+              "drawn": {
+                "M-OUT-1": 118,
+                "M-OUT-2": 120,
+                "SEED-1": 1,
+                "SEED-2": 1
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N1": 24,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 121,
+                "M-OUT-2": 118,
+                "SEED-1": 0,
+                "SEED-2": 1
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 69,
+                "N1": 24,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 121,
+                "M-OUT-2": 120,
+                "SEED-1": 1,
+                "SEED-2": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N1": 25,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 118,
+                "M-OUT-2": 118,
+                "SEED-1": 0,
+                "SEED-2": 2
+              }
+            }
+          ],
+          "machines": [
+            {
+              "entity": 8,
+              "role": "YP1",
+              "recipe": "yumako-processing",
+              "products": 594,
+              "productsPerMinute": 59.4,
+              "productsInLastMinutes": 594,
+              "statusSamples": {
+                "no_fuel": 312,
+                "working": 288
+              },
+              "statusAtEnd": "no_fuel",
+              "craftsInLast": {
+                "5": 298
+              }
+            },
+            {
+              "entity": 16,
+              "role": "YP2",
+              "recipe": "yumako-processing",
+              "products": 601,
+              "productsPerMinute": 60.1,
+              "productsInLastMinutes": 601,
+              "statusSamples": {
+                "working": 287,
+                "item_ingredient_shortage": 313
+              },
+              "statusAtEnd": "working",
+              "craftsInLast": {
+                "5": 298
+              }
+            }
+          ],
+          "foreign": {},
+          "allowedForeignItems": 2,
+          "holdingsAtEnd": {
+            "machine": {
+              "YP1": {
+                "output": {},
+                "fuel": {},
+                "input": {
+                  "yumako": 3
+                },
+                "status": "no_fuel",
+                "burning": 0
+              },
+              "YP2": {
+                "output": {
+                  "yumako-mash": 2
+                },
+                "fuel": {
+                  "nutrients": 5
+                },
+                "input": {},
+                "status": "working",
+                "burning": 429444.4444470984
+              }
+            },
+            "exits": {
+              "M-OUT-1": {},
+              "M-OUT-2": {}
+            },
+            "chests": {
+              "SEED-1": {
+                "yumako-seed": 16,
+                "spoilage": 2
+              },
+              "SEED-2": {
+                "yumako-seed": 79
+              }
+            }
+          },
+          "ageOfMashAtExitSeconds": {
+            "M-OUT-2": {
+              "maxSeconds": 1.7333333333333378,
+              "meanSeconds": 1.1810038824181917,
+              "items": 1202
+            },
+            "M-OUT-1": {
+              "maxSeconds": 62.71666666666667,
+              "meanSeconds": 2.6406408094435054,
+              "items": 1186
+            }
+          }
+        }
+      ],
+      "routeEvidence": [
+        {
+          "label": "fruit belt -> YP1 (yumako)",
+          "inserter": 9,
+          "pickup": {
+            "y": -1.5,
+            "x": -2.5
+          },
+          "drop": {
+            "y": -1.5,
+            "x": -0.30078125
+          }
+        },
+        {
+          "label": "nutrients belt N1 -> YP1 (fuel)",
+          "inserter": 11,
+          "pickup": {
+            "y": -4.5,
+            "x": -0.5
+          },
+          "drop": {
+            "y": -2.30078125,
+            "x": -0.5
+          }
+        },
+        {
+          "label": "YP1 -> seed chest (yumako-seed, spoilage)",
+          "inserter": 13,
+          "pickup": {
+            "y": -2.5,
+            "x": 1.5
+          },
+          "drop": {
+            "y": -4.69921875,
+            "x": 1.5
+          }
+        },
+        {
+          "label": "YP1 -> mash belt (yumako-mash only)",
+          "inserter": 15,
+          "pickup": {
+            "y": -1.5,
+            "x": 1.5
+          },
+          "drop": {
+            "y": -1.5,
+            "x": 3.69921875
+          }
+        },
+        {
+          "label": "fruit belt -> YP2 (yumako)",
+          "inserter": 17,
+          "pickup": {
+            "y": 2.5,
+            "x": -2.5
+          },
+          "drop": {
+            "y": 2.5,
+            "x": -0.30078125
+          }
+        },
+        {
+          "label": "nutrients belt N2 -> YP2 (fuel)",
+          "inserter": 19,
+          "pickup": {
+            "y": 5.5,
+            "x": -0.5
+          },
+          "drop": {
+            "y": 3.30078125,
+            "x": -0.5
+          }
+        },
+        {
+          "label": "YP2 -> seed chest (yumako-seed, spoilage)",
+          "inserter": 21,
+          "pickup": {
+            "y": 3.5,
+            "x": 1.5
+          },
+          "drop": {
+            "y": 5.69921875,
+            "x": 1.5
+          }
+        },
+        {
+          "label": "YP2 -> mash belt (yumako-mash only)",
+          "inserter": 23,
+          "pickup": {
+            "y": 2.5,
+            "x": 1.5
+          },
+          "drop": {
+            "y": 2.5,
+            "x": 3.69921875
+          }
+        }
+      ],
+      "surface": {
+        "name": "gleba",
+        "pressure": 2000,
+        "gravity": 20
+      },
+      "blueprintEntityCount": 33,
+      "mashLifeSeconds": 180,
+      "fixtureEntityCount": 2,
+      "footprint": {
+        "bounds": {
+          "left": 0,
+          "top": 0,
+          "right": 7,
+          "bottom": 11
+        },
+        "width": 7,
+        "height": 11,
+        "area": 77,
+        "includes": "all entities, panels, poles, belt tiles and chests; external supply excluded",
+        "counts": {
+          "biochamber": 2,
+          "bulk-inserter": 2,
+          "display-panel": 8,
+          "fast-inserter": 6,
+          "medium-electric-pole": 2,
+          "passive-provider-chest": 2,
+          "transport-belt": 11
+        },
+        "entities": 33,
+        "anchor": {
+          "x": 165,
+          "y": 54
+        }
+      },
+      "technologyClosure": [
+        "steam-power",
+        "electronics",
+        "automation-science-pack",
+        "steel-processing",
+        "logistic-science-pack",
+        "advanced-material-processing",
+        "automation",
+        "automation-2",
+        "concrete",
+        "engine",
+        "fluid-handling",
+        "oil-gathering",
+        "oil-processing",
+        "flammables",
+        "plastics",
+        "advanced-circuit",
+        "sulfur-processing",
+        "chemical-science-pack",
+        "advanced-oil-processing",
+        "rocket-fuel",
+        "processing-unit",
+        "lubricant",
+        "electric-engine",
+        "battery",
+        "robotics",
+        "logistic-robotics",
+        "low-density-structure",
+        "advanced-material-processing-2",
+        "rocket-silo",
+        "space-platform",
+        "space-science-pack",
+        "space-platform-thruster",
+        "landfill",
+        "planet-discovery-gleba",
+        "agriculture",
+        "yumako",
+        "jellynut",
+        "biochamber",
+        "fast-inserter",
+        "construction-robotics",
+        "logistics",
+        "logistics-2",
+        "bulk-inserter",
+        "electric-energy-distribution-1",
+        "circuit-network",
+        "modules",
+        "productivity-module",
+        "productivity-module-2"
+      ],
+      "wallSeconds": 11.455
+    },
+    "long block": {
+      "schema": 1,
+      "passed": true,
+      "failures": {},
+      "checks": [
+        {
+          "name": "surface is the Gleba planet with its own surface properties",
+          "passed": true,
+          "detail": {
+            "pressure": 2000,
+            "gravity": 20
+          }
+        },
+        {
+          "name": "every ghost lies where the blueprint puts it",
+          "passed": true,
+          "detail": {}
+        },
+        {
+          "name": "the blueprint asked for modules through item-request proxies (one per biochamber)",
+          "passed": true,
+          "detail": {
+            "proxies": 2
+          }
+        },
+        {
+          "name": "inserter filter as published #9",
+          "passed": true,
+          "detail": {
+            "filters": {}
+          }
+        },
+        {
+          "name": "inserter filter as published #11",
+          "passed": true,
+          "detail": {
+            "filters": {}
+          }
+        },
+        {
+          "name": "inserter filter as published #13",
+          "passed": true,
+          "detail": {
+            "filters": [
+              "yumako-seed",
+              "spoilage"
+            ]
+          }
+        },
+        {
+          "name": "inserter filter as published #15",
+          "passed": true,
+          "detail": {
+            "filters": [
+              "yumako-mash"
+            ]
+          }
+        },
+        {
+          "name": "inserter filter as published #17",
+          "passed": true,
+          "detail": {
+            "filters": {}
+          }
+        },
+        {
+          "name": "inserter filter as published #19",
+          "passed": true,
+          "detail": {
+            "filters": {}
+          }
+        },
+        {
+          "name": "inserter filter as published #21",
+          "passed": true,
+          "detail": {
+            "filters": [
+              "yumako-seed",
+              "spoilage"
+            ]
+          }
+        },
+        {
+          "name": "inserter filter as published #23",
+          "passed": true,
+          "detail": {
+            "filters": [
+              "yumako-mash"
+            ]
+          }
+        },
+        {
+          "name": "display panel visible #26",
+          "passed": true
+        },
+        {
+          "name": "display panel visible #27",
+          "passed": true
+        },
+        {
+          "name": "display panel visible #28",
+          "passed": true
+        },
+        {
+          "name": "display panel visible #29",
+          "passed": true
+        },
+        {
+          "name": "display panel visible #30",
+          "passed": true
+        },
+        {
+          "name": "display panel visible #31",
+          "passed": true
+        },
+        {
+          "name": "display panel visible #32",
+          "passed": true
+        },
+        {
+          "name": "display panel visible #33",
+          "passed": true
+        },
+        {
+          "name": "every entity imported at its exact position, direction and filter",
+          "passed": true,
+          "detail": {
+            "entities": 33
+          }
+        },
+        {
+          "name": "no entity beyond the blueprint",
+          "passed": true,
+          "detail": {
+            "found": 33
+          }
+        },
+        {
+          "name": "recipe preserved #8 yumako-processing",
+          "passed": true
+        },
+        {
+          "name": "recipe enabled by the researched closure alone yumako-processing",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe ingredients match the pin yumako-processing",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe products match the pin (amounts and probabilities) yumako-processing",
+          "passed": true,
+          "detail": {
+            "runtime": [
+              {
+                "independent_probability": 0.02,
+                "shared_probability": {
+                  "min": 0,
+                  "max": 1
+                },
+                "type": "item",
+                "name": "yumako-seed",
+                "amount": 1,
+                "affected_by_quality": true
+              },
+              {
+                "independent_probability": 1,
+                "shared_probability": {
+                  "min": 0,
+                  "max": 1
+                },
+                "type": "item",
+                "name": "yumako-mash",
+                "amount": 2,
+                "affected_by_quality": true
+              }
+            ],
+            "pinned": [
+              {
+                "type": "item",
+                "name": "yumako-seed",
+                "amount": 1,
+                "independent_probability": 0.02,
+                "probability": 0.02
+              },
+              {
+                "type": "item",
+                "name": "yumako-mash",
+                "amount": 2
+              }
+            ]
+          }
+        },
+        {
+          "name": "recipe time matches the pin yumako-processing",
+          "passed": true
+        },
+        {
+          "name": "exactly the requested modules (4 productivity-module-2) and a cold machine #8",
+          "passed": true,
+          "detail": {
+            "contents": [
+              {
+                "name": "productivity-module-2",
+                "quality": "normal",
+                "count": 4
+              }
+            ]
+          }
+        },
+        {
+          "name": "crafting speed matches the pin #8",
+          "passed": true,
+          "detail": {
+            "speed": 1.2
+          }
+        },
+        {
+          "name": "productivity bonus is the base 50% plus the modules (0.74) #8",
+          "passed": true,
+          "detail": {
+            "bonus": 0.74
+          }
+        },
+        {
+          "name": "energy consumption bonus matches the modules #8",
+          "passed": true,
+          "detail": {
+            "bonus": 2.4
+          }
+        },
+        {
+          "name": "the surface lets the machine work (Gleba, pressure 2000)",
+          "passed": true,
+          "detail": {
+            "pressure": 2000
+          }
+        },
+        {
+          "name": "recipe preserved #16 yumako-processing",
+          "passed": true
+        },
+        {
+          "name": "recipe enabled by the researched closure alone yumako-processing",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe ingredients match the pin yumako-processing",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe products match the pin (amounts and probabilities) yumako-processing",
+          "passed": true,
+          "detail": {
+            "runtime": [
+              {
+                "independent_probability": 0.02,
+                "shared_probability": {
+                  "min": 0,
+                  "max": 1
+                },
+                "type": "item",
+                "name": "yumako-seed",
+                "amount": 1,
+                "affected_by_quality": true
+              },
+              {
+                "independent_probability": 1,
+                "shared_probability": {
+                  "min": 0,
+                  "max": 1
+                },
+                "type": "item",
+                "name": "yumako-mash",
+                "amount": 2,
+                "affected_by_quality": true
+              }
+            ],
+            "pinned": [
+              {
+                "type": "item",
+                "name": "yumako-seed",
+                "amount": 1,
+                "independent_probability": 0.02,
+                "probability": 0.02
+              },
+              {
+                "type": "item",
+                "name": "yumako-mash",
+                "amount": 2
+              }
+            ]
+          }
+        },
+        {
+          "name": "recipe time matches the pin yumako-processing",
+          "passed": true
+        },
+        {
+          "name": "exactly the requested modules (4 productivity-module-2) and a cold machine #16",
+          "passed": true,
+          "detail": {
+            "contents": [
+              {
+                "name": "productivity-module-2",
+                "quality": "normal",
+                "count": 4
+              }
+            ]
+          }
+        },
+        {
+          "name": "crafting speed matches the pin #16",
+          "passed": true,
+          "detail": {
+            "speed": 1.2
+          }
+        },
+        {
+          "name": "productivity bonus is the base 50% plus the modules (0.74) #16",
+          "passed": true,
+          "detail": {
+            "bonus": 0.74
+          }
+        },
+        {
+          "name": "energy consumption bonus matches the modules #16",
+          "passed": true,
+          "detail": {
+            "bonus": 2.4
+          }
+        },
+        {
+          "name": "the surface lets the machine work (Gleba, pressure 2000)",
+          "passed": true,
+          "detail": {
+            "pressure": 2000
+          }
+        },
+        {
+          "name": "inserter capacity bonus is zero for this force",
+          "passed": true
+        },
+        {
+          "name": "fruit belt -> YP1 (yumako) #9",
+          "passed": true
+        },
+        {
+          "name": "nutrients belt N1 -> YP1 (fuel) #11",
+          "passed": true
+        },
+        {
+          "name": "YP1 -> seed chest (yumako-seed, spoilage) #13",
+          "passed": true
+        },
+        {
+          "name": "YP1 -> mash belt (yumako-mash only) #15",
+          "passed": true
+        },
+        {
+          "name": "fruit belt -> YP2 (yumako) #17",
+          "passed": true
+        },
+        {
+          "name": "nutrients belt N2 -> YP2 (fuel) #19",
+          "passed": true
+        },
+        {
+          "name": "YP2 -> seed chest (yumako-seed, spoilage) #21",
+          "passed": true
+        },
+        {
+          "name": "YP2 -> mash belt (yumako-mash only) #23",
+          "passed": true
+        },
+        {
+          "name": "entry substation joined to the outside substation",
+          "passed": true
+        },
+        {
+          "name": "the fuel slot takes nutrients but not yumako, yumako-mash or yumako-seed",
+          "passed": true
+        },
+        {
+          "name": "warm-up: no exit ever held anything but its own product",
+          "passed": true,
+          "detail": {
+            "count": 0
+          }
+        },
+        {
+          "name": "mash blocked 10 min: yumako-mash at most 0 per minute",
+          "passed": true,
+          "detail": {
+            "measured": 0,
+            "ceiling": 0
+          }
+        },
+        {
+          "name": "mash blocked 10 min: no exit ever held anything but its own product",
+          "passed": true,
+          "detail": {
+            "count": 0
+          }
+        },
+        {
+          "name": "release: yumako-mash at least 226.1 per minute",
+          "passed": true,
+          "detail": {
+            "measured": 238.33333333333331,
+            "floor": 226.1
+          }
+        },
+        {
+          "name": "release: no exit ever held anything but its own product",
+          "passed": true,
+          "detail": {
+            "count": 0
+          }
+        },
+        {
+          "name": "release: yumako-mash back to 95% of 238.4 within 120 s",
+          "passed": true,
+          "detail": {
+            "seconds": 60
+          }
+        }
+      ],
+      "gameVersion": "2.1.25",
+      "activeMods": {
+        "base": "2.1.25",
+        "elevated-rails": "2.1.25",
+        "quality": "2.1.25",
+        "recycler": "2.1.25",
+        "space-age": "2.1.25"
+      },
+      "blueprintSha256": "4ad1af17235bd8889edb20d1ffea68f46af6f0a8165a29185428de9c8c26561d",
+      "prototypeSha256": "28f455e40edda84a10cb982e40bc27561b9805e7dfe2ca28a14ec2fa457da947",
+      "configurationSha256": "a7f8a1f1f28e5e05f38c79f730f0c99aa002e46612fd14ee298386f66a591ca7",
+      "nativeControlSha256": "5614d0fe46c0ce356452fd098cc3b5a69d7f01d19041edd37a8a496c2349771b",
+      "actualTicks": 115200,
+      "scenario": {
+        "name": "long block",
+        "description": "warm-up, mash tiles blocked 10 minutes (longer than the 3 minutes the mash lives), then released"
+      },
+      "protocol": {
+        "seed": 21026,
+        "externalPowerWatts": 10000000,
+        "surface": "gleba (game.planets.gleba.create_surface, ground set to midland-turquoise-bark, all natural entities removed)",
+        "research": "exactly manifest.technologyClosure, nothing else; inserter capacity bonus zero",
+        "modules": "the four productivity module 2 the string requests are inserted into each biochamber by script, the item-request proxies removed (no robots); 10 nutrients hand-inserted into each biochamber before the first fruit (the brief's bootstrap)",
+        "feed": "belt tiles: items put on the first lane of the entrance tile (generous: kept full; otherwise a credit of perMinute/3600 per tick, capped at 8, one item per credit)",
+        "draw": "mash tiles: everything on the exit tile removed every four ticks (all), or not at all (blocked); seed chests: never emptied, their gain is counted once a second"
+      },
+      "phases": [
+        {
+          "name": "warm-up",
+          "minutes": 10,
+          "measuredFromMinute": 0,
+          "measuredMinutes": 10,
+          "feed": {
+            "IN-FRUIT": 68.5,
+            "N1": 24.3,
+            "N2": 24.3
+          },
+          "draw": {
+            "M-OUT-1": "all",
+            "M-OUT-2": "all"
+          },
+          "fedPerMinute": {
+            "IN-FRUIT": {
+              "phase": 68.4,
+              "measured": 68.4
+            },
+            "N1": {
+              "phase": 24.3,
+              "measured": 24.3
+            },
+            "N2": {
+              "phase": 22.8,
+              "measured": 22.8
+            },
+            "yumako": {
+              "phase": 68.4,
+              "measured": 68.4
+            },
+            "nutrients": {
+              "phase": 47.1,
+              "measured": 47.1
+            }
+          },
+          "drawnPerMinute": {
+            "M-OUT-1": {
+              "phase": 123.6,
+              "measured": 123.6,
+              "total": 1236
+            },
+            "M-OUT-2": {
+              "phase": 111.8,
+              "measured": 111.8,
+              "total": 1118
+            },
+            "SEED-1": {
+              "phase": 1.1,
+              "measured": 1.1,
+              "total": 11
+            },
+            "SEED-2": {
+              "phase": 1.5,
+              "measured": 1.5,
+              "total": 15
+            },
+            "yumako-mash": {
+              "phase": 235.39999999999998,
+              "measured": 235.39999999999998,
+              "total": 2354
+            },
+            "yumako-seed": {
+              "phase": 2.6,
+              "measured": 2.6,
+              "total": 26
+            }
+          },
+          "consumedPerMinute": {
+            "IN-FRUIT": 67.9,
+            "N1": 48.1,
+            "N2": 48.1
+          },
+          "perMinute": [
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N1": 24,
+                "N2": 10
+              },
+              "drawn": {
+                "M-OUT-1": 160,
+                "M-OUT-2": 48,
+                "SEED-1": 0,
+                "SEED-2": 1
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N1": 24,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 122,
+                "M-OUT-2": 118,
+                "SEED-1": 2,
+                "SEED-2": 4
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 69,
+                "N1": 24,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 118,
+                "M-OUT-2": 118,
+                "SEED-1": 1,
+                "SEED-2": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N1": 25,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 118,
+                "M-OUT-2": 120,
+                "SEED-1": 1,
+                "SEED-2": 3
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 69,
+                "N1": 24,
+                "N2": 25
+              },
+              "drawn": {
+                "M-OUT-1": 122,
+                "M-OUT-2": 120,
+                "SEED-1": 1,
+                "SEED-2": 2
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N1": 24,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 118,
+                "M-OUT-2": 118,
+                "SEED-1": 1,
+                "SEED-2": 3
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 69,
+                "N1": 25,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 118,
+                "M-OUT-2": 120,
+                "SEED-1": 2,
+                "SEED-2": 1
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N1": 24,
+                "N2": 25
+              },
+              "drawn": {
+                "M-OUT-1": 122,
+                "M-OUT-2": 118,
+                "SEED-1": 1,
+                "SEED-2": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 69,
+                "N1": 24,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 120,
+                "M-OUT-2": 122,
+                "SEED-1": 2,
+                "SEED-2": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N1": 25,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 118,
+                "M-OUT-2": 116,
+                "SEED-1": 0,
+                "SEED-2": 1
+              }
+            }
+          ],
+          "machines": [
+            {
+              "entity": 8,
+              "role": "YP1",
+              "recipe": "yumako-processing",
+              "products": 618,
+              "productsPerMinute": 61.8,
+              "productsInLastMinutes": 618,
+              "statusSamples": {
+                "item_ingredient_shortage": 6,
+                "working": 295,
+                "no_fuel": 299
+              },
+              "statusAtEnd": "no_fuel",
+              "craftsInLast": {}
+            },
+            {
+              "entity": 16,
+              "role": "YP2",
+              "recipe": "yumako-processing",
+              "products": 560,
+              "productsPerMinute": 56,
+              "productsInLastMinutes": 560,
+              "statusSamples": {
+                "item_ingredient_shortage": 332,
+                "working": 268
+              },
+              "statusAtEnd": "working",
+              "craftsInLast": {}
+            }
+          ],
+          "foreign": {},
+          "allowedForeignItems": 0,
+          "holdingsAtEnd": {
+            "machine": {
+              "YP1": {
+                "output": {},
+                "fuel": {},
+                "input": {
+                  "yumako": 3
+                },
+                "status": "no_fuel",
+                "burning": 0
+              },
+              "YP2": {
+                "output": {},
+                "fuel": {
+                  "nutrients": 5
+                },
+                "input": {},
+                "status": "working",
+                "burning": 996555.5555559772
+              }
+            },
+            "exits": {
+              "M-OUT-1": {},
+              "M-OUT-2": {}
+            },
+            "chests": {
+              "SEED-1": {
+                "yumako-seed": 11
+              },
+              "SEED-2": {
+                "yumako-seed": 15
+              }
+            }
+          },
+          "ageOfMashAtExitSeconds": {
+            "M-OUT-1": {
+              "maxSeconds": 3.1666666666666687,
+              "meanSeconds": 1.9822276159654835,
+              "items": 1236
+            },
+            "M-OUT-2": {
+              "maxSeconds": 1.7333333333333378,
+              "meanSeconds": 1.1803518187239115,
+              "items": 1118
+            }
+          }
+        },
+        {
+          "name": "mash blocked 10 min",
+          "minutes": 10,
+          "measuredFromMinute": 2,
+          "measuredMinutes": 8,
+          "feed": {
+            "IN-FRUIT": 68.5,
+            "N1": 24.3,
+            "N2": 24.3
+          },
+          "draw": {
+            "M-OUT-1": "none",
+            "M-OUT-2": "none"
+          },
+          "fedPerMinute": {
+            "IN-FRUIT": {
+              "phase": 5.9,
+              "measured": 3.625
+            },
+            "N1": {
+              "phase": 2.8,
+              "measured": 2
+            },
+            "N2": {
+              "phase": 1.7,
+              "measured": 1.875
+            },
+            "yumako": {
+              "phase": 5.9,
+              "measured": 3.625
+            },
+            "nutrients": {
+              "phase": 4.5,
+              "measured": 3.875
+            }
+          },
+          "drawnPerMinute": {
+            "M-OUT-1": {
+              "phase": 0,
+              "measured": 0,
+              "total": 0
+            },
+            "M-OUT-2": {
+              "phase": 0,
+              "measured": 0,
+              "total": 0
+            },
+            "SEED-1": {
+              "phase": 0,
+              "measured": 0,
+              "total": 0
+            },
+            "SEED-2": {
+              "phase": 0.1,
+              "measured": 0.125,
+              "total": 1
+            },
+            "yumako-mash": {
+              "phase": 0,
+              "measured": 0,
+              "total": 0
+            },
+            "yumako-seed": {
+              "phase": 0.1,
+              "measured": 0.125,
+              "total": 1
+            }
+          },
+          "consumedPerMinute": {
+            "IN-FRUIT": 3.6,
+            "N1": 2.7,
+            "N2": 2.7
+          },
+          "perMinute": [
+            {
+              "fed": {
+                "IN-FRUIT": 30,
+                "N1": 12,
+                "N2": 2
+              },
+              "drawn": {
+                "SEED-1": 0,
+                "SEED-2": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 0,
+                "N1": 0,
+                "N2": 0
+              },
+              "drawn": {
+                "SEED-1": 0,
+                "SEED-2": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 0,
+                "N1": 0,
+                "N2": 0
+              },
+              "drawn": {
+                "SEED-1": 0,
+                "SEED-2": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 10,
+                "N1": 4,
+                "N2": 4
+              },
+              "drawn": {
+                "SEED-1": 0,
+                "SEED-2": 1
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 0,
+                "N1": 0,
+                "N2": 0
+              },
+              "drawn": {
+                "SEED-1": 0,
+                "SEED-2": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 0,
+                "N1": 0,
+                "N2": 0
+              },
+              "drawn": {
+                "SEED-1": 0,
+                "SEED-2": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 10,
+                "N1": 3,
+                "N2": 3
+              },
+              "drawn": {
+                "SEED-1": 0,
+                "SEED-2": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 0,
+                "N1": 0,
+                "N2": 0
+              },
+              "drawn": {
+                "SEED-1": 0,
+                "SEED-2": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 4,
+                "N1": 5,
+                "N2": 8
+              },
+              "drawn": {
+                "SEED-1": 0,
+                "SEED-2": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 5,
+                "N1": 4,
+                "N2": 0
+              },
+              "drawn": {
+                "SEED-1": 0,
+                "SEED-2": 0
+              }
+            }
+          ],
+          "machines": [
+            {
+              "entity": 8,
+              "role": "YP1",
+              "recipe": "yumako-processing",
+              "products": 36,
+              "productsPerMinute": 3.6,
+              "productsInLastMinutes": 36,
+              "statusSamples": {
+                "working": 16,
+                "no_fuel": 4,
+                "full_output": 579,
+                "item_ingredient_shortage": 1
+              },
+              "statusAtEnd": "full_output",
+              "craftsInLast": {}
+            },
+            {
+              "entity": 16,
+              "role": "YP2",
+              "recipe": "yumako-processing",
+              "products": 29,
+              "productsPerMinute": 2.9,
+              "productsInLastMinutes": 29,
+              "statusSamples": {
+                "item_ingredient_shortage": 5,
+                "working": 13,
+                "full_output": 582
+              },
+              "statusAtEnd": "full_output",
+              "craftsInLast": {}
+            }
+          ],
+          "foreign": {},
+          "allowedForeignItems": 102,
+          "holdingsAtEnd": {
+            "machine": {
+              "YP1": {
+                "output": {
+                  "yumako-mash": 18
+                },
+                "fuel": {
+                  "nutrients": 5
+                },
+                "input": {},
+                "status": "full_output",
+                "burning": 1269111.1111111345
+              },
+              "YP2": {
+                "output": {
+                  "yumako-mash": 14
+                },
+                "fuel": {
+                  "nutrients": 5
+                },
+                "input": {},
+                "status": "full_output",
+                "burning": 1130444.4444448892
+              }
+            },
+            "exits": {
+              "M-OUT-1": {
+                "spoilage": 3
+              },
+              "M-OUT-2": {
+                "spoilage": 3
+              }
+            },
+            "chests": {
+              "SEED-1": {
+                "yumako-seed": 11,
+                "spoilage": 55
+              },
+              "SEED-2": {
+                "yumako-seed": 16,
+                "spoilage": 47
+              }
+            }
+          },
+          "ageOfMashAtExitSeconds": {}
+        },
+        {
+          "name": "release",
+          "minutes": 12,
+          "measuredFromMinute": 6,
+          "measuredMinutes": 6,
+          "feed": {
+            "IN-FRUIT": 68.5,
+            "N1": 24.3,
+            "N2": 24.3
+          },
+          "draw": {
+            "M-OUT-1": "all",
+            "M-OUT-2": "all"
+          },
+          "fedPerMinute": {
+            "IN-FRUIT": {
+              "phase": 68.91666666666667,
+              "measured": 68.5
+            },
+            "N1": {
+              "phase": 24.833333333333332,
+              "measured": 24.333333333333332
+            },
+            "N2": {
+              "phase": 24.833333333333332,
+              "measured": 24.333333333333332
+            },
+            "yumako": {
+              "phase": 68.91666666666667,
+              "measured": 68.5
+            },
+            "nutrients": {
+              "phase": 49.666666666666664,
+              "measured": 48.666666666666664
+            }
+          },
+          "drawnPerMinute": {
+            "M-OUT-1": {
+              "phase": 125.66666666666667,
+              "measured": 119.33333333333333,
+              "total": 1508
+            },
+            "M-OUT-2": {
+              "phase": 122.83333333333333,
+              "measured": 119,
+              "total": 1474
+            },
+            "SEED-1": {
+              "phase": 1.3333333333333333,
+              "measured": 1.3333333333333333,
+              "total": 16
+            },
+            "SEED-2": {
+              "phase": 1.5,
+              "measured": 1.5,
+              "total": 18
+            },
+            "yumako-mash": {
+              "phase": 248.5,
+              "measured": 238.33333333333331,
+              "total": 2982
+            },
+            "yumako-seed": {
+              "phase": 2.833333333333333,
+              "measured": 2.833333333333333,
+              "total": 34
+            }
+          },
+          "consumedPerMinute": {
+            "IN-FRUIT": 70.75,
+            "N1": 50.083333333333336,
+            "N2": 50.083333333333336
+          },
+          "perMinute": [
+            {
+              "fed": {
+                "IN-FRUIT": 74,
+                "N1": 30,
+                "N2": 31
+              },
+              "drawn": {
+                "M-OUT-1": 196,
+                "M-OUT-2": 164,
+                "SEED-1": 1,
+                "SEED-2": 1
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N1": 25,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 118,
+                "M-OUT-2": 120,
+                "SEED-1": 5,
+                "SEED-2": 3
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 69,
+                "N1": 24,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 120,
+                "M-OUT-2": 120,
+                "SEED-1": 0,
+                "SEED-2": 1
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N1": 24,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 120,
+                "M-OUT-2": 118,
+                "SEED-1": 0,
+                "SEED-2": 1
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 69,
+                "N1": 24,
+                "N2": 25
+              },
+              "drawn": {
+                "M-OUT-1": 118,
+                "M-OUT-2": 120,
+                "SEED-1": 2,
+                "SEED-2": 1
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N1": 25,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 120,
+                "M-OUT-2": 118,
+                "SEED-1": 0,
+                "SEED-2": 2
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 69,
+                "N1": 24,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 120,
+                "M-OUT-2": 120,
+                "SEED-1": 2,
+                "SEED-2": 2
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N1": 24,
+                "N2": 25
+              },
+              "drawn": {
+                "M-OUT-1": 120,
+                "M-OUT-2": 120,
+                "SEED-1": 0,
+                "SEED-2": 2
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 69,
+                "N1": 25,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 118,
+                "M-OUT-2": 118,
+                "SEED-1": 0,
+                "SEED-2": 2
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N1": 24,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 120,
+                "M-OUT-2": 118,
+                "SEED-1": 3,
+                "SEED-2": 1
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 69,
+                "N1": 24,
+                "N2": 24
+              },
+              "drawn": {
+                "M-OUT-1": 120,
+                "M-OUT-2": 118,
+                "SEED-1": 2,
+                "SEED-2": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 68,
+                "N1": 25,
+                "N2": 25
+              },
+              "drawn": {
+                "M-OUT-1": 118,
+                "M-OUT-2": 120,
+                "SEED-1": 1,
+                "SEED-2": 2
+              }
+            }
+          ],
+          "machines": [
+            {
+              "entity": 8,
+              "role": "YP1",
+              "recipe": "yumako-processing",
+              "products": 745,
+              "productsPerMinute": 62.083333333333336,
+              "productsInLastMinutes": 745,
+              "statusSamples": {
+                "full_output": 2,
+                "working": 360,
+                "no_fuel": 358
+              },
+              "statusAtEnd": "no_fuel",
+              "craftsInLast": {}
+            },
+            {
+              "entity": 16,
+              "role": "YP2",
+              "recipe": "yumako-processing",
+              "products": 730,
+              "productsPerMinute": 60.833333333333336,
+              "productsInLastMinutes": 730,
+              "statusSamples": {
+                "full_output": 1,
+                "item_ingredient_shortage": 369,
+                "working": 350
+              },
+              "statusAtEnd": "working",
+              "craftsInLast": {}
+            }
+          ],
+          "foreign": {},
+          "allowedForeignItems": 8,
+          "holdingsAtEnd": {
+            "machine": {
+              "YP1": {
+                "output": {},
+                "fuel": {},
+                "input": {
+                  "yumako": 3
+                },
+                "status": "no_fuel",
+                "burning": 0
+              },
+              "YP2": {
+                "output": {},
+                "fuel": {
+                  "nutrients": 5
+                },
+                "input": {},
+                "status": "working",
+                "burning": 1507111.1111121052
+              }
+            },
+            "exits": {
+              "M-OUT-1": {},
+              "M-OUT-2": {}
+            },
+            "chests": {
+              "SEED-1": {
+                "yumako-seed": 27,
+                "spoilage": 55
+              },
+              "SEED-2": {
+                "yumako-seed": 34,
+                "spoilage": 47
+              }
+            }
+          },
+          "ageOfMashAtExitSeconds": {
+            "M-OUT-1": {
+              "maxSeconds": 58.99999999999999,
+              "meanSeconds": 2.6673076923076935,
+              "items": 1508
+            },
+            "M-OUT-2": {
+              "maxSeconds": 92.18333333333332,
+              "meanSeconds": 3.176820443238365,
+              "items": 1474
+            }
+          },
+          "recovery": {
+            "yumako-mash": {
+              "target": 238.4,
+              "share": 0.95,
+              "secondsToReach": 60,
+              "windowSeconds": 60
+            }
+          }
+        }
+      ],
+      "routeEvidence": [
+        {
+          "label": "fruit belt -> YP1 (yumako)",
+          "inserter": 9,
+          "pickup": {
+            "y": -1.5,
+            "x": -2.5
+          },
+          "drop": {
+            "y": -1.5,
+            "x": -0.30078125
+          }
+        },
+        {
+          "label": "nutrients belt N1 -> YP1 (fuel)",
+          "inserter": 11,
+          "pickup": {
+            "y": -4.5,
+            "x": -0.5
+          },
+          "drop": {
+            "y": -2.30078125,
+            "x": -0.5
+          }
+        },
+        {
+          "label": "YP1 -> seed chest (yumako-seed, spoilage)",
+          "inserter": 13,
+          "pickup": {
+            "y": -2.5,
+            "x": 1.5
+          },
+          "drop": {
+            "y": -4.69921875,
+            "x": 1.5
+          }
+        },
+        {
+          "label": "YP1 -> mash belt (yumako-mash only)",
+          "inserter": 15,
+          "pickup": {
+            "y": -1.5,
+            "x": 1.5
+          },
+          "drop": {
+            "y": -1.5,
+            "x": 3.69921875
+          }
+        },
+        {
+          "label": "fruit belt -> YP2 (yumako)",
+          "inserter": 17,
+          "pickup": {
+            "y": 2.5,
+            "x": -2.5
+          },
+          "drop": {
+            "y": 2.5,
+            "x": -0.30078125
+          }
+        },
+        {
+          "label": "nutrients belt N2 -> YP2 (fuel)",
+          "inserter": 19,
+          "pickup": {
+            "y": 5.5,
+            "x": -0.5
+          },
+          "drop": {
+            "y": 3.30078125,
+            "x": -0.5
+          }
+        },
+        {
+          "label": "YP2 -> seed chest (yumako-seed, spoilage)",
+          "inserter": 21,
+          "pickup": {
+            "y": 3.5,
+            "x": 1.5
+          },
+          "drop": {
+            "y": 5.69921875,
+            "x": 1.5
+          }
+        },
+        {
+          "label": "YP2 -> mash belt (yumako-mash only)",
+          "inserter": 23,
+          "pickup": {
+            "y": 2.5,
+            "x": 1.5
+          },
+          "drop": {
+            "y": 2.5,
+            "x": 3.69921875
+          }
+        }
+      ],
+      "surface": {
+        "name": "gleba",
+        "pressure": 2000,
+        "gravity": 20
+      },
+      "blueprintEntityCount": 33,
+      "mashLifeSeconds": 180,
+      "fixtureEntityCount": 2,
+      "footprint": {
+        "bounds": {
+          "left": 0,
+          "top": 0,
+          "right": 7,
+          "bottom": 11
+        },
+        "width": 7,
+        "height": 11,
+        "area": 77,
+        "includes": "all entities, panels, poles, belt tiles and chests; external supply excluded",
+        "counts": {
+          "biochamber": 2,
+          "bulk-inserter": 2,
+          "display-panel": 8,
+          "fast-inserter": 6,
+          "medium-electric-pole": 2,
+          "passive-provider-chest": 2,
+          "transport-belt": 11
+        },
+        "entities": 33,
+        "anchor": {
+          "x": 165,
+          "y": 54
+        }
+      },
+      "technologyClosure": [
+        "steam-power",
+        "electronics",
+        "automation-science-pack",
+        "steel-processing",
+        "logistic-science-pack",
+        "advanced-material-processing",
+        "automation",
+        "automation-2",
+        "concrete",
+        "engine",
+        "fluid-handling",
+        "oil-gathering",
+        "oil-processing",
+        "flammables",
+        "plastics",
+        "advanced-circuit",
+        "sulfur-processing",
+        "chemical-science-pack",
+        "advanced-oil-processing",
+        "rocket-fuel",
+        "processing-unit",
+        "lubricant",
+        "electric-engine",
+        "battery",
+        "robotics",
+        "logistic-robotics",
+        "low-density-structure",
+        "advanced-material-processing-2",
+        "rocket-silo",
+        "space-platform",
+        "space-science-pack",
+        "space-platform-thruster",
+        "landfill",
+        "planet-discovery-gleba",
+        "agriculture",
+        "yumako",
+        "jellynut",
+        "biochamber",
+        "fast-inserter",
+        "construction-robotics",
+        "logistics",
+        "logistics-2",
+        "bulk-inserter",
+        "electric-energy-distribution-1",
+        "circuit-network",
+        "modules",
+        "productivity-module",
+        "productivity-module-2"
+      ],
+      "wallSeconds": 10.478
+    },
+    "overfed": {
+      "schema": 1,
+      "passed": true,
+      "failures": {},
+      "checks": [
+        {
+          "name": "surface is the Gleba planet with its own surface properties",
+          "passed": true,
+          "detail": {
+            "pressure": 2000,
+            "gravity": 20
+          }
+        },
+        {
+          "name": "every ghost lies where the blueprint puts it",
+          "passed": true,
+          "detail": {}
+        },
+        {
+          "name": "the blueprint asked for modules through item-request proxies (one per biochamber)",
+          "passed": true,
+          "detail": {
+            "proxies": 2
+          }
+        },
+        {
+          "name": "inserter filter as published #9",
+          "passed": true,
+          "detail": {
+            "filters": {}
+          }
+        },
+        {
+          "name": "inserter filter as published #11",
+          "passed": true,
+          "detail": {
+            "filters": {}
+          }
+        },
+        {
+          "name": "inserter filter as published #13",
+          "passed": true,
+          "detail": {
+            "filters": [
+              "yumako-seed",
+              "spoilage"
+            ]
+          }
+        },
+        {
+          "name": "inserter filter as published #15",
+          "passed": true,
+          "detail": {
+            "filters": [
+              "yumako-mash"
+            ]
+          }
+        },
+        {
+          "name": "inserter filter as published #17",
+          "passed": true,
+          "detail": {
+            "filters": {}
+          }
+        },
+        {
+          "name": "inserter filter as published #19",
+          "passed": true,
+          "detail": {
+            "filters": {}
+          }
+        },
+        {
+          "name": "inserter filter as published #21",
+          "passed": true,
+          "detail": {
+            "filters": [
+              "yumako-seed",
+              "spoilage"
+            ]
+          }
+        },
+        {
+          "name": "inserter filter as published #23",
+          "passed": true,
+          "detail": {
+            "filters": [
+              "yumako-mash"
+            ]
+          }
+        },
+        {
+          "name": "display panel visible #26",
+          "passed": true
+        },
+        {
+          "name": "display panel visible #27",
+          "passed": true
+        },
+        {
+          "name": "display panel visible #28",
+          "passed": true
+        },
+        {
+          "name": "display panel visible #29",
+          "passed": true
+        },
+        {
+          "name": "display panel visible #30",
+          "passed": true
+        },
+        {
+          "name": "display panel visible #31",
+          "passed": true
+        },
+        {
+          "name": "display panel visible #32",
+          "passed": true
+        },
+        {
+          "name": "display panel visible #33",
+          "passed": true
+        },
+        {
+          "name": "every entity imported at its exact position, direction and filter",
+          "passed": true,
+          "detail": {
+            "entities": 33
+          }
+        },
+        {
+          "name": "no entity beyond the blueprint",
+          "passed": true,
+          "detail": {
+            "found": 33
+          }
+        },
+        {
+          "name": "recipe preserved #8 yumako-processing",
+          "passed": true
+        },
+        {
+          "name": "recipe enabled by the researched closure alone yumako-processing",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe ingredients match the pin yumako-processing",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe products match the pin (amounts and probabilities) yumako-processing",
+          "passed": true,
+          "detail": {
+            "runtime": [
+              {
+                "independent_probability": 0.02,
+                "shared_probability": {
+                  "min": 0,
+                  "max": 1
+                },
+                "type": "item",
+                "name": "yumako-seed",
+                "amount": 1,
+                "affected_by_quality": true
+              },
+              {
+                "independent_probability": 1,
+                "shared_probability": {
+                  "min": 0,
+                  "max": 1
+                },
+                "type": "item",
+                "name": "yumako-mash",
+                "amount": 2,
+                "affected_by_quality": true
+              }
+            ],
+            "pinned": [
+              {
+                "type": "item",
+                "name": "yumako-seed",
+                "amount": 1,
+                "independent_probability": 0.02,
+                "probability": 0.02
+              },
+              {
+                "type": "item",
+                "name": "yumako-mash",
+                "amount": 2
+              }
+            ]
+          }
+        },
+        {
+          "name": "recipe time matches the pin yumako-processing",
+          "passed": true
+        },
+        {
+          "name": "exactly the requested modules (4 productivity-module-2) and a cold machine #8",
+          "passed": true,
+          "detail": {
+            "contents": [
+              {
+                "name": "productivity-module-2",
+                "quality": "normal",
+                "count": 4
+              }
+            ]
+          }
+        },
+        {
+          "name": "crafting speed matches the pin #8",
+          "passed": true,
+          "detail": {
+            "speed": 1.2
+          }
+        },
+        {
+          "name": "productivity bonus is the base 50% plus the modules (0.74) #8",
+          "passed": true,
+          "detail": {
+            "bonus": 0.74
+          }
+        },
+        {
+          "name": "energy consumption bonus matches the modules #8",
+          "passed": true,
+          "detail": {
+            "bonus": 2.4
+          }
+        },
+        {
+          "name": "the surface lets the machine work (Gleba, pressure 2000)",
+          "passed": true,
+          "detail": {
+            "pressure": 2000
+          }
+        },
+        {
+          "name": "recipe preserved #16 yumako-processing",
+          "passed": true
+        },
+        {
+          "name": "recipe enabled by the researched closure alone yumako-processing",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe ingredients match the pin yumako-processing",
+          "passed": true
+        },
+        {
+          "name": "runtime recipe products match the pin (amounts and probabilities) yumako-processing",
+          "passed": true,
+          "detail": {
+            "runtime": [
+              {
+                "independent_probability": 0.02,
+                "shared_probability": {
+                  "min": 0,
+                  "max": 1
+                },
+                "type": "item",
+                "name": "yumako-seed",
+                "amount": 1,
+                "affected_by_quality": true
+              },
+              {
+                "independent_probability": 1,
+                "shared_probability": {
+                  "min": 0,
+                  "max": 1
+                },
+                "type": "item",
+                "name": "yumako-mash",
+                "amount": 2,
+                "affected_by_quality": true
+              }
+            ],
+            "pinned": [
+              {
+                "type": "item",
+                "name": "yumako-seed",
+                "amount": 1,
+                "independent_probability": 0.02,
+                "probability": 0.02
+              },
+              {
+                "type": "item",
+                "name": "yumako-mash",
+                "amount": 2
+              }
+            ]
+          }
+        },
+        {
+          "name": "recipe time matches the pin yumako-processing",
+          "passed": true
+        },
+        {
+          "name": "exactly the requested modules (4 productivity-module-2) and a cold machine #16",
+          "passed": true,
+          "detail": {
+            "contents": [
+              {
+                "name": "productivity-module-2",
+                "quality": "normal",
+                "count": 4
+              }
+            ]
+          }
+        },
+        {
+          "name": "crafting speed matches the pin #16",
+          "passed": true,
+          "detail": {
+            "speed": 1.2
+          }
+        },
+        {
+          "name": "productivity bonus is the base 50% plus the modules (0.74) #16",
+          "passed": true,
+          "detail": {
+            "bonus": 0.74
+          }
+        },
+        {
+          "name": "energy consumption bonus matches the modules #16",
+          "passed": true,
+          "detail": {
+            "bonus": 2.4
+          }
+        },
+        {
+          "name": "the surface lets the machine work (Gleba, pressure 2000)",
+          "passed": true,
+          "detail": {
+            "pressure": 2000
+          }
+        },
+        {
+          "name": "inserter capacity bonus is zero for this force",
+          "passed": true
+        },
+        {
+          "name": "fruit belt -> YP1 (yumako) #9",
+          "passed": true
+        },
+        {
+          "name": "nutrients belt N1 -> YP1 (fuel) #11",
+          "passed": true
+        },
+        {
+          "name": "YP1 -> seed chest (yumako-seed, spoilage) #13",
+          "passed": true
+        },
+        {
+          "name": "YP1 -> mash belt (yumako-mash only) #15",
+          "passed": true
+        },
+        {
+          "name": "fruit belt -> YP2 (yumako) #17",
+          "passed": true
+        },
+        {
+          "name": "nutrients belt N2 -> YP2 (fuel) #19",
+          "passed": true
+        },
+        {
+          "name": "YP2 -> seed chest (yumako-seed, spoilage) #21",
+          "passed": true
+        },
+        {
+          "name": "YP2 -> mash belt (yumako-mash only) #23",
+          "passed": true
+        },
+        {
+          "name": "entry substation joined to the outside substation",
+          "passed": true
+        },
+        {
+          "name": "the fuel slot takes nutrients but not yumako, yumako-mash or yumako-seed",
+          "passed": true
+        },
+        {
+          "name": "warm-up: no exit ever held anything but its own product",
+          "passed": true,
+          "detail": {
+            "count": 0
+          }
+        },
+        {
+          "name": "at the limit: yumako-mash at least 238.4 per minute",
+          "passed": true,
+          "detail": {
+            "measured": 500.9,
+            "floor": 238.4
+          }
+        },
+        {
+          "name": "at the limit: no exit ever held anything but its own product",
+          "passed": true,
+          "detail": {
+            "count": 0
+          }
+        },
+        {
+          "name": "at the limit: every machine crafted",
+          "passed": true,
+          "detail": {}
+        }
+      ],
+      "gameVersion": "2.1.25",
+      "activeMods": {
+        "base": "2.1.25",
+        "elevated-rails": "2.1.25",
+        "quality": "2.1.25",
+        "recycler": "2.1.25",
+        "space-age": "2.1.25"
+      },
+      "blueprintSha256": "4ad1af17235bd8889edb20d1ffea68f46af6f0a8165a29185428de9c8c26561d",
+      "prototypeSha256": "28f455e40edda84a10cb982e40bc27561b9805e7dfe2ca28a14ec2fa457da947",
+      "configurationSha256": "3a19a31a597295082cecf45cc6e28d18d6e58d85261fcaf8a3d4cb24d600265b",
+      "nativeControlSha256": "5614d0fe46c0ce356452fd098cc3b5a69d7f01d19041edd37a8a496c2349771b",
+      "actualTicks": 72000,
+      "scenario": {
+        "name": "overfed",
+        "description": "fruit and nutrients kept full: the two chambers at their limit"
+      },
+      "protocol": {
+        "seed": 21026,
+        "externalPowerWatts": 10000000,
+        "surface": "gleba (game.planets.gleba.create_surface, ground set to midland-turquoise-bark, all natural entities removed)",
+        "research": "exactly manifest.technologyClosure, nothing else; inserter capacity bonus zero",
+        "modules": "the four productivity module 2 the string requests are inserted into each biochamber by script, the item-request proxies removed (no robots); 10 nutrients hand-inserted into each biochamber before the first fruit (the brief's bootstrap)",
+        "feed": "belt tiles: items put on the first lane of the entrance tile (generous: kept full; otherwise a credit of perMinute/3600 per tick, capped at 8, one item per credit)",
+        "draw": "mash tiles: everything on the exit tile removed every four ticks (all), or not at all (blocked); seed chests: never emptied, their gain is counted once a second"
+      },
+      "phases": [
+        {
+          "name": "warm-up",
+          "minutes": 10,
+          "measuredFromMinute": 0,
+          "measuredMinutes": 10,
+          "feed": {
+            "IN-FRUIT": "generous",
+            "N1": "generous",
+            "N2": "generous"
+          },
+          "draw": {
+            "M-OUT-1": "all",
+            "M-OUT-2": "all"
+          },
+          "fedPerMinute": {
+            "IN-FRUIT": {
+              "phase": 146.9,
+              "measured": 146.9
+            },
+            "N1": {
+              "phase": 50.8,
+              "measured": 50.8
+            },
+            "N2": {
+              "phase": 50.6,
+              "measured": 50.6
+            },
+            "yumako": {
+              "phase": 146.9,
+              "measured": 146.9
+            },
+            "nutrients": {
+              "phase": 101.4,
+              "measured": 101.4
+            }
+          },
+          "drawnPerMinute": {
+            "M-OUT-1": {
+              "phase": 249.8,
+              "measured": 249.8,
+              "total": 2498
+            },
+            "M-OUT-2": {
+              "phase": 248.8,
+              "measured": 248.8,
+              "total": 2488
+            },
+            "SEED-1": {
+              "phase": 2.8,
+              "measured": 2.8,
+              "total": 28
+            },
+            "SEED-2": {
+              "phase": 3.1,
+              "measured": 3.1,
+              "total": 31
+            },
+            "yumako-mash": {
+              "phase": 498.6,
+              "measured": 498.6,
+              "total": 4986
+            },
+            "yumako-seed": {
+              "phase": 5.9,
+              "measured": 5.9,
+              "total": 59
+            }
+          },
+          "consumedPerMinute": {
+            "IN-FRUIT": 143.5,
+            "N1": 101.7,
+            "N2": 101.7
+          },
+          "perMinute": [
+            {
+              "fed": {
+                "IN-FRUIT": 173,
+                "N1": 49,
+                "N2": 47
+              },
+              "drawn": {
+                "M-OUT-1": 242,
+                "M-OUT-2": 232,
+                "SEED-1": 3,
+                "SEED-2": 6
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 144,
+                "N1": 51,
+                "N2": 51
+              },
+              "drawn": {
+                "M-OUT-1": 250,
+                "M-OUT-2": 251,
+                "SEED-1": 3,
+                "SEED-2": 4
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 144,
+                "N1": 51,
+                "N2": 51
+              },
+              "drawn": {
+                "M-OUT-1": 252,
+                "M-OUT-2": 251,
+                "SEED-1": 2,
+                "SEED-2": 6
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 144,
+                "N1": 51,
+                "N2": 51
+              },
+              "drawn": {
+                "M-OUT-1": 250,
+                "M-OUT-2": 250,
+                "SEED-1": 3,
+                "SEED-2": 3
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 144,
+                "N1": 51,
+                "N2": 51
+              },
+              "drawn": {
+                "M-OUT-1": 250,
+                "M-OUT-2": 251,
+                "SEED-1": 2,
+                "SEED-2": 1
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 144,
+                "N1": 51,
+                "N2": 51
+              },
+              "drawn": {
+                "M-OUT-1": 250,
+                "M-OUT-2": 250,
+                "SEED-1": 1,
+                "SEED-2": 4
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 144,
+                "N1": 51,
+                "N2": 51
+              },
+              "drawn": {
+                "M-OUT-1": 252,
+                "M-OUT-2": 251,
+                "SEED-1": 2,
+                "SEED-2": 2
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 144,
+                "N1": 51,
+                "N2": 51
+              },
+              "drawn": {
+                "M-OUT-1": 250,
+                "M-OUT-2": 250,
+                "SEED-1": 2,
+                "SEED-2": 0
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 144,
+                "N1": 51,
+                "N2": 51
+              },
+              "drawn": {
+                "M-OUT-1": 250,
+                "M-OUT-2": 251,
+                "SEED-1": 6,
+                "SEED-2": 2
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 144,
+                "N1": 51,
+                "N2": 51
+              },
+              "drawn": {
+                "M-OUT-1": 252,
+                "M-OUT-2": 251,
+                "SEED-1": 4,
+                "SEED-2": 3
+              }
+            }
+          ],
+          "machines": [
+            {
+              "entity": 8,
+              "role": "YP1",
+              "recipe": "yumako-processing",
+              "products": 1249,
+              "productsPerMinute": 124.9,
+              "productsInLastMinutes": 1249,
+              "statusSamples": {
+                "item_ingredient_shortage": 1,
+                "working": 599
+              },
+              "statusAtEnd": "working",
+              "craftsInLast": {}
+            },
+            {
+              "entity": 16,
+              "role": "YP2",
+              "recipe": "yumako-processing",
+              "products": 1244,
+              "productsPerMinute": 124.4,
+              "productsInLastMinutes": 1244,
+              "statusSamples": {
+                "item_ingredient_shortage": 3,
+                "working": 597
+              },
+              "statusAtEnd": "working",
+              "craftsInLast": {}
+            }
+          ],
+          "foreign": {},
+          "allowedForeignItems": 0,
+          "holdingsAtEnd": {
+            "machine": {
+              "YP1": {
+                "output": {},
+                "fuel": {
+                  "nutrients": 5
+                },
+                "input": {
+                  "yumako": 3
+                },
+                "status": "working",
+                "burning": 123111.11111212187
+              },
+              "YP2": {
+                "output": {},
+                "fuel": {
+                  "nutrients": 4
+                },
+                "input": {
+                  "yumako": 3
+                },
+                "status": "working",
+                "burning": 1976444.4444454513
+              }
+            },
+            "exits": {
+              "M-OUT-1": {},
+              "M-OUT-2": {}
+            },
+            "chests": {
+              "SEED-1": {
+                "yumako-seed": 28
+              },
+              "SEED-2": {
+                "yumako-seed": 31
+              }
+            }
+          },
+          "ageOfMashAtExitSeconds": {
+            "M-OUT-1": {
+              "maxSeconds": 1.8666666666666654,
+              "meanSeconds": 1.3404056578596373,
+              "items": 2498
+            },
+            "M-OUT-2": {
+              "maxSeconds": 2.549999999999999,
+              "meanSeconds": 2.0105037513397694,
+              "items": 2488
+            }
+          }
+        },
+        {
+          "name": "at the limit",
+          "minutes": 10,
+          "measuredFromMinute": 0,
+          "measuredMinutes": 10,
+          "feed": {
+            "IN-FRUIT": "generous",
+            "N1": "generous",
+            "N2": "generous"
+          },
+          "draw": {
+            "M-OUT-1": "all",
+            "M-OUT-2": "all"
+          },
+          "fedPerMinute": {
+            "IN-FRUIT": {
+              "phase": 144,
+              "measured": 144
+            },
+            "N1": {
+              "phase": 51,
+              "measured": 51
+            },
+            "N2": {
+              "phase": 51,
+              "measured": 51
+            },
+            "yumako": {
+              "phase": 144,
+              "measured": 144
+            },
+            "nutrients": {
+              "phase": 102,
+              "measured": 102
+            }
+          },
+          "drawnPerMinute": {
+            "M-OUT-1": {
+              "phase": 250.4,
+              "measured": 250.4,
+              "total": 2504
+            },
+            "M-OUT-2": {
+              "phase": 250.5,
+              "measured": 250.5,
+              "total": 2505
+            },
+            "SEED-1": {
+              "phase": 2.4,
+              "measured": 2.4,
+              "total": 24
+            },
+            "SEED-2": {
+              "phase": 3,
+              "measured": 3,
+              "total": 30
+            },
+            "yumako-mash": {
+              "phase": 500.9,
+              "measured": 500.9,
+              "total": 5009
+            },
+            "yumako-seed": {
+              "phase": 5.4,
+              "measured": 5.4,
+              "total": 54
+            }
+          },
+          "consumedPerMinute": {
+            "IN-FRUIT": 144,
+            "N1": 102,
+            "N2": 102
+          },
+          "perMinute": [
+            {
+              "fed": {
+                "IN-FRUIT": 144,
+                "N1": 51,
+                "N2": 51
+              },
+              "drawn": {
+                "M-OUT-1": 250,
+                "M-OUT-2": 250,
+                "SEED-1": 1,
+                "SEED-2": 1
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 144,
+                "N1": 51,
+                "N2": 51
+              },
+              "drawn": {
+                "M-OUT-1": 250,
+                "M-OUT-2": 251,
+                "SEED-1": 4,
+                "SEED-2": 3
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 144,
+                "N1": 51,
+                "N2": 51
+              },
+              "drawn": {
+                "M-OUT-1": 250,
+                "M-OUT-2": 250,
+                "SEED-1": 2,
+                "SEED-2": 5
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 144,
+                "N1": 51,
+                "N2": 51
+              },
+              "drawn": {
+                "M-OUT-1": 252,
+                "M-OUT-2": 251,
+                "SEED-1": 3,
+                "SEED-2": 1
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 144,
+                "N1": 51,
+                "N2": 51
+              },
+              "drawn": {
+                "M-OUT-1": 250,
+                "M-OUT-2": 250,
+                "SEED-1": 4,
+                "SEED-2": 3
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 144,
+                "N1": 51,
+                "N2": 51
+              },
+              "drawn": {
+                "M-OUT-1": 250,
+                "M-OUT-2": 251,
+                "SEED-1": 2,
+                "SEED-2": 5
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 144,
+                "N1": 51,
+                "N2": 51
+              },
+              "drawn": {
+                "M-OUT-1": 252,
+                "M-OUT-2": 251,
+                "SEED-1": 0,
+                "SEED-2": 5
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 144,
+                "N1": 51,
+                "N2": 51
+              },
+              "drawn": {
+                "M-OUT-1": 250,
+                "M-OUT-2": 250,
+                "SEED-1": 0,
+                "SEED-2": 2
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 144,
+                "N1": 51,
+                "N2": 51
+              },
+              "drawn": {
+                "M-OUT-1": 250,
+                "M-OUT-2": 250,
+                "SEED-1": 3,
+                "SEED-2": 2
+              }
+            },
+            {
+              "fed": {
+                "IN-FRUIT": 144,
+                "N1": 51,
+                "N2": 51
+              },
+              "drawn": {
+                "M-OUT-1": 250,
+                "M-OUT-2": 251,
+                "SEED-1": 5,
+                "SEED-2": 3
+              }
+            }
+          ],
+          "machines": [
+            {
+              "entity": 8,
+              "role": "YP1",
+              "recipe": "yumako-processing",
+              "products": 1253,
+              "productsPerMinute": 125.3,
+              "productsInLastMinutes": 1253,
+              "statusSamples": {
+                "working": 600
+              },
+              "statusAtEnd": "working",
+              "craftsInLast": {}
+            },
+            {
+              "entity": 16,
+              "role": "YP2",
+              "recipe": "yumako-processing",
+              "products": 1253,
+              "productsPerMinute": 125.3,
+              "productsInLastMinutes": 1253,
+              "statusSamples": {
+                "working": 600
+              },
+              "statusAtEnd": "working",
+              "craftsInLast": {}
+            }
+          ],
+          "foreign": {},
+          "allowedForeignItems": 0,
+          "holdingsAtEnd": {
+            "machine": {
+              "YP1": {
+                "output": {},
+                "fuel": {
+                  "nutrients": 5
+                },
+                "input": {
+                  "yumako": 3
+                },
+                "status": "working",
+                "burning": 123111.11111313468
+              },
+              "YP2": {
+                "output": {},
+                "fuel": {
+                  "nutrients": 4
+                },
+                "input": {
+                  "yumako": 3
+                },
+                "status": "working",
+                "burning": 1976444.444446464
+              }
+            },
+            "exits": {
+              "M-OUT-1": {},
+              "M-OUT-2": {}
+            },
+            "chests": {
+              "SEED-1": {
+                "yumako-seed": 52
+              },
+              "SEED-2": {
+                "yumako-seed": 61
+              }
+            }
+          },
+          "ageOfMashAtExitSeconds": {
+            "M-OUT-2": {
+              "maxSeconds": 2.549999999999999,
+              "meanSeconds": 2.026819693945448,
+              "items": 2505
+            },
+            "M-OUT-1": {
+              "maxSeconds": 1.8666666666666654,
+              "meanSeconds": 1.3434238551650854,
+              "items": 2504
+            }
+          }
+        }
+      ],
+      "routeEvidence": [
+        {
+          "label": "fruit belt -> YP1 (yumako)",
+          "inserter": 9,
+          "pickup": {
+            "y": -1.5,
+            "x": -2.5
+          },
+          "drop": {
+            "y": -1.5,
+            "x": -0.30078125
+          }
+        },
+        {
+          "label": "nutrients belt N1 -> YP1 (fuel)",
+          "inserter": 11,
+          "pickup": {
+            "y": -4.5,
+            "x": -0.5
+          },
+          "drop": {
+            "y": -2.30078125,
+            "x": -0.5
+          }
+        },
+        {
+          "label": "YP1 -> seed chest (yumako-seed, spoilage)",
+          "inserter": 13,
+          "pickup": {
+            "y": -2.5,
+            "x": 1.5
+          },
+          "drop": {
+            "y": -4.69921875,
+            "x": 1.5
+          }
+        },
+        {
+          "label": "YP1 -> mash belt (yumako-mash only)",
+          "inserter": 15,
+          "pickup": {
+            "y": -1.5,
+            "x": 1.5
+          },
+          "drop": {
+            "y": -1.5,
+            "x": 3.69921875
+          }
+        },
+        {
+          "label": "fruit belt -> YP2 (yumako)",
+          "inserter": 17,
+          "pickup": {
+            "y": 2.5,
+            "x": -2.5
+          },
+          "drop": {
+            "y": 2.5,
+            "x": -0.30078125
+          }
+        },
+        {
+          "label": "nutrients belt N2 -> YP2 (fuel)",
+          "inserter": 19,
+          "pickup": {
+            "y": 5.5,
+            "x": -0.5
+          },
+          "drop": {
+            "y": 3.30078125,
+            "x": -0.5
+          }
+        },
+        {
+          "label": "YP2 -> seed chest (yumako-seed, spoilage)",
+          "inserter": 21,
+          "pickup": {
+            "y": 3.5,
+            "x": 1.5
+          },
+          "drop": {
+            "y": 5.69921875,
+            "x": 1.5
+          }
+        },
+        {
+          "label": "YP2 -> mash belt (yumako-mash only)",
+          "inserter": 23,
+          "pickup": {
+            "y": 2.5,
+            "x": 1.5
+          },
+          "drop": {
+            "y": 2.5,
+            "x": 3.69921875
+          }
+        }
+      ],
+      "surface": {
+        "name": "gleba",
+        "pressure": 2000,
+        "gravity": 20
+      },
+      "blueprintEntityCount": 33,
+      "mashLifeSeconds": 180,
+      "fixtureEntityCount": 2,
+      "footprint": {
+        "bounds": {
+          "left": 0,
+          "top": 0,
+          "right": 7,
+          "bottom": 11
+        },
+        "width": 7,
+        "height": 11,
+        "area": 77,
+        "includes": "all entities, panels, poles, belt tiles and chests; external supply excluded",
+        "counts": {
+          "biochamber": 2,
+          "bulk-inserter": 2,
+          "display-panel": 8,
+          "fast-inserter": 6,
+          "medium-electric-pole": 2,
+          "passive-provider-chest": 2,
+          "transport-belt": 11
+        },
+        "entities": 33,
+        "anchor": {
+          "x": 165,
+          "y": 54
+        }
+      },
+      "technologyClosure": [
+        "steam-power",
+        "electronics",
+        "automation-science-pack",
+        "steel-processing",
+        "logistic-science-pack",
+        "advanced-material-processing",
+        "automation",
+        "automation-2",
+        "concrete",
+        "engine",
+        "fluid-handling",
+        "oil-gathering",
+        "oil-processing",
+        "flammables",
+        "plastics",
+        "advanced-circuit",
+        "sulfur-processing",
+        "chemical-science-pack",
+        "advanced-oil-processing",
+        "rocket-fuel",
+        "processing-unit",
+        "lubricant",
+        "electric-engine",
+        "battery",
+        "robotics",
+        "logistic-robotics",
+        "low-density-structure",
+        "advanced-material-processing-2",
+        "rocket-silo",
+        "space-platform",
+        "space-science-pack",
+        "space-platform-thruster",
+        "landfill",
+        "planet-discovery-gleba",
+        "agriculture",
+        "yumako",
+        "jellynut",
+        "biochamber",
+        "fast-inserter",
+        "construction-robotics",
+        "logistics",
+        "logistics-2",
+        "bulk-inserter",
+        "electric-energy-distribution-1",
+        "circuit-network",
+        "modules",
+        "productivity-module",
+        "productivity-module-2"
+      ],
+      "wallSeconds": 11.725
+    }
+  },
+  "measured": {
+    "outputsPerMinute": {
+      "yumako-mash": 238.3,
+      "yumako-seed": 2.6,
+      "M-OUT-1": 119.3,
+      "M-OUT-2": 119,
+      "SEED-1": 1.2,
+      "SEED-2": 1.3
+    },
+    "inputsPerMinute": {
+      "yumako": 68.5,
+      "nutrients": 48.6,
+      "IN-FRUIT": 68.5,
+      "N1": 24.3,
+      "N2": 24.3
+    },
+    "steady": {
+      "outputsPerMinute": {
+        "yumako-mash": 238.3,
+        "yumako-seed": 2.6,
+        "M-OUT-1": 119.3,
+        "M-OUT-2": 119,
+        "SEED-1": 1.2,
+        "SEED-2": 1.3
+      },
+      "inputsPerMinute": {
+        "yumako": 68.5,
+        "nutrients": 48.6,
+        "IN-FRUIT": 68.5,
+        "N1": 24.3,
+        "N2": 24.3
+      },
+      "chamberCraftsPerMinute": {
+        "YP1": 59.7,
+        "YP2": 59.5
+      },
+      "machineStatusPercent": {
+        "YP1": {
+          "working": 48,
+          "no_fuel": 52
+        },
+        "YP2": {
+          "item_ingredient_shortage": 52.2,
+          "working": 47.8
+        }
+      },
+      "minutes": 30,
+      "worstMashAgeAtMashTilesSeconds": 3.2,
+      "meanMashAgeAtMashTilesSeconds": {
+        "M-OUT-2": 1.2,
+        "M-OUT-1": 2.1
+      },
+      "seedChestsAtEnd": {
+        "SEED-1": 48,
+        "SEED-2": 55
+      }
+    },
+    "atTheLimit": {
+      "outputsPerMinute": {
+        "yumako-mash": 500.9,
+        "yumako-seed": 5.4,
+        "M-OUT-1": 250.4,
+        "M-OUT-2": 250.5,
+        "SEED-1": 2.4,
+        "SEED-2": 3
+      },
+      "inputsPerMinute": {
+        "yumako": 144,
+        "nutrients": 102,
+        "IN-FRUIT": 144,
+        "N1": 51,
+        "N2": 51
+      },
+      "chamberCraftsPerMinute": {
+        "YP1": 125.3,
+        "YP2": 125.3
+      },
+      "machineStatusPercent": {
+        "YP1": {
+          "working": 100
+        },
+        "YP2": {
+          "working": 100
+        }
+      },
+      "minutes": 10,
+      "mashPerChamberPerMinute": {
+        "M-OUT-1": 250.4,
+        "M-OUT-2": 250.5
+      },
+      "mashPerChamberPerSecond": {
+        "M-OUT-1": 4.2,
+        "M-OUT-2": 4.2
+      }
+    },
+    "mashBlocked2min": {
+      "minutes": 2,
+      "craftsInLastMinute": [
+        [
+          "YP1",
+          0
+        ],
+        [
+          "YP2",
+          0
+        ]
+      ],
+      "holdingsAtEnd": {
+        "machine": {
+          "YP1": {
+            "output": {
+              "yumako-mash": 16
+            },
+            "fuel": {
+              "nutrients": 5
+            },
+            "input": {},
+            "status": "full_output",
+            "burning": 779777.7777777798
+          },
+          "YP2": {
+            "output": {
+              "yumako-mash": 6
+            },
+            "fuel": {
+              "nutrients": 5
+            },
+            "input": {},
+            "status": "full_output",
+            "burning": 950000.0000017635
+          }
+        },
+        "exits": {
+          "M-OUT-1": {
+            "yumako-mash": 3
+          },
+          "M-OUT-2": {
+            "yumako-mash": 3
+          }
+        },
+        "chests": {
+          "SEED-1": {
+            "yumako-seed": 49
+          },
+          "SEED-2": {
+            "yumako-seed": 55
+          }
+        }
+      },
+      "spoilageItemsOnMashTiles": 0
+    },
+    "fuelCut": {
+      "N1CutMashPerMinute": 238.4,
+      "chamberCraftsPerMinute": {
+        "YP1": 0.2,
+        "YP2": 118.9
+      },
+      "craftsInLast10Min": {
+        "YP1": 0,
+        "YP2": 1191
+      },
+      "fruitTakenPerMinute": 68.5,
+      "nutrientsTakenPerMinute": {
+        "N1": 0,
+        "N2": 48.6
+      },
+      "restoredMashPerMinute": 238.4,
+      "restoredChamberCraftsPerMinute": {
+        "YP1": 59.4,
+        "YP2": 60.1
+      }
+    },
+    "longBlock": {
+      "minutes": 10,
+      "spoilageItemsFoundOutsideSteady": 102,
+      "seedChestSpoilageAtEnd": {
+        "SEED-1": 55,
+        "SEED-2": 47
+      },
+      "seedChestSeedsAtEnd": {
+        "SEED-1": 11,
+        "SEED-2": 16
+      },
+      "spoilageOnMashTilesAfterRelease": 8,
+      "holdingsAtEnd": {
+        "machine": {
+          "YP1": {
+            "output": {
+              "yumako-mash": 18
+            },
+            "fuel": {
+              "nutrients": 5
+            },
+            "input": {},
+            "status": "full_output",
+            "burning": 1269111.1111111345
+          },
+          "YP2": {
+            "output": {
+              "yumako-mash": 14
+            },
+            "fuel": {
+              "nutrients": 5
+            },
+            "input": {},
+            "status": "full_output",
+            "burning": 1130444.4444448892
+          }
+        },
+        "exits": {
+          "M-OUT-1": {
+            "spoilage": 3
+          },
+          "M-OUT-2": {
+            "spoilage": 3
+          }
+        },
+        "chests": {
+          "SEED-1": {
+            "yumako-seed": 11,
+            "spoilage": 55
+          },
+          "SEED-2": {
+            "yumako-seed": 16,
+            "spoilage": 47
+          }
+        }
+      }
+    },
+    "recoverySeconds": {
+      "mash tiles released (2 min block)": 60,
+      "N1 restored": null,
+      "mash tiles released (10 min block)": 60
+    }
+  }
+}

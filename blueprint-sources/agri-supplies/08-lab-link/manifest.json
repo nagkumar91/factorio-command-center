@@ -1,0 +1,397 @@
+{
+  "schema": 1,
+  "id": "08-lab-link",
+  "revision": 1,
+  "candidateSha256": "6383d69e8497088dad5923aa0b1019d26352c4ab025fac3be764f187e26e7abb",
+  "requiredGameVersion": "2.1.25",
+  "prototypeSha256": "e94d95ea037ac22fa849e74031224fd32ad1461c5f0992dd614bb0177f0c43b4",
+  "intendedUse": "agricultural science packs from the pack line's passive provider chest to the labs by existing logistic robots: the requester chests at the labs and their requests",
+  "products": [],
+  "targets": {
+    "agricultural-science-pack": 60
+  },
+  "equipment": {
+    "chests": "requester-chest",
+    "robots": "existing logistic-robot, 10 of them",
+    "roboports": "existing, none added",
+    "labs": "existing, none added",
+    "modules": 0,
+    "quality": "normal"
+  },
+  "footprint": {
+    "bounds": {
+      "left": 0,
+      "top": 0,
+      "right": 8,
+      "bottom": 8
+    },
+    "width": 8,
+    "height": 8,
+    "area": 64,
+    "includes": "the three requester chests only; the 8 x 8 box spans the lab group, everything else in it is the user's",
+    "counts": {
+      "requester-chest": 3
+    },
+    "entities": 3
+  },
+  "inputPorts": [
+    {
+      "id": "IN-1",
+      "item": "agricultural-science-pack",
+      "kind": "logistic network",
+      "side": "none",
+      "entity": null,
+      "from": "passive provider chest of the pack line (brief 7)",
+      "world": {
+        "x": 196.5,
+        "y": 86.5
+      },
+      "perMinute": 60
+    }
+  ],
+  "outputPorts": [
+    {
+      "id": "OUT-1",
+      "item": "agricultural-science-pack",
+      "kind": "requester-chest",
+      "side": "any",
+      "entity": 1,
+      "chest": "N",
+      "group": "north lab group",
+      "tile": {
+        "x": 7,
+        "y": 0
+      },
+      "world": {
+        "x": 81.5,
+        "y": 181.5
+      },
+      "request": 40,
+      "perMinute": 20,
+      "existing": false
+    },
+    {
+      "id": "OUT-2",
+      "item": "agricultural-science-pack",
+      "kind": "requester-chest",
+      "side": "any",
+      "entity": 2,
+      "chest": "W",
+      "group": "west lab group",
+      "tile": {
+        "x": 0,
+        "y": 7
+      },
+      "world": {
+        "x": 74.5,
+        "y": 188.5
+      },
+      "request": 40,
+      "perMinute": 20,
+      "existing": false
+    },
+    {
+      "id": "OUT-3",
+      "item": "agricultural-science-pack",
+      "kind": "requester-chest",
+      "side": "any",
+      "entity": 3,
+      "chest": "E",
+      "group": "centre lab pair (existing requester)",
+      "tile": {
+        "x": 7,
+        "y": 7
+      },
+      "world": {
+        "x": 81.5,
+        "y": 188.5
+      },
+      "request": 40,
+      "perMinute": 20,
+      "existing": true
+    }
+  ],
+  "requests": [
+    {
+      "entity": 1,
+      "chest": "N",
+      "item": "agricultural-science-pack",
+      "amount": 40,
+      "world": {
+        "x": 81.5,
+        "y": 181.5
+      }
+    },
+    {
+      "entity": 2,
+      "chest": "W",
+      "item": "agricultural-science-pack",
+      "amount": 40,
+      "world": {
+        "x": 74.5,
+        "y": 188.5
+      }
+    },
+    {
+      "entity": 3,
+      "chest": "E",
+      "item": "agricultural-science-pack",
+      "amount": 40,
+      "world": {
+        "x": 81.5,
+        "y": 188.5
+      }
+    }
+  ],
+  "anchor": {
+    "chest": "E",
+    "world": {
+      "x": 81.5,
+      "y": 188.5
+    }
+  },
+  "provider": {
+    "x": 196.5,
+    "y": 86.5
+  },
+  "roboports": [
+    {
+      "x": 173,
+      "y": 68
+    },
+    {
+      "x": 173,
+      "y": 36
+    },
+    {
+      "x": 205,
+      "y": 10
+    },
+    {
+      "x": 176,
+      "y": -24
+    },
+    {
+      "x": 126,
+      "y": -24
+    },
+    {
+      "x": 92,
+      "y": -3
+    },
+    {
+      "x": 56,
+      "y": -3
+    },
+    {
+      "x": 7,
+      "y": 47
+    },
+    {
+      "x": 7,
+      "y": 97
+    },
+    {
+      "x": 57,
+      "y": 146
+    },
+    {
+      "x": 95,
+      "y": 189
+    },
+    {
+      "x": 127,
+      "y": 189
+    },
+    {
+      "x": 159,
+      "y": 189
+    },
+    {
+      "x": 189,
+      "y": 155
+    },
+    {
+      "x": 176,
+      "y": 126
+    },
+    {
+      "x": 190,
+      "y": 189
+    },
+    {
+      "x": 63,
+      "y": 189
+    },
+    {
+      "x": 106,
+      "y": 140
+    }
+  ],
+  "machines": [],
+  "routes": [],
+  "technologyClosure": [
+    "steam-power",
+    "electronics",
+    "automation-science-pack",
+    "steel-processing",
+    "logistic-science-pack",
+    "advanced-material-processing",
+    "automation",
+    "automation-2",
+    "concrete",
+    "engine",
+    "fluid-handling",
+    "oil-gathering",
+    "oil-processing",
+    "flammables",
+    "plastics",
+    "advanced-circuit",
+    "sulfur-processing",
+    "chemical-science-pack",
+    "advanced-oil-processing",
+    "rocket-fuel",
+    "processing-unit",
+    "lubricant",
+    "electric-engine",
+    "battery",
+    "robotics",
+    "logistic-robotics",
+    "low-density-structure",
+    "advanced-material-processing-2",
+    "rocket-silo",
+    "space-platform",
+    "space-science-pack",
+    "logistic-system",
+    "construction-robotics",
+    "worker-robots-speed-1",
+    "worker-robots-speed-2",
+    "utility-science-pack",
+    "worker-robots-speed-3",
+    "worker-robots-speed-4",
+    "modules",
+    "productivity-module",
+    "logistics",
+    "logistics-2",
+    "railway",
+    "production-science-pack",
+    "worker-robots-speed-5",
+    "worker-robots-speed-6",
+    "worker-robots-storage-1",
+    "worker-robots-storage-2",
+    "worker-robots-storage-3"
+  ],
+  "requirements": [
+    {
+      "recipe": "requester-chest",
+      "technology": "logistic-system"
+    },
+    {
+      "recipe": "passive-provider-chest",
+      "technology": "construction-robotics"
+    },
+    {
+      "recipe": "roboport",
+      "technology": "construction-robotics"
+    },
+    {
+      "recipe": "logistic-robot",
+      "technology": "logistic-robotics"
+    }
+  ],
+  "sizing": {
+    "target": 60,
+    "speedBonus": 3.05,
+    "storageBonus": 3,
+    "tilesPerSecond": 12.15,
+    "payload": 4,
+    "distance": 153.7172729396407,
+    "roundTripTiles": 307.4345458792814,
+    "tripSeconds": 29.303254804879128,
+    "tripsPerMinuteEach": 2.047554116412001,
+    "packsPerMinuteEach": 8.190216465648003,
+    "tripsNeededPerMinute": 15,
+    "botsMinimum": 8,
+    "botsPlanned": 10,
+    "inFlightAtTarget": 7.325813701219782,
+    "capacityPlanned": 81.90216465648004,
+    "roundTripEnergyJ": 1625082.4938110444,
+    "batteryJ": 1500000,
+    "outOfEnergySpeedShare": 0.2,
+    "requestPerChest": 40,
+    "requestTotal": 120
+  },
+  "status": {
+    "static": "static-audit.json",
+    "native": "native-report.json; qualified only when that report passed for candidateSha256"
+  },
+  "measured": {
+    "steady": {
+      "botsUsed": 10,
+      "deliveredPerMinute": 60,
+      "outputsPerMinute": {
+        "agricultural-science-pack": 60
+      },
+      "inputsPerMinute": {
+        "agricultural-science-pack": 60
+      },
+      "providerDrift": 0,
+      "providerLevels": {
+        "atStart": 12,
+        "atMeasureStart": 12,
+        "atEnd": 12
+      },
+      "chestMinuteMinimum": 0,
+      "robotsInFlightMean": 4.3,
+      "minutes": 30
+    },
+    "battery": {
+      "minEnergyJ": 156310.85609475974,
+      "minLoadedEnergyJ": 156310.85609475974,
+      "batteryJ": 1500000,
+      "zeroEnergySamples": 0,
+      "chargingSamplesWithCargo": 7650,
+      "chargingSamplesMidRoute": 7650,
+      "chargingSamplesEmpty": 2730
+    },
+    "fiveBots": {
+      "botsUsed": 5,
+      "deliveredPerMinute": 36,
+      "perBot": 7.2,
+      "botsForTarget": 9,
+      "robotsInFlightMean": 2.6
+    },
+    "labsBlocked": {
+      "blockedDelivered": 0,
+      "providerGrowth": 496,
+      "conservation": {
+        "fed": 1200,
+        "provider": 508,
+        "chests": 120,
+        "inRobots": 0,
+        "taken": 572
+      },
+      "releasedDeliveredPerMinute": 72.4,
+      "recoverySeconds": 60,
+      "conservationAfter": {
+        "fed": 2100,
+        "provider": 308,
+        "chests": 0,
+        "inRobots": 24,
+        "taken": 1768
+      }
+    },
+    "roboportOff": {
+      "removed": [
+        176,
+        126
+      ],
+      "beforePerMinute": 60,
+      "afterPerMinute": 60,
+      "recoverySeconds": 60,
+      "minEnergyBeforeJ": 156310.85609475974,
+      "minEnergyAfterJ": 53072.49342426754,
+      "networksAfter": 1
+    }
+  }
+}

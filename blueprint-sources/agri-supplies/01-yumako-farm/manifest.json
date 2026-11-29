@@ -1,0 +1,527 @@
+{
+  "schema": 1,
+  "family": "agri-supplies",
+  "id": "01-yumako-farm",
+  "revision": 1,
+  "candidateSha256": "4d6fc9a73b7e62ed0d9075076b18bcbd6517e54c3ce61bfcdf846df665a831d3",
+  "requiredGameVersion": "2.1.25",
+  "surface": "nauvis (the save runs EverythingOnNauvis: surface conditions are stripped; the tower still needs pressure 1000 to 2000 and nauvis has 1000)",
+  "prototypeSha256": "c9251ed0953d717e66ea39438325485b034c1be6da2c7601574caeee43be40fa",
+  "intendedUse": "yumako fruit for yumako processing (brief 2) in the closed-loop agricultural science line, 68.5 a minute at 60 packs a minute; the existing tower T1 keeps harvesting and replanting",
+  "products": [
+    "yumako"
+  ],
+  "target": {
+    "yumako": 68.5,
+    "allowedMax": 100,
+    "processingLimit": 72,
+    "packsPerMinute": 60,
+    "fruitPerPack": 1.14,
+    "chamberProductivity": 1.74,
+    "seedsRequestedByChest": 30
+  },
+  "growth": {
+    "fruitPerHarvest": 50,
+    "growSeconds": 300,
+    "fruitPerTreePerMinute": 10,
+    "seedChancePerFruit": 0.02,
+    "seedChanceWithChamber": 0.0348,
+    "harvestsPerMinuteAtTarget": 1.37,
+    "seedsNeededPerMinute": 1.37,
+    "treesStandingAtTarget": 6.8,
+    "seedsReturnedPerMinute": 2.4,
+    "seedsReturnedPerMinuteExact": 2.3838000000000004,
+    "mashPerFruitInChamber": 3.48,
+    "towerRadiusCells": 3,
+    "towerInputSlots": 3,
+    "seedStockCapacity": 30
+  },
+  "soil": {
+    "tile": "natural-yumako-soil",
+    "square": {
+      "x0": 120,
+      "y0": 15,
+      "x1": 164,
+      "y1": 59
+    },
+    "rule": "the blueprint plants nothing and places no tiles; it builds on the listed soil tiles only (tower, two output inserters, seed chest, seed inserter)"
+  },
+  "technologyClosure": [
+    "steam-power",
+    "electronics",
+    "automation-science-pack",
+    "steel-processing",
+    "logistic-science-pack",
+    "advanced-material-processing",
+    "automation",
+    "automation-2",
+    "concrete",
+    "engine",
+    "fluid-handling",
+    "oil-gathering",
+    "oil-processing",
+    "flammables",
+    "plastics",
+    "advanced-circuit",
+    "sulfur-processing",
+    "chemical-science-pack",
+    "advanced-oil-processing",
+    "rocket-fuel",
+    "processing-unit",
+    "lubricant",
+    "electric-engine",
+    "battery",
+    "robotics",
+    "logistic-robotics",
+    "low-density-structure",
+    "advanced-material-processing-2",
+    "rocket-silo",
+    "space-platform",
+    "space-science-pack",
+    "space-platform-thruster",
+    "landfill",
+    "planet-discovery-gleba",
+    "agriculture",
+    "fast-inserter",
+    "logistics",
+    "logistics-2",
+    "bulk-inserter",
+    "logistic-system",
+    "construction-robotics",
+    "electric-energy-distribution-1",
+    "electric-energy-distribution-2"
+  ],
+  "technologyRequirements": [
+    {
+      "recipe": "agricultural-tower",
+      "selected": "agriculture"
+    },
+    {
+      "recipe": "bulk-inserter",
+      "selected": "bulk-inserter"
+    },
+    {
+      "recipe": "inserter",
+      "selected": "electronics"
+    },
+    {
+      "recipe": "requester-chest",
+      "selected": "logistic-system"
+    },
+    {
+      "recipe": "passive-provider-chest",
+      "selected": "construction-robotics"
+    },
+    {
+      "recipe": "substation",
+      "selected": "electric-energy-distribution-2"
+    }
+  ],
+  "footprint": {
+    "bounds": {
+      "left": 161,
+      "top": 50,
+      "right": 167,
+      "bottom": 58
+    },
+    "width": 6,
+    "height": 8,
+    "area": 48,
+    "entities": 8,
+    "counts": {
+      "agricultural-tower": 1,
+      "bulk-inserter": 2,
+      "requester-chest": 1,
+      "inserter": 2,
+      "passive-provider-chest": 1,
+      "substation": 1
+    },
+    "soilTilesBuiltOn": [
+      "161,55",
+      "161,56",
+      "161,57",
+      "162,53",
+      "162,54",
+      "162,55",
+      "162,56",
+      "162,57",
+      "163,53",
+      "163,54",
+      "163,55",
+      "163,56",
+      "163,57",
+      "164,55",
+      "164,57"
+    ],
+    "soilTilesBuiltOnCount": 15,
+    "portTilesOutsideEntities": [
+      "165,55",
+      "165,57"
+    ]
+  },
+  "equipment": {
+    "agricultural-tower": 1,
+    "bulk-inserter": 2,
+    "inserter": 2,
+    "requester-chest": 1,
+    "passive-provider-chest": 1,
+    "substation": 1,
+    "modules": 0,
+    "beacons": 0,
+    "quality": "normal",
+    "robots": "the logistic network fills the requester chest (existing network id 2)"
+  },
+  "inputPorts": [
+    {
+      "id": "SEED-IN",
+      "item": "yumako-seed",
+      "kind": "requester-chest",
+      "entity": 4,
+      "entityName": "requester-chest",
+      "position": {
+        "x": 162.5,
+        "y": 53.5
+      },
+      "tile": {
+        "x": 162,
+        "y": 53
+      },
+      "side": "north",
+      "perMinute": 1.37,
+      "requested": 30,
+      "returnedByProcessingPerMinute": 2.4,
+      "inserter": 5
+    }
+  ],
+  "outputPorts": [
+    {
+      "id": "F-OUT-1",
+      "item": "yumako",
+      "kind": "belt tile (the belt is brief 2)",
+      "entity": 2,
+      "entityName": "bulk-inserter",
+      "position": {
+        "x": 165.5,
+        "y": 55.5
+      },
+      "tile": {
+        "x": 165,
+        "y": 55
+      },
+      "side": "east",
+      "flows": "south",
+      "perMinute": 68.5,
+      "maxPerMinute": 100,
+      "sharedBetweenPorts": true
+    },
+    {
+      "id": "F-OUT-2",
+      "item": "yumako",
+      "kind": "belt tile (the belt is brief 2)",
+      "entity": 3,
+      "entityName": "bulk-inserter",
+      "position": {
+        "x": 165.5,
+        "y": 57.5
+      },
+      "tile": {
+        "x": 165,
+        "y": 57
+      },
+      "side": "east",
+      "flows": "south",
+      "perMinute": 68.5,
+      "maxPerMinute": 100,
+      "sharedBetweenPorts": true
+    }
+  ],
+  "spoilagePort": {
+    "id": "SPOIL-OUT",
+    "item": "spoilage",
+    "kind": "passive-provider-chest",
+    "entity": 7,
+    "entityName": "passive-provider-chest",
+    "position": {
+      "x": 163.5,
+      "y": 53.5
+    },
+    "tile": {
+      "x": 163,
+      "y": 53
+    },
+    "side": "north",
+    "inserter": 6,
+    "why": "fruit left in the tower output over 60 minutes becomes spoilage (seen natively); it leaves here, not on the fruit belt"
+  },
+  "notRequired": [
+    {
+      "item": "nutrients",
+      "perMinute": 0
+    },
+    {
+      "item": "water",
+      "perMinute": 0
+    }
+  ],
+  "power": {
+    "entity": 8,
+    "position": {
+      "x": 166,
+      "y": 51
+    },
+    "tile": {
+      "x": 165,
+      "y": 50
+    },
+    "substations": [
+      8
+    ]
+  },
+  "ports": {
+    "fruitOut": [
+      {
+        "id": "F-OUT-1",
+        "inserter": 2,
+        "belt": {
+          "x": 165.5,
+          "y": 55.5
+        },
+        "tile": {
+          "x": 165,
+          "y": 55
+        },
+        "side": "east",
+        "flows": "south"
+      },
+      {
+        "id": "F-OUT-2",
+        "inserter": 3,
+        "belt": {
+          "x": 165.5,
+          "y": 57.5
+        },
+        "tile": {
+          "x": 165,
+          "y": 57
+        },
+        "side": "east",
+        "flows": "south"
+      }
+    ],
+    "seedIn": {
+      "id": "SEED-IN",
+      "entity": 4,
+      "position": {
+        "x": 162.5,
+        "y": 53.5
+      },
+      "tile": {
+        "x": 162,
+        "y": 53
+      },
+      "side": "north",
+      "inserter": 5
+    },
+    "spoilageOut": {
+      "id": "SPOIL-OUT",
+      "entity": 7,
+      "position": {
+        "x": 163.5,
+        "y": 53.5
+      },
+      "tile": {
+        "x": 163,
+        "y": 53
+      },
+      "side": "north",
+      "inserter": 6
+    },
+    "power": {
+      "id": "POWER",
+      "entity": 8,
+      "position": {
+        "x": 166,
+        "y": 51
+      },
+      "tile": {
+        "x": 165,
+        "y": 50
+      }
+    }
+  },
+  "measured": {
+    "capacity": {
+      "fruitPerMinute": 131.25,
+      "harvestsPerMinute": 2.625,
+      "maxTreesStanding": 14,
+      "treesAtEnd": 14,
+      "seedsReturnedPerMinute": 4.567500000000351,
+      "window": [
+        14,
+        30
+      ]
+    },
+    "target": {
+      "demandPerMinute": 68.5,
+      "deliveredPerMinute": 68.5,
+      "starvedFraction": 0,
+      "harvestsPerMinute": 1.37,
+      "seedsReturnedPerMinute": 2.3837999999993116,
+      "seedsPlantedPerMinuteNeeded": 1.37,
+      "minSeedStock": 59,
+      "seedStockAtStart": 60,
+      "seedStockAtEnd": 60,
+      "minTrees": 13,
+      "maxTrees": 14,
+      "minMatureTrees": 7,
+      "window": [
+        36,
+        66
+      ]
+    },
+    "blocked": {
+      "deliveredWhileBlocked": 0,
+      "towerOutputAtEnd": 90,
+      "fruitOnBeltAtEnd": 39,
+      "treesBefore": 14,
+      "treesAtEnd": 14,
+      "window": [
+        66,
+        76
+      ]
+    },
+    "recovery": {
+      "perMinute": [
+        68,
+        68,
+        69,
+        68,
+        69,
+        68,
+        69,
+        68,
+        69,
+        68
+      ],
+      "firstMinuteAtDemand": 1,
+      "window": [
+        76,
+        86
+      ]
+    },
+    "seedcut": {
+      "deliveredPerMinute": 68.4,
+      "treesMax": 14,
+      "treesMin": 1,
+      "treesAtStart": 14,
+      "treesAtEnd": 1,
+      "fruitHarvested": 700,
+      "treesHarvestedEquivalent": 14,
+      "seedsInStockMax": 60,
+      "seedStockAtEnd": 0,
+      "window": [
+        86,
+        96
+      ]
+    },
+    "reseed": {
+      "treesAtEnd": 14,
+      "deliveredPerMinuteLastFour": 68.5,
+      "minutesBelowFloor": 4,
+      "seedStockAtEnd": 60,
+      "window": [
+        96,
+        110
+      ]
+    },
+    "poweroff": {
+      "deliveredWhileOff": 40,
+      "treesBefore": 14,
+      "treesAtEnd": 14,
+      "window": [
+        110,
+        112
+      ]
+    },
+    "poweron": {
+      "perMinute": [
+        67,
+        69,
+        68,
+        69,
+        68,
+        69,
+        68,
+        69,
+        68,
+        69,
+        68,
+        69
+      ],
+      "firstMinuteAtDemand": 1,
+      "deliveredPerMinuteAfterSettle": 68.5,
+      "treesAtEnd": 14,
+      "window": [
+        112,
+        124
+      ]
+    },
+    "power": {
+      "capacityKW": {
+        "tower": 16.536457929611206,
+        "inserters": 32.85241485236883,
+        "total": 49.38887278198004
+      },
+      "targetKW": {
+        "tower": 8.670370158691407,
+        "inserters": 18.476559391929836,
+        "total": 27.146929550621245
+      },
+      "blockedKW": {
+        "tower": 0,
+        "inserters": 2.7999999046325685,
+        "total": 2.7999999046325685
+      }
+    },
+    "spoilage": {
+      "strayOnBeltAtSeedCutStart": 0,
+      "strayOnBeltAtPowerEnd": 2,
+      "strayOnBeltBeforeLongBlock": 2,
+      "strayOnBeltTotal": 43,
+      "inChestAtEnd": 50,
+      "inTowerAtEnd": 0,
+      "firstMinuteInChest": 171,
+      "towerOutputAtEndOfLongBlock": 100,
+      "towerSpoilageAtEndOfLongBlock": 0,
+      "chestAtEndOfLongBlock": 50
+    },
+    "longblock": {
+      "minutes": 66,
+      "deliveredWhileBlocked": 0,
+      "treesBefore": 14,
+      "treesAtEnd": 14,
+      "releasePerMinute": [
+        68,
+        68,
+        69,
+        68,
+        69,
+        68,
+        69,
+        68,
+        69,
+        68
+      ],
+      "firstMinuteAtDemand": 1,
+      "treesAtReleaseEnd": 14,
+      "window": [
+        124,
+        190
+      ],
+      "releaseWindow": [
+        190,
+        200
+      ]
+    }
+  }
+}

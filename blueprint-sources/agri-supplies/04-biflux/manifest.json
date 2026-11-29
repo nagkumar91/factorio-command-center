@@ -1,0 +1,774 @@
+{
+  "schema": 1,
+  "id": "04-biflux",
+  "revision": 1,
+  "candidateSha256": "e10ca59e5716b082169c2353ec8b85bdbabfca8967610b1746e77fbc445fce8b",
+  "requiredGameVersion": "2.1.25",
+  "prototypeSha256": "f9363627f233f522875f4aed7b7ac4fbc641ca3b1f427b1130be1aa45d0a6262",
+  "intendedUse": "bioflux from yumako mash and jelly: BF1 for the nutrient chamber, BF2 for the pack line",
+  "products": [
+    "bioflux"
+  ],
+  "targets": {
+    "bioflux-nutrient-chamber": 76.1,
+    "bioflux-pack-line": 34.5
+  },
+  "inputFigures": {
+    "yumako-mash": 238,
+    "jelly": 191
+  },
+  "equipment": {
+    "machines": [
+      "biochamber"
+    ],
+    "modules": "4 x productivity-module-2 per biochamber",
+    "inserter": "bulk-inserter and fast-inserter",
+    "transport": "fast-transport-belt",
+    "power": "substation",
+    "beacons": 0,
+    "quality": "normal"
+  },
+  "worldOrigin": {
+    "x": 171,
+    "y": 55
+  },
+  "footprint": {
+    "bounds": {
+      "left": 0,
+      "top": 0,
+      "right": 10,
+      "bottom": 11
+    },
+    "width": 10,
+    "height": 11,
+    "area": 110,
+    "includes": "all entities, panels, substation, belts and spoilage chests; the nutrient chamber and every belt beyond a port excluded",
+    "counts": {
+      "biochamber": 2,
+      "bulk-inserter": 10,
+      "display-panel": 8,
+      "fast-inserter": 7,
+      "fast-transport-belt": 21,
+      "steel-chest": 4,
+      "substation": 1
+    },
+    "entities": 53
+  },
+  "inputPorts": [
+    {
+      "id": "IN-1",
+      "item": "yumako-mash",
+      "kind": "belt",
+      "side": "west",
+      "entity": 3,
+      "tile": {
+        "x": 0,
+        "y": 2
+      },
+      "worldTile": {
+        "x": 171.5,
+        "y": 57.5
+      },
+      "flow": "east",
+      "panel": 46,
+      "label": "IN: yumako-mash 119.2/min",
+      "perMinute": 119.2,
+      "maxPerMinute": 180,
+      "note": "mash belt 1 (from brief 2, tile (171.5, 57.5))"
+    },
+    {
+      "id": "IN-2",
+      "item": "yumako-mash",
+      "kind": "belt",
+      "side": "west",
+      "entity": 6,
+      "tile": {
+        "x": 0,
+        "y": 6
+      },
+      "worldTile": {
+        "x": 171.5,
+        "y": 61.5
+      },
+      "flow": "east",
+      "panel": 47,
+      "label": "IN: yumako-mash 119.2/min",
+      "perMinute": 119.2,
+      "maxPerMinute": 180,
+      "note": "mash belt 2 (from brief 2, tile (171.5, 61.5))"
+    },
+    {
+      "id": "IN-3",
+      "item": "jelly",
+      "kind": "belt",
+      "side": "east",
+      "entity": 22,
+      "tile": {
+        "x": 9,
+        "y": 2
+      },
+      "worldTile": {
+        "x": 180.5,
+        "y": 57.5
+      },
+      "flow": "south",
+      "panel": 48,
+      "label": "IN: jelly 190.7/min",
+      "perMinute": 190.7,
+      "maxPerMinute": 288,
+      "note": "jelly belt (from brief 3, tile (180.5, 57.5), enters from the east and turns south)"
+    },
+    {
+      "id": "IN-4",
+      "item": "nutrients",
+      "kind": "inserter",
+      "side": "north",
+      "entity": 41,
+      "tile": {
+        "x": 7,
+        "y": 0
+      },
+      "worldTile": {
+        "x": 178.5,
+        "y": 55.5
+      },
+      "panel": 49,
+      "label": "IN: nutrients 46.5/min",
+      "perMinute": 46.5,
+      "maxPerMinute": 51,
+      "note": "N4: BF1 fuel, taken by inserter (178.5, 55.5) straight out of the nutrient chamber tile (178.5, 54.5)"
+    },
+    {
+      "id": "IN-5",
+      "item": "nutrients",
+      "kind": "belt",
+      "side": "east",
+      "entity": 42,
+      "tile": {
+        "x": 8,
+        "y": 9
+      },
+      "worldTile": {
+        "x": 179.5,
+        "y": 64.5
+      },
+      "flow": "west",
+      "panel": 50,
+      "label": "IN: nutrients 21.1/min",
+      "perMinute": 21.1,
+      "maxPerMinute": 51,
+      "note": "N5: BF2 fuel belt (entered from the east at (179.5, 64.5), ends at (178.5, 64.5))"
+    }
+  ],
+  "outputPorts": [
+    {
+      "id": "OUT-1",
+      "item": "bioflux",
+      "kind": "inserters",
+      "side": "north",
+      "entity": 33,
+      "entities": [
+        33,
+        34
+      ],
+      "tile": {
+        "x": 5,
+        "y": 0
+      },
+      "worldTile": {
+        "x": 176.5,
+        "y": 55.5
+      },
+      "panel": 51,
+      "label": "OUT: bioflux 76.1/min",
+      "perMinute": 76.1,
+      "maxPerMinute": 83.5,
+      "note": "BF1 to the nutrient chamber: bulk inserters (176.5, 55.5) and (177.5, 55.5) drop on tiles (176.5, 54.5), (177.5, 54.5) of the chamber"
+    },
+    {
+      "id": "OUT-2",
+      "item": "bioflux",
+      "kind": "belt",
+      "side": "south",
+      "entity": 35,
+      "tile": {
+        "x": 6,
+        "y": 9
+      },
+      "worldTile": {
+        "x": 177.5,
+        "y": 64.5
+      },
+      "flow": "south",
+      "panel": 52,
+      "label": "OUT: bioflux 34.5/min",
+      "perMinute": 34.5,
+      "maxPerMinute": 83.5,
+      "note": "B-OUT: first tile of the bioflux belt to the pack line, flows south"
+    }
+  ],
+  "power": {
+    "entry": 45,
+    "panel": 53,
+    "label": "POWER: connect substation",
+    "externalPole": {
+      "x": -3,
+      "y": 8
+    },
+    "poles": [
+      45
+    ]
+  },
+  "machines": [
+    {
+      "entity": 1,
+      "name": "biochamber",
+      "recipe": "bioflux",
+      "role": "BF1: bioflux for the nutrient chamber",
+      "tile": {
+        "x": 5,
+        "y": 1
+      },
+      "worldCentre": {
+        "x": 177.5,
+        "y": 57.5
+      },
+      "direction": 0,
+      "modules": "4 x productivity-module-2"
+    },
+    {
+      "entity": 2,
+      "name": "biochamber",
+      "recipe": "bioflux",
+      "role": "BF2: bioflux for the pack line",
+      "tile": {
+        "x": 5,
+        "y": 5
+      },
+      "worldCentre": {
+        "x": 177.5,
+        "y": 61.5
+      },
+      "direction": 0,
+      "modules": "4 x productivity-module-2"
+    }
+  ],
+  "roles": {
+    "1": "BF1: bioflux for the nutrient chamber",
+    "2": "BF2: bioflux for the pack line"
+  },
+  "routes": [
+    {
+      "inserter": 16,
+      "label": "mash belt -> BF1 (yumako-mash)",
+      "pickupTile": {
+        "x": 3,
+        "y": 2
+      },
+      "dropTile": {
+        "x": 5,
+        "y": 2
+      }
+    },
+    {
+      "inserter": 17,
+      "label": "mash belt -> BF1 (yumako-mash)",
+      "pickupTile": {
+        "x": 3,
+        "y": 3
+      },
+      "dropTile": {
+        "x": 5,
+        "y": 3
+      }
+    },
+    {
+      "inserter": 18,
+      "label": "mash belt -> BF2 (yumako-mash)",
+      "pickupTile": {
+        "x": 3,
+        "y": 5
+      },
+      "dropTile": {
+        "x": 5,
+        "y": 5
+      }
+    },
+    {
+      "inserter": 19,
+      "label": "mash belt -> BF2 (yumako-mash)",
+      "pickupTile": {
+        "x": 3,
+        "y": 6
+      },
+      "dropTile": {
+        "x": 5,
+        "y": 6
+      }
+    },
+    {
+      "inserter": 20,
+      "label": "mash belt end -> spoilage chest (spoilage only)",
+      "pickupTile": {
+        "x": 3,
+        "y": 6
+      },
+      "dropTile": {
+        "x": 3,
+        "y": 8
+      },
+      "filters": [
+        "spoilage"
+      ]
+    },
+    {
+      "inserter": 27,
+      "label": "jelly belt -> BF1 (jelly)",
+      "pickupTile": {
+        "x": 9,
+        "y": 2
+      },
+      "dropTile": {
+        "x": 7,
+        "y": 2
+      }
+    },
+    {
+      "inserter": 28,
+      "label": "jelly belt -> BF1 (jelly)",
+      "pickupTile": {
+        "x": 9,
+        "y": 3
+      },
+      "dropTile": {
+        "x": 7,
+        "y": 3
+      }
+    },
+    {
+      "inserter": 29,
+      "label": "jelly belt -> BF2 (jelly)",
+      "pickupTile": {
+        "x": 9,
+        "y": 5
+      },
+      "dropTile": {
+        "x": 7,
+        "y": 5
+      }
+    },
+    {
+      "inserter": 30,
+      "label": "jelly belt -> BF2 (jelly)",
+      "pickupTile": {
+        "x": 9,
+        "y": 6
+      },
+      "dropTile": {
+        "x": 7,
+        "y": 6
+      }
+    },
+    {
+      "inserter": 31,
+      "label": "jelly belt end -> spoilage chest (spoilage only)",
+      "pickupTile": {
+        "x": 9,
+        "y": 6
+      },
+      "dropTile": {
+        "x": 9,
+        "y": 8
+      },
+      "filters": [
+        "spoilage"
+      ]
+    },
+    {
+      "inserter": 33,
+      "label": "BF1 -> nutrient chamber (bioflux)",
+      "pickupTile": {
+        "x": 5,
+        "y": 1
+      },
+      "dropTile": {
+        "x": 5,
+        "y": -1
+      },
+      "filters": [
+        "bioflux"
+      ]
+    },
+    {
+      "inserter": 34,
+      "label": "BF1 -> nutrient chamber (bioflux)",
+      "pickupTile": {
+        "x": 6,
+        "y": 1
+      },
+      "dropTile": {
+        "x": 6,
+        "y": -1
+      },
+      "filters": [
+        "bioflux"
+      ]
+    },
+    {
+      "inserter": 36,
+      "label": "BF2 -> bioflux belt B-OUT (bioflux)",
+      "pickupTile": {
+        "x": 6,
+        "y": 7
+      },
+      "dropTile": {
+        "x": 6,
+        "y": 9
+      },
+      "filters": [
+        "bioflux"
+      ]
+    },
+    {
+      "inserter": 37,
+      "label": "BF1 -> spoilage chest (spoilage only)",
+      "pickupTile": {
+        "x": 5,
+        "y": 1
+      },
+      "dropTile": {
+        "x": 3,
+        "y": 1
+      },
+      "filters": [
+        "spoilage"
+      ]
+    },
+    {
+      "inserter": 39,
+      "label": "BF2 -> spoilage chest (spoilage only)",
+      "pickupTile": {
+        "x": 5,
+        "y": 7
+      },
+      "dropTile": {
+        "x": 5,
+        "y": 9
+      },
+      "filters": [
+        "spoilage"
+      ]
+    },
+    {
+      "inserter": 41,
+      "label": "nutrient chamber -> BF1 (fuel)",
+      "pickupTile": {
+        "x": 7,
+        "y": -1
+      },
+      "dropTile": {
+        "x": 7,
+        "y": 1
+      }
+    },
+    {
+      "inserter": 44,
+      "label": "N5 belt -> BF2 (fuel)",
+      "pickupTile": {
+        "x": 7,
+        "y": 9
+      },
+      "dropTile": {
+        "x": 7,
+        "y": 7
+      }
+    }
+  ],
+  "technologyClosure": [
+    "steam-power",
+    "electronics",
+    "automation-science-pack",
+    "steel-processing",
+    "logistic-science-pack",
+    "advanced-material-processing",
+    "automation",
+    "automation-2",
+    "concrete",
+    "engine",
+    "fluid-handling",
+    "oil-gathering",
+    "oil-processing",
+    "flammables",
+    "plastics",
+    "advanced-circuit",
+    "sulfur-processing",
+    "chemical-science-pack",
+    "advanced-oil-processing",
+    "rocket-fuel",
+    "processing-unit",
+    "lubricant",
+    "electric-engine",
+    "battery",
+    "robotics",
+    "logistic-robotics",
+    "low-density-structure",
+    "advanced-material-processing-2",
+    "rocket-silo",
+    "space-platform",
+    "space-science-pack",
+    "space-platform-thruster",
+    "landfill",
+    "planet-discovery-gleba",
+    "agriculture",
+    "yumako",
+    "jellynut",
+    "biochamber",
+    "bioflux",
+    "logistics",
+    "logistics-2",
+    "fast-inserter",
+    "bulk-inserter",
+    "electric-energy-distribution-1",
+    "electric-energy-distribution-2",
+    "circuit-network",
+    "modules",
+    "productivity-module",
+    "productivity-module-2"
+  ],
+  "requirements": [
+    {
+      "recipe": "bioflux",
+      "technology": "bioflux"
+    },
+    {
+      "recipe": "biochamber",
+      "technology": "biochamber"
+    },
+    {
+      "recipe": "fast-transport-belt",
+      "technology": "logistics-2"
+    },
+    {
+      "recipe": "bulk-inserter",
+      "technology": "bulk-inserter"
+    },
+    {
+      "recipe": "fast-inserter",
+      "technology": "fast-inserter"
+    },
+    {
+      "recipe": "steel-chest",
+      "technology": "steel-processing"
+    },
+    {
+      "recipe": "substation",
+      "technology": "electric-energy-distribution-2"
+    },
+    {
+      "recipe": "display-panel",
+      "technology": "circuit-network"
+    },
+    {
+      "recipe": "productivity-module-2",
+      "technology": "productivity-module-2"
+    }
+  ],
+  "sizing": {
+    "targets": {
+      "bioflux-nutrient-chamber": 76.1,
+      "bioflux-pack-line": 34.5
+    },
+    "speed": 1.2,
+    "productivity": 0.74,
+    "power": 1700000,
+    "recipeTime": 6,
+    "secondsPerCraft": 5,
+    "categories": [
+      "organic"
+    ],
+    "machineCategories": [
+      "organic"
+    ],
+    "ingredientsPerCraft": {
+      "yumako-mash": 15,
+      "jelly": 12
+    },
+    "bioPerCraft": 6.96,
+    "nutrientsPerCraft": 4.25,
+    "craftsPerMinuteEach": 12,
+    "bioPerMinuteEach": 83.52,
+    "machinesNeeded": 2,
+    "duty": {
+      "BF1": 0.9111590038314176,
+      "BF2": 0.4130747126436782
+    },
+    "craftsPerMinute": {
+      "BF1": 10.933908045977011,
+      "BF2": 4.956896551724138,
+      "total": 15.890804597701148
+    },
+    "perMinute": {
+      "bioflux": 110.6,
+      "yumako-mash": 238.3620689655172,
+      "jelly": 190.68965517241378,
+      "nutrientsBF1": 46.4691091954023,
+      "nutrientsBF2": 21.066810344827587,
+      "mashBF1": 164.00862068965517,
+      "mashBF2": 74.35344827586206,
+      "jellyBF1": 131.20689655172413,
+      "jellyBF2": 59.48275862068965
+    },
+    "maxPerMinuteEach": {
+      "yumako-mash": 180,
+      "jelly": 144,
+      "bioflux": 83.52,
+      "nutrients": 51
+    },
+    "life": {
+      "yumako-mash": 180,
+      "jelly": 240,
+      "bioflux": 7200
+    }
+  },
+  "status": {
+    "static": "static-audit.json",
+    "native": "native-report.json; qualified only when that report passed for candidateSha256"
+  },
+  "measured": {
+    "outputsPerMinute": {
+      "bioflux": 110.6,
+      "bioflux to the nutrient chamber": 76.1,
+      "bioflux on B-OUT": 34.5
+    },
+    "inputsPerMinute": {
+      "yumako-mash": 238.4,
+      "jelly": 190.7,
+      "nutrients": 67.6
+    },
+    "steady": {
+      "outputs": {
+        "bioflux to the nutrient chamber (OUT-1)": 76.1,
+        "bioflux on B-OUT (OUT-2)": 34.5,
+        "total": 110.6
+      },
+      "inputs": {
+        "IN-1 yumako-mash": 119.2,
+        "IN-2 yumako-mash": 119.2,
+        "IN-3 jelly": 190.7,
+        "IN-4 nutrients": 46.5,
+        "IN-5 nutrients": 21.1
+      },
+      "consumed": {
+        "IN-1 yumako-mash": 238,
+        "IN-2 yumako-mash": 238,
+        "IN-3 jelly": 190.4,
+        "IN-4 nutrients": 67.6,
+        "IN-5 nutrients": 67.6
+      },
+      "craftsPerMinute": {
+        "BF1": 10.9,
+        "BF2": 5
+      },
+      "machineStatusPercent": {
+        "BF1": {
+          "working": 92.5,
+          "no_fuel": 7.5
+        },
+        "BF2": {
+          "working": 41.3,
+          "item_ingredient_shortage": 58.7
+        }
+      },
+      "maxAgeSeconds": {
+        "yumako-mash": 2.516666666666667,
+        "jelly": 0.8666666666666689
+      },
+      "minutes": 30
+    },
+    "nutrientChamberTakesAll": {
+      "outputs": {
+        "bioflux to the nutrient chamber (OUT-1)": 83.3,
+        "bioflux on B-OUT (OUT-2)": 27.8,
+        "total": 111.2
+      },
+      "craftsPerMinute": {
+        "BF1": 12,
+        "BF2": 3.9
+      }
+    },
+    "atTheLimit": {
+      "outputs": {
+        "bioflux to the nutrient chamber (OUT-1)": 83.7,
+        "bioflux on B-OUT (OUT-2)": 83.3,
+        "total": 167
+      },
+      "inputs": {
+        "IN-1 yumako-mash": 371,
+        "IN-2 yumako-mash": 0,
+        "IN-3 jelly": 293.8,
+        "IN-4 nutrients": 51,
+        "IN-5 nutrients": 51
+      },
+      "consumed": {
+        "IN-1 yumako-mash": 360,
+        "IN-2 yumako-mash": 360,
+        "IN-3 jelly": 288,
+        "IN-4 nutrients": 102,
+        "IN-5 nutrients": 102
+      },
+      "craftsPerMinute": {
+        "BF1": 12,
+        "BF2": 12
+      },
+      "machineStatusPercent": {
+        "BF1": {
+          "working": 100
+        },
+        "BF2": {
+          "working": 100
+        }
+      },
+      "minutes": 12
+    },
+    "jellyStarved": {
+      "stoppedMinutes": 2,
+      "mashAgeAtEndSeconds": 179.91666666666666,
+      "spoilageSecondsOnFeedBelts": 108,
+      "machineInputsAtEndOfStarve": {
+        "BF1": {
+          "yumako-mash": 30
+        },
+        "BF2": {
+          "yumako-mash": 30
+        }
+      },
+      "spoilageInChestsAfterStarve": 153,
+      "recoverySeconds": 83,
+      "spoilageInChestsAfterRecovery": 230
+    },
+    "bf2Blocked": {
+      "bioflux to the nutrient chamber": 76,
+      "bioflux on B-OUT": 0,
+      "craftsPerMinute": {
+        "BF1": 10.9,
+        "BF2": 0.2
+      },
+      "recoverySeconds": 60
+    },
+    "bootstrap": {
+      "bioflux": 24,
+      "handFedNutrientsEach": 10,
+      "recoverySeconds": 60
+    }
+  },
+  "outputsPerMinute": {
+    "bioflux": 110.6,
+    "bioflux to the nutrient chamber": 76.1,
+    "bioflux on B-OUT": 34.5
+  },
+  "inputsPerMinute": {
+    "yumako-mash": 238.4,
+    "jelly": 190.7,
+    "nutrients": 67.6
+  }
+}

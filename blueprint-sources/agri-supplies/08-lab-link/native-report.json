@@ -1,0 +1,4146 @@
+{
+  "schema": 1,
+  "passed": true,
+  "failures": {
+    "steady": {},
+    "five bots": {},
+    "labs blocked": {},
+    "roboport off": {}
+  },
+  "blueprintSha256": "6383d69e8497088dad5923aa0b1019d26352c4ab025fac3be764f187e26e7abb",
+  "prototypeSha256": "e94d95ea037ac22fa849e74031224fd32ad1461c5f0992dd614bb0177f0c43b4",
+  "gameVersion": "2.1.25",
+  "activeMods": {
+    "base": "2.1.25",
+    "elevated-rails": "2.1.25",
+    "quality": "2.1.25",
+    "recycler": "2.1.25",
+    "space-age": "2.1.25"
+  },
+  "nativeControlSha256": "9f1769f678472ab4f3c4a2825008eff17cec87e478ae67bfe4b3cc8bcada4193",
+  "runnerSha256": "9fb7374d1683f9f6f2da25a36623b68acbfc0a6f21ebd304a5991dc1c2300e33",
+  "scenarioSha256": "74b0692940409425081b947dfe208f1289f1e4b0a38dab4536d84f350883a974",
+  "nativeCommand": "node scripts/agri-supplies/08-lab-link/native.mjs ",
+  "protocol": {
+    "seed": 21030,
+    "delta": {
+      "x": -106,
+      "y": -85
+    },
+    "roboportPowerWatts": 5000000,
+    "surface": "a flat concrete surface (game.create_surface, 320 x 320, all natural entities removed); the real roboports of the save near the line at their real positions shifted by a whole-tile delta, each with a substation and an electric energy interface (5 MW); the existing requester chest and the pack line's passive provider chest at their real positions; no other chest, lab or robot",
+    "research": "exactly manifest.technologyClosure (robots, logistic network, worker-robots-speed-1..6, worker-robots-storage-1..3), nothing else",
+    "robots": "the scenario's number of logistic robots in the roboport at (173,68), the block end; no other robot exists",
+    "feed": "packs inserted into the provider chest at the scenario's per-minute figure (a credit per tick)",
+    "sink": "packs removed from the three requester chests every four ticks at the scenario's per-minute figure shared equally (all: everything there is; none: nothing); delivered means taken by the sink"
+  },
+  "technologyClosure": [
+    "steam-power",
+    "electronics",
+    "automation-science-pack",
+    "steel-processing",
+    "logistic-science-pack",
+    "advanced-material-processing",
+    "automation",
+    "automation-2",
+    "concrete",
+    "engine",
+    "fluid-handling",
+    "oil-gathering",
+    "oil-processing",
+    "flammables",
+    "plastics",
+    "advanced-circuit",
+    "sulfur-processing",
+    "chemical-science-pack",
+    "advanced-oil-processing",
+    "rocket-fuel",
+    "processing-unit",
+    "lubricant",
+    "electric-engine",
+    "battery",
+    "robotics",
+    "logistic-robotics",
+    "low-density-structure",
+    "advanced-material-processing-2",
+    "rocket-silo",
+    "space-platform",
+    "space-science-pack",
+    "logistic-system",
+    "construction-robotics",
+    "worker-robots-speed-1",
+    "worker-robots-speed-2",
+    "utility-science-pack",
+    "worker-robots-speed-3",
+    "worker-robots-speed-4",
+    "modules",
+    "productivity-module",
+    "logistics",
+    "logistics-2",
+    "railway",
+    "production-science-pack",
+    "worker-robots-speed-5",
+    "worker-robots-speed-6",
+    "worker-robots-storage-1",
+    "worker-robots-storage-2",
+    "worker-robots-storage-3"
+  ],
+  "footprint": {
+    "bounds": {
+      "left": 0,
+      "top": 0,
+      "right": 8,
+      "bottom": 8
+    },
+    "width": 8,
+    "height": 8,
+    "area": 64,
+    "includes": "the three requester chests only; the 8 x 8 box spans the lab group, everything else in it is the user's",
+    "counts": {
+      "requester-chest": 3
+    },
+    "entities": 3
+  },
+  "wallSecondsTotal": 26.6,
+  "runs": {
+    "steady": {
+      "schema": 1,
+      "passed": true,
+      "failures": {},
+      "checks": [
+        {
+          "name": "research gives the planned bots: speed bonus and payload",
+          "passed": true,
+          "detail": {
+            "speed": 3.05,
+            "storage": 3
+          }
+        },
+        {
+          "name": "the existing requester chest starts with no request",
+          "passed": true,
+          "detail": {}
+        },
+        {
+          "name": "the blueprint produced ghosts for the new chests (the existing chest takes its settings in place)",
+          "passed": true,
+          "detail": {
+            "ghosts": 2
+          }
+        },
+        {
+          "name": "chest N stands at its world tile",
+          "passed": true,
+          "detail": {
+            "x": 81.5,
+            "y": 181.5
+          }
+        },
+        {
+          "name": "chest N requests exactly 40 agricultural science packs as published",
+          "passed": true,
+          "detail": [
+            {
+              "name": "agricultural-science-pack",
+              "quality": "normal",
+              "comparator": "=",
+              "count": 40
+            }
+          ]
+        },
+        {
+          "name": "chest N is in the logistic network",
+          "passed": true
+        },
+        {
+          "name": "chest W stands at its world tile",
+          "passed": true,
+          "detail": {
+            "x": 74.5,
+            "y": 188.5
+          }
+        },
+        {
+          "name": "chest W requests exactly 40 agricultural science packs as published",
+          "passed": true,
+          "detail": [
+            {
+              "name": "agricultural-science-pack",
+              "quality": "normal",
+              "comparator": "=",
+              "count": 40
+            }
+          ]
+        },
+        {
+          "name": "chest W is in the logistic network",
+          "passed": true
+        },
+        {
+          "name": "chest E stands at its world tile",
+          "passed": true,
+          "detail": {
+            "x": 81.5,
+            "y": 188.5
+          }
+        },
+        {
+          "name": "chest E requests exactly 40 agricultural science packs as published",
+          "passed": true,
+          "detail": [
+            {
+              "name": "agricultural-science-pack",
+              "quality": "normal",
+              "comparator": "=",
+              "count": 40
+            }
+          ]
+        },
+        {
+          "name": "chest E is in the logistic network",
+          "passed": true
+        },
+        {
+          "name": "exactly three requester chests stand (the pasted blueprint added none beyond its own)",
+          "passed": true,
+          "detail": {
+            "count": 3
+          }
+        },
+        {
+          "name": "the passive provider is in the logistic network",
+          "passed": true
+        },
+        {
+          "name": "all roboports are one logistic network",
+          "passed": true,
+          "detail": {
+            "count": 1,
+            "ids": [
+              2
+            ],
+            "maxCells": 18,
+            "roboports": [
+              {
+                "x": 173,
+                "y": 68,
+                "network": 2
+              },
+              {
+                "x": 173,
+                "y": 36,
+                "network": 2
+              },
+              {
+                "x": 205,
+                "y": 10,
+                "network": 2
+              },
+              {
+                "x": 176,
+                "y": -24,
+                "network": 2
+              },
+              {
+                "x": 126,
+                "y": -24,
+                "network": 2
+              },
+              {
+                "x": 92,
+                "y": -3,
+                "network": 2
+              },
+              {
+                "x": 56,
+                "y": -3,
+                "network": 2
+              },
+              {
+                "x": 7,
+                "y": 47,
+                "network": 2
+              },
+              {
+                "x": 7,
+                "y": 97,
+                "network": 2
+              },
+              {
+                "x": 57,
+                "y": 146,
+                "network": 2
+              },
+              {
+                "x": 95,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 127,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 159,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 189,
+                "y": 155,
+                "network": 2
+              },
+              {
+                "x": 176,
+                "y": 126,
+                "network": 2
+              },
+              {
+                "x": 190,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 63,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 106,
+                "y": 140,
+                "network": 2
+              }
+            ]
+          }
+        },
+        {
+          "name": "warm-up: no pack lost (fed = provider + chests + robot cargo + taken by the labs)",
+          "passed": true,
+          "detail": {
+            "fedTotal": 600,
+            "provider": 12,
+            "chests": 0,
+            "inRobots": 16,
+            "taken": 572,
+            "sum": 600
+          }
+        },
+        {
+          "name": "warm-up: no robot ever at zero energy",
+          "passed": true,
+          "detail": {
+            "minEnergyJ": 156310.85609475974,
+            "minLoadedEnergyJ": 156310.85609475974,
+            "zeroEnergySamples": 0,
+            "chargingSamplesWithCargo": 2288,
+            "chargingSamplesMidRoute": 2288,
+            "chargingSamplesEmpty": 925,
+            "batteryJ": 1500000
+          }
+        },
+        {
+          "name": "steady: delivered at least 58 packs a minute",
+          "passed": true,
+          "detail": {
+            "measured": 60
+          }
+        },
+        {
+          "name": "steady: provider chest level flat (within 40 packs over the window)",
+          "passed": true,
+          "detail": {
+            "drift": 0,
+            "levels": {
+              "atStart": 12,
+              "atMeasureStart": 12,
+              "atEnd": 12
+            }
+          }
+        },
+        {
+          "name": "steady: no pack lost (fed = provider + chests + robot cargo + taken by the labs)",
+          "passed": true,
+          "detail": {
+            "fedTotal": 2400,
+            "provider": 12,
+            "chests": 0,
+            "inRobots": 16,
+            "taken": 2372,
+            "sum": 2400
+          }
+        },
+        {
+          "name": "steady: no robot ever at zero energy",
+          "passed": true,
+          "detail": {
+            "minEnergyJ": 156310.85609475974,
+            "minLoadedEnergyJ": 156310.85609475974,
+            "zeroEnergySamples": 0,
+            "chargingSamplesWithCargo": 7650,
+            "chargingSamplesMidRoute": 7650,
+            "chargingSamplesEmpty": 2730,
+            "batteryJ": 1500000
+          }
+        },
+        {
+          "name": "steady: 1 logistic network(s) at the end",
+          "passed": true,
+          "detail": {
+            "count": 1,
+            "ids": [
+              2
+            ],
+            "maxCells": 18,
+            "roboports": [
+              {
+                "x": 173,
+                "y": 68,
+                "network": 2
+              },
+              {
+                "x": 173,
+                "y": 36,
+                "network": 2
+              },
+              {
+                "x": 205,
+                "y": 10,
+                "network": 2
+              },
+              {
+                "x": 176,
+                "y": -24,
+                "network": 2
+              },
+              {
+                "x": 126,
+                "y": -24,
+                "network": 2
+              },
+              {
+                "x": 92,
+                "y": -3,
+                "network": 2
+              },
+              {
+                "x": 56,
+                "y": -3,
+                "network": 2
+              },
+              {
+                "x": 7,
+                "y": 47,
+                "network": 2
+              },
+              {
+                "x": 7,
+                "y": 97,
+                "network": 2
+              },
+              {
+                "x": 57,
+                "y": 146,
+                "network": 2
+              },
+              {
+                "x": 95,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 127,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 159,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 189,
+                "y": 155,
+                "network": 2
+              },
+              {
+                "x": 176,
+                "y": 126,
+                "network": 2
+              },
+              {
+                "x": 190,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 63,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 106,
+                "y": 140,
+                "network": 2
+              }
+            ]
+          }
+        }
+      ],
+      "gameVersion": "2.1.25",
+      "activeMods": {
+        "base": "2.1.25",
+        "elevated-rails": "2.1.25",
+        "quality": "2.1.25",
+        "recycler": "2.1.25",
+        "space-age": "2.1.25"
+      },
+      "blueprintSha256": "6383d69e8497088dad5923aa0b1019d26352c4ab025fac3be764f187e26e7abb",
+      "prototypeSha256": "e94d95ea037ac22fa849e74031224fd32ad1461c5f0992dd614bb0177f0c43b4",
+      "configurationSha256": "ce07b60b9939e2b14c71471508458e9cb0d92d130fc5664fed74c1d119580226",
+      "nativeControlSha256": "9f1769f678472ab4f3c4a2825008eff17cec87e478ae67bfe4b3cc8bcada4193",
+      "actualTicks": 144000,
+      "scenario": {
+        "name": "steady",
+        "description": "10 robots; the pack line feeds 60 a minute and the labs take 60 a minute: warm-up, then 30 measured minutes",
+        "bots": 10
+      },
+      "protocol": {
+        "seed": 21030,
+        "delta": {
+          "x": -106,
+          "y": -85
+        },
+        "roboportPowerWatts": 5000000,
+        "surface": "a flat concrete surface (game.create_surface, 320 x 320, all natural entities removed); the real roboports of the save near the line at their real positions shifted by a whole-tile delta, each with a substation and an electric energy interface (5 MW); the existing requester chest and the pack line's passive provider chest at their real positions; no other chest, lab or robot",
+        "research": "exactly manifest.technologyClosure (robots, logistic network, worker-robots-speed-1..6, worker-robots-storage-1..3), nothing else",
+        "robots": "the scenario's number of logistic robots in the roboport at (173,68), the block end; no other robot exists",
+        "feed": "packs inserted into the provider chest at the scenario's per-minute figure (a credit per tick)",
+        "sink": "packs removed from the three requester chests every four ticks at the scenario's per-minute figure shared equally (all: everything there is; none: nothing); delivered means taken by the sink"
+      },
+      "phases": [
+        {
+          "name": "warm-up",
+          "minutes": 10,
+          "measuredFromMinute": 0,
+          "measuredMinutes": 10,
+          "feed": 60,
+          "sink": 60,
+          "bots": 10,
+          "deliveredPerMinute": {
+            "phase": 57.2,
+            "measured": 57.2,
+            "total": 572
+          },
+          "perMinute": [
+            40,
+            48,
+            64,
+            56,
+            64,
+            60,
+            60,
+            60,
+            60,
+            60
+          ],
+          "fedPerMinute": 60,
+          "providerLevels": {
+            "atStart": 0,
+            "atMeasureStart": 0,
+            "atEnd": 12
+          },
+          "providerDrift": 12,
+          "chestLevelsAtEnd": {
+            "N": 0,
+            "W": 0,
+            "E": 0
+          },
+          "conservation": {
+            "fedTotal": 600,
+            "provider": 12,
+            "chests": 0,
+            "inRobots": 16,
+            "taken": 572,
+            "sum": 600
+          },
+          "battery": {
+            "minEnergyJ": 156310.85609475974,
+            "minLoadedEnergyJ": 156310.85609475974,
+            "zeroEnergySamples": 0,
+            "chargingSamplesWithCargo": 2288,
+            "chargingSamplesMidRoute": 2288,
+            "chargingSamplesEmpty": 925,
+            "batteryJ": 1500000
+          },
+          "robotsInFlightMean": 4.103611111111111,
+          "robotsSeen": 10,
+          "events": {},
+          "network": {
+            "count": 1,
+            "ids": [
+              2
+            ],
+            "maxCells": 18,
+            "roboports": [
+              {
+                "x": 173,
+                "y": 68,
+                "network": 2
+              },
+              {
+                "x": 173,
+                "y": 36,
+                "network": 2
+              },
+              {
+                "x": 205,
+                "y": 10,
+                "network": 2
+              },
+              {
+                "x": 176,
+                "y": -24,
+                "network": 2
+              },
+              {
+                "x": 126,
+                "y": -24,
+                "network": 2
+              },
+              {
+                "x": 92,
+                "y": -3,
+                "network": 2
+              },
+              {
+                "x": 56,
+                "y": -3,
+                "network": 2
+              },
+              {
+                "x": 7,
+                "y": 47,
+                "network": 2
+              },
+              {
+                "x": 7,
+                "y": 97,
+                "network": 2
+              },
+              {
+                "x": 57,
+                "y": 146,
+                "network": 2
+              },
+              {
+                "x": 95,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 127,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 159,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 189,
+                "y": 155,
+                "network": 2
+              },
+              {
+                "x": 176,
+                "y": 126,
+                "network": 2
+              },
+              {
+                "x": 190,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 63,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 106,
+                "y": 140,
+                "network": 2
+              }
+            ]
+          },
+          "chestMinuteMinimum": 0
+        },
+        {
+          "name": "steady",
+          "minutes": 30,
+          "measuredFromMinute": 0,
+          "measuredMinutes": 30,
+          "feed": 60,
+          "sink": 60,
+          "bots": 10,
+          "deliveredPerMinute": {
+            "phase": 60,
+            "measured": 60,
+            "total": 1800
+          },
+          "perMinute": [
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60
+          ],
+          "fedPerMinute": 60,
+          "providerLevels": {
+            "atStart": 12,
+            "atMeasureStart": 12,
+            "atEnd": 12
+          },
+          "providerDrift": 0,
+          "chestLevelsAtEnd": {
+            "N": 0,
+            "W": 0,
+            "E": 0
+          },
+          "conservation": {
+            "fedTotal": 2400,
+            "provider": 12,
+            "chests": 0,
+            "inRobots": 16,
+            "taken": 2372,
+            "sum": 2400
+          },
+          "battery": {
+            "minEnergyJ": 156310.85609475974,
+            "minLoadedEnergyJ": 156310.85609475974,
+            "zeroEnergySamples": 0,
+            "chargingSamplesWithCargo": 7650,
+            "chargingSamplesMidRoute": 7650,
+            "chargingSamplesEmpty": 2730,
+            "batteryJ": 1500000
+          },
+          "robotsInFlightMean": 4.336111111111111,
+          "robotsSeen": 10,
+          "events": {},
+          "network": {
+            "count": 1,
+            "ids": [
+              2
+            ],
+            "maxCells": 18,
+            "roboports": [
+              {
+                "x": 173,
+                "y": 68,
+                "network": 2
+              },
+              {
+                "x": 173,
+                "y": 36,
+                "network": 2
+              },
+              {
+                "x": 205,
+                "y": 10,
+                "network": 2
+              },
+              {
+                "x": 176,
+                "y": -24,
+                "network": 2
+              },
+              {
+                "x": 126,
+                "y": -24,
+                "network": 2
+              },
+              {
+                "x": 92,
+                "y": -3,
+                "network": 2
+              },
+              {
+                "x": 56,
+                "y": -3,
+                "network": 2
+              },
+              {
+                "x": 7,
+                "y": 47,
+                "network": 2
+              },
+              {
+                "x": 7,
+                "y": 97,
+                "network": 2
+              },
+              {
+                "x": 57,
+                "y": 146,
+                "network": 2
+              },
+              {
+                "x": 95,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 127,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 159,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 189,
+                "y": 155,
+                "network": 2
+              },
+              {
+                "x": 176,
+                "y": 126,
+                "network": 2
+              },
+              {
+                "x": 190,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 63,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 106,
+                "y": 140,
+                "network": 2
+              }
+            ]
+          },
+          "chestMinuteMinimum": 0
+        }
+      ],
+      "network": {
+        "count": 1,
+        "ids": [
+          2
+        ],
+        "maxCells": 18,
+        "roboports": [
+          {
+            "x": 173,
+            "y": 68,
+            "network": 2
+          },
+          {
+            "x": 173,
+            "y": 36,
+            "network": 2
+          },
+          {
+            "x": 205,
+            "y": 10,
+            "network": 2
+          },
+          {
+            "x": 176,
+            "y": -24,
+            "network": 2
+          },
+          {
+            "x": 126,
+            "y": -24,
+            "network": 2
+          },
+          {
+            "x": 92,
+            "y": -3,
+            "network": 2
+          },
+          {
+            "x": 56,
+            "y": -3,
+            "network": 2
+          },
+          {
+            "x": 7,
+            "y": 47,
+            "network": 2
+          },
+          {
+            "x": 7,
+            "y": 97,
+            "network": 2
+          },
+          {
+            "x": 57,
+            "y": 146,
+            "network": 2
+          },
+          {
+            "x": 95,
+            "y": 189,
+            "network": 2
+          },
+          {
+            "x": 127,
+            "y": 189,
+            "network": 2
+          },
+          {
+            "x": 159,
+            "y": 189,
+            "network": 2
+          },
+          {
+            "x": 189,
+            "y": 155,
+            "network": 2
+          },
+          {
+            "x": 176,
+            "y": 126,
+            "network": 2
+          },
+          {
+            "x": 190,
+            "y": 189,
+            "network": 2
+          },
+          {
+            "x": 63,
+            "y": 189,
+            "network": 2
+          },
+          {
+            "x": 106,
+            "y": 140,
+            "network": 2
+          }
+        ]
+      },
+      "force": {
+        "speedModifier": 3.05,
+        "storageBonus": 3
+      },
+      "technologyClosure": [
+        "steam-power",
+        "electronics",
+        "automation-science-pack",
+        "steel-processing",
+        "logistic-science-pack",
+        "advanced-material-processing",
+        "automation",
+        "automation-2",
+        "concrete",
+        "engine",
+        "fluid-handling",
+        "oil-gathering",
+        "oil-processing",
+        "flammables",
+        "plastics",
+        "advanced-circuit",
+        "sulfur-processing",
+        "chemical-science-pack",
+        "advanced-oil-processing",
+        "rocket-fuel",
+        "processing-unit",
+        "lubricant",
+        "electric-engine",
+        "battery",
+        "robotics",
+        "logistic-robotics",
+        "low-density-structure",
+        "advanced-material-processing-2",
+        "rocket-silo",
+        "space-platform",
+        "space-science-pack",
+        "logistic-system",
+        "construction-robotics",
+        "worker-robots-speed-1",
+        "worker-robots-speed-2",
+        "utility-science-pack",
+        "worker-robots-speed-3",
+        "worker-robots-speed-4",
+        "modules",
+        "productivity-module",
+        "logistics",
+        "logistics-2",
+        "railway",
+        "production-science-pack",
+        "worker-robots-speed-5",
+        "worker-robots-speed-6",
+        "worker-robots-storage-1",
+        "worker-robots-storage-2",
+        "worker-robots-storage-3"
+      ],
+      "wallSeconds": 7.299
+    },
+    "five bots": {
+      "schema": 1,
+      "passed": true,
+      "failures": {},
+      "checks": [
+        {
+          "name": "research gives the planned bots: speed bonus and payload",
+          "passed": true,
+          "detail": {
+            "speed": 3.05,
+            "storage": 3
+          }
+        },
+        {
+          "name": "the existing requester chest starts with no request",
+          "passed": true,
+          "detail": {}
+        },
+        {
+          "name": "the blueprint produced ghosts for the new chests (the existing chest takes its settings in place)",
+          "passed": true,
+          "detail": {
+            "ghosts": 2
+          }
+        },
+        {
+          "name": "chest N stands at its world tile",
+          "passed": true,
+          "detail": {
+            "x": 81.5,
+            "y": 181.5
+          }
+        },
+        {
+          "name": "chest N requests exactly 40 agricultural science packs as published",
+          "passed": true,
+          "detail": [
+            {
+              "name": "agricultural-science-pack",
+              "quality": "normal",
+              "comparator": "=",
+              "count": 40
+            }
+          ]
+        },
+        {
+          "name": "chest N is in the logistic network",
+          "passed": true
+        },
+        {
+          "name": "chest W stands at its world tile",
+          "passed": true,
+          "detail": {
+            "x": 74.5,
+            "y": 188.5
+          }
+        },
+        {
+          "name": "chest W requests exactly 40 agricultural science packs as published",
+          "passed": true,
+          "detail": [
+            {
+              "name": "agricultural-science-pack",
+              "quality": "normal",
+              "comparator": "=",
+              "count": 40
+            }
+          ]
+        },
+        {
+          "name": "chest W is in the logistic network",
+          "passed": true
+        },
+        {
+          "name": "chest E stands at its world tile",
+          "passed": true,
+          "detail": {
+            "x": 81.5,
+            "y": 188.5
+          }
+        },
+        {
+          "name": "chest E requests exactly 40 agricultural science packs as published",
+          "passed": true,
+          "detail": [
+            {
+              "name": "agricultural-science-pack",
+              "quality": "normal",
+              "comparator": "=",
+              "count": 40
+            }
+          ]
+        },
+        {
+          "name": "chest E is in the logistic network",
+          "passed": true
+        },
+        {
+          "name": "exactly three requester chests stand (the pasted blueprint added none beyond its own)",
+          "passed": true,
+          "detail": {
+            "count": 3
+          }
+        },
+        {
+          "name": "the passive provider is in the logistic network",
+          "passed": true
+        },
+        {
+          "name": "all roboports are one logistic network",
+          "passed": true,
+          "detail": {
+            "count": 1,
+            "ids": [
+              2
+            ],
+            "maxCells": 18,
+            "roboports": [
+              {
+                "x": 173,
+                "y": 68,
+                "network": 2
+              },
+              {
+                "x": 173,
+                "y": 36,
+                "network": 2
+              },
+              {
+                "x": 205,
+                "y": 10,
+                "network": 2
+              },
+              {
+                "x": 176,
+                "y": -24,
+                "network": 2
+              },
+              {
+                "x": 126,
+                "y": -24,
+                "network": 2
+              },
+              {
+                "x": 92,
+                "y": -3,
+                "network": 2
+              },
+              {
+                "x": 56,
+                "y": -3,
+                "network": 2
+              },
+              {
+                "x": 7,
+                "y": 47,
+                "network": 2
+              },
+              {
+                "x": 7,
+                "y": 97,
+                "network": 2
+              },
+              {
+                "x": 57,
+                "y": 146,
+                "network": 2
+              },
+              {
+                "x": 95,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 127,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 159,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 189,
+                "y": 155,
+                "network": 2
+              },
+              {
+                "x": 176,
+                "y": 126,
+                "network": 2
+              },
+              {
+                "x": 190,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 63,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 106,
+                "y": 140,
+                "network": 2
+              }
+            ]
+          }
+        },
+        {
+          "name": "warm-up: no pack lost (fed = provider + chests + robot cargo + taken by the labs)",
+          "passed": true,
+          "detail": {
+            "fedTotal": 600,
+            "provider": 232,
+            "chests": 0,
+            "inRobots": 8,
+            "taken": 360,
+            "sum": 600
+          }
+        },
+        {
+          "name": "warm-up: no robot ever at zero energy",
+          "passed": true,
+          "detail": {
+            "minEnergyJ": 144306.3962708417,
+            "minLoadedEnergyJ": 144306.3962708417,
+            "zeroEnergySamples": 0,
+            "chargingSamplesWithCargo": 1444,
+            "chargingSamplesMidRoute": 1444,
+            "chargingSamplesEmpty": 584,
+            "batteryJ": 1500000
+          }
+        },
+        {
+          "name": "five bots: delivered at least 30 packs a minute",
+          "passed": true,
+          "detail": {
+            "measured": 36
+          }
+        },
+        {
+          "name": "five bots: delivered at most 50 packs a minute",
+          "passed": true,
+          "detail": {
+            "measured": 36
+          }
+        },
+        {
+          "name": "five bots: no pack lost (fed = provider + chests + robot cargo + taken by the labs)",
+          "passed": true,
+          "detail": {
+            "fedTotal": 1800,
+            "provider": 700,
+            "chests": 0,
+            "inRobots": 20,
+            "taken": 1080,
+            "sum": 1800
+          }
+        },
+        {
+          "name": "five bots: no robot ever at zero energy",
+          "passed": true,
+          "detail": {
+            "minEnergyJ": 156910.85609475974,
+            "minLoadedEnergyJ": 156910.85609475974,
+            "zeroEnergySamples": 0,
+            "chargingSamplesWithCargo": 3112,
+            "chargingSamplesMidRoute": 3112,
+            "chargingSamplesEmpty": 1092,
+            "batteryJ": 1500000
+          }
+        },
+        {
+          "name": "five bots: 1 logistic network(s) at the end",
+          "passed": true,
+          "detail": {
+            "count": 1,
+            "ids": [
+              2
+            ],
+            "maxCells": 18,
+            "roboports": [
+              {
+                "x": 173,
+                "y": 68,
+                "network": 2
+              },
+              {
+                "x": 173,
+                "y": 36,
+                "network": 2
+              },
+              {
+                "x": 205,
+                "y": 10,
+                "network": 2
+              },
+              {
+                "x": 176,
+                "y": -24,
+                "network": 2
+              },
+              {
+                "x": 126,
+                "y": -24,
+                "network": 2
+              },
+              {
+                "x": 92,
+                "y": -3,
+                "network": 2
+              },
+              {
+                "x": 56,
+                "y": -3,
+                "network": 2
+              },
+              {
+                "x": 7,
+                "y": 47,
+                "network": 2
+              },
+              {
+                "x": 7,
+                "y": 97,
+                "network": 2
+              },
+              {
+                "x": 57,
+                "y": 146,
+                "network": 2
+              },
+              {
+                "x": 95,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 127,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 159,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 189,
+                "y": 155,
+                "network": 2
+              },
+              {
+                "x": 176,
+                "y": 126,
+                "network": 2
+              },
+              {
+                "x": 190,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 63,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 106,
+                "y": 140,
+                "network": 2
+              }
+            ]
+          }
+        }
+      ],
+      "gameVersion": "2.1.25",
+      "activeMods": {
+        "base": "2.1.25",
+        "elevated-rails": "2.1.25",
+        "quality": "2.1.25",
+        "recycler": "2.1.25",
+        "space-age": "2.1.25"
+      },
+      "blueprintSha256": "6383d69e8497088dad5923aa0b1019d26352c4ab025fac3be764f187e26e7abb",
+      "prototypeSha256": "e94d95ea037ac22fa849e74031224fd32ad1461c5f0992dd614bb0177f0c43b4",
+      "configurationSha256": "7a4810ed11b0200700d1cc2f2a1737eaf5052d0d6b457956ac7dc3543a036168",
+      "nativeControlSha256": "9f1769f678472ab4f3c4a2825008eff17cec87e478ae67bfe4b3cc8bcada4193",
+      "actualTicks": 108000,
+      "scenario": {
+        "name": "five bots",
+        "description": "5 robots; the labs ask for 60 a minute and the pack line has it: what 5 robots carry",
+        "bots": 5
+      },
+      "protocol": {
+        "seed": 21030,
+        "delta": {
+          "x": -106,
+          "y": -85
+        },
+        "roboportPowerWatts": 5000000,
+        "surface": "a flat concrete surface (game.create_surface, 320 x 320, all natural entities removed); the real roboports of the save near the line at their real positions shifted by a whole-tile delta, each with a substation and an electric energy interface (5 MW); the existing requester chest and the pack line's passive provider chest at their real positions; no other chest, lab or robot",
+        "research": "exactly manifest.technologyClosure (robots, logistic network, worker-robots-speed-1..6, worker-robots-storage-1..3), nothing else",
+        "robots": "the scenario's number of logistic robots in the roboport at (173,68), the block end; no other robot exists",
+        "feed": "packs inserted into the provider chest at the scenario's per-minute figure (a credit per tick)",
+        "sink": "packs removed from the three requester chests every four ticks at the scenario's per-minute figure shared equally (all: everything there is; none: nothing); delivered means taken by the sink"
+      },
+      "phases": [
+        {
+          "name": "warm-up",
+          "minutes": 10,
+          "measuredFromMinute": 0,
+          "measuredMinutes": 10,
+          "feed": 60,
+          "sink": 60,
+          "bots": 5,
+          "deliveredPerMinute": {
+            "phase": 36,
+            "measured": 36,
+            "total": 360
+          },
+          "perMinute": [
+            28,
+            36,
+            36,
+            40,
+            40,
+            36,
+            32,
+            32,
+            40,
+            40
+          ],
+          "fedPerMinute": 60,
+          "providerLevels": {
+            "atStart": 0,
+            "atMeasureStart": 0,
+            "atEnd": 232
+          },
+          "providerDrift": 232,
+          "chestLevelsAtEnd": {
+            "N": 0,
+            "W": 0,
+            "E": 0
+          },
+          "conservation": {
+            "fedTotal": 600,
+            "provider": 232,
+            "chests": 0,
+            "inRobots": 8,
+            "taken": 360,
+            "sum": 600
+          },
+          "battery": {
+            "minEnergyJ": 144306.3962708417,
+            "minLoadedEnergyJ": 144306.3962708417,
+            "zeroEnergySamples": 0,
+            "chargingSamplesWithCargo": 1444,
+            "chargingSamplesMidRoute": 1444,
+            "chargingSamplesEmpty": 584,
+            "batteryJ": 1500000
+          },
+          "robotsInFlightMean": 2.5719444444444446,
+          "robotsSeen": 5,
+          "events": {},
+          "network": {
+            "count": 1,
+            "ids": [
+              2
+            ],
+            "maxCells": 18,
+            "roboports": [
+              {
+                "x": 173,
+                "y": 68,
+                "network": 2
+              },
+              {
+                "x": 173,
+                "y": 36,
+                "network": 2
+              },
+              {
+                "x": 205,
+                "y": 10,
+                "network": 2
+              },
+              {
+                "x": 176,
+                "y": -24,
+                "network": 2
+              },
+              {
+                "x": 126,
+                "y": -24,
+                "network": 2
+              },
+              {
+                "x": 92,
+                "y": -3,
+                "network": 2
+              },
+              {
+                "x": 56,
+                "y": -3,
+                "network": 2
+              },
+              {
+                "x": 7,
+                "y": 47,
+                "network": 2
+              },
+              {
+                "x": 7,
+                "y": 97,
+                "network": 2
+              },
+              {
+                "x": 57,
+                "y": 146,
+                "network": 2
+              },
+              {
+                "x": 95,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 127,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 159,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 189,
+                "y": 155,
+                "network": 2
+              },
+              {
+                "x": 176,
+                "y": 126,
+                "network": 2
+              },
+              {
+                "x": 190,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 63,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 106,
+                "y": 140,
+                "network": 2
+              }
+            ]
+          },
+          "chestMinuteMinimum": 0
+        },
+        {
+          "name": "five bots",
+          "minutes": 20,
+          "measuredFromMinute": 0,
+          "measuredMinutes": 20,
+          "feed": 60,
+          "sink": 60,
+          "bots": 5,
+          "deliveredPerMinute": {
+            "phase": 36,
+            "measured": 36,
+            "total": 720
+          },
+          "perMinute": [
+            36,
+            36,
+            36,
+            32,
+            40,
+            40,
+            36,
+            32,
+            36,
+            36,
+            40,
+            36,
+            36,
+            32,
+            36,
+            40,
+            40,
+            32,
+            36,
+            32
+          ],
+          "fedPerMinute": 60,
+          "providerLevels": {
+            "atStart": 232,
+            "atMeasureStart": 232,
+            "atEnd": 700
+          },
+          "providerDrift": 468,
+          "chestLevelsAtEnd": {
+            "N": 0,
+            "W": 0,
+            "E": 0
+          },
+          "conservation": {
+            "fedTotal": 1800,
+            "provider": 700,
+            "chests": 0,
+            "inRobots": 20,
+            "taken": 1080,
+            "sum": 1800
+          },
+          "battery": {
+            "minEnergyJ": 156910.85609475974,
+            "minLoadedEnergyJ": 156910.85609475974,
+            "zeroEnergySamples": 0,
+            "chargingSamplesWithCargo": 3112,
+            "chargingSamplesMidRoute": 3112,
+            "chargingSamplesEmpty": 1092,
+            "batteryJ": 1500000
+          },
+          "robotsInFlightMean": 2.6379166666666665,
+          "robotsSeen": 5,
+          "events": {},
+          "network": {
+            "count": 1,
+            "ids": [
+              2
+            ],
+            "maxCells": 18,
+            "roboports": [
+              {
+                "x": 173,
+                "y": 68,
+                "network": 2
+              },
+              {
+                "x": 173,
+                "y": 36,
+                "network": 2
+              },
+              {
+                "x": 205,
+                "y": 10,
+                "network": 2
+              },
+              {
+                "x": 176,
+                "y": -24,
+                "network": 2
+              },
+              {
+                "x": 126,
+                "y": -24,
+                "network": 2
+              },
+              {
+                "x": 92,
+                "y": -3,
+                "network": 2
+              },
+              {
+                "x": 56,
+                "y": -3,
+                "network": 2
+              },
+              {
+                "x": 7,
+                "y": 47,
+                "network": 2
+              },
+              {
+                "x": 7,
+                "y": 97,
+                "network": 2
+              },
+              {
+                "x": 57,
+                "y": 146,
+                "network": 2
+              },
+              {
+                "x": 95,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 127,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 159,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 189,
+                "y": 155,
+                "network": 2
+              },
+              {
+                "x": 176,
+                "y": 126,
+                "network": 2
+              },
+              {
+                "x": 190,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 63,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 106,
+                "y": 140,
+                "network": 2
+              }
+            ]
+          },
+          "chestMinuteMinimum": 0
+        }
+      ],
+      "network": {
+        "count": 1,
+        "ids": [
+          2
+        ],
+        "maxCells": 18,
+        "roboports": [
+          {
+            "x": 173,
+            "y": 68,
+            "network": 2
+          },
+          {
+            "x": 173,
+            "y": 36,
+            "network": 2
+          },
+          {
+            "x": 205,
+            "y": 10,
+            "network": 2
+          },
+          {
+            "x": 176,
+            "y": -24,
+            "network": 2
+          },
+          {
+            "x": 126,
+            "y": -24,
+            "network": 2
+          },
+          {
+            "x": 92,
+            "y": -3,
+            "network": 2
+          },
+          {
+            "x": 56,
+            "y": -3,
+            "network": 2
+          },
+          {
+            "x": 7,
+            "y": 47,
+            "network": 2
+          },
+          {
+            "x": 7,
+            "y": 97,
+            "network": 2
+          },
+          {
+            "x": 57,
+            "y": 146,
+            "network": 2
+          },
+          {
+            "x": 95,
+            "y": 189,
+            "network": 2
+          },
+          {
+            "x": 127,
+            "y": 189,
+            "network": 2
+          },
+          {
+            "x": 159,
+            "y": 189,
+            "network": 2
+          },
+          {
+            "x": 189,
+            "y": 155,
+            "network": 2
+          },
+          {
+            "x": 176,
+            "y": 126,
+            "network": 2
+          },
+          {
+            "x": 190,
+            "y": 189,
+            "network": 2
+          },
+          {
+            "x": 63,
+            "y": 189,
+            "network": 2
+          },
+          {
+            "x": 106,
+            "y": 140,
+            "network": 2
+          }
+        ]
+      },
+      "force": {
+        "speedModifier": 3.05,
+        "storageBonus": 3
+      },
+      "technologyClosure": [
+        "steam-power",
+        "electronics",
+        "automation-science-pack",
+        "steel-processing",
+        "logistic-science-pack",
+        "advanced-material-processing",
+        "automation",
+        "automation-2",
+        "concrete",
+        "engine",
+        "fluid-handling",
+        "oil-gathering",
+        "oil-processing",
+        "flammables",
+        "plastics",
+        "advanced-circuit",
+        "sulfur-processing",
+        "chemical-science-pack",
+        "advanced-oil-processing",
+        "rocket-fuel",
+        "processing-unit",
+        "lubricant",
+        "electric-engine",
+        "battery",
+        "robotics",
+        "logistic-robotics",
+        "low-density-structure",
+        "advanced-material-processing-2",
+        "rocket-silo",
+        "space-platform",
+        "space-science-pack",
+        "logistic-system",
+        "construction-robotics",
+        "worker-robots-speed-1",
+        "worker-robots-speed-2",
+        "utility-science-pack",
+        "worker-robots-speed-3",
+        "worker-robots-speed-4",
+        "modules",
+        "productivity-module",
+        "logistics",
+        "logistics-2",
+        "railway",
+        "production-science-pack",
+        "worker-robots-speed-5",
+        "worker-robots-speed-6",
+        "worker-robots-storage-1",
+        "worker-robots-storage-2",
+        "worker-robots-storage-3"
+      ],
+      "wallSeconds": 5.977
+    },
+    "labs blocked": {
+      "schema": 1,
+      "passed": true,
+      "failures": {},
+      "checks": [
+        {
+          "name": "research gives the planned bots: speed bonus and payload",
+          "passed": true,
+          "detail": {
+            "speed": 3.05,
+            "storage": 3
+          }
+        },
+        {
+          "name": "the existing requester chest starts with no request",
+          "passed": true,
+          "detail": {}
+        },
+        {
+          "name": "the blueprint produced ghosts for the new chests (the existing chest takes its settings in place)",
+          "passed": true,
+          "detail": {
+            "ghosts": 2
+          }
+        },
+        {
+          "name": "chest N stands at its world tile",
+          "passed": true,
+          "detail": {
+            "x": 81.5,
+            "y": 181.5
+          }
+        },
+        {
+          "name": "chest N requests exactly 40 agricultural science packs as published",
+          "passed": true,
+          "detail": [
+            {
+              "name": "agricultural-science-pack",
+              "quality": "normal",
+              "comparator": "=",
+              "count": 40
+            }
+          ]
+        },
+        {
+          "name": "chest N is in the logistic network",
+          "passed": true
+        },
+        {
+          "name": "chest W stands at its world tile",
+          "passed": true,
+          "detail": {
+            "x": 74.5,
+            "y": 188.5
+          }
+        },
+        {
+          "name": "chest W requests exactly 40 agricultural science packs as published",
+          "passed": true,
+          "detail": [
+            {
+              "name": "agricultural-science-pack",
+              "quality": "normal",
+              "comparator": "=",
+              "count": 40
+            }
+          ]
+        },
+        {
+          "name": "chest W is in the logistic network",
+          "passed": true
+        },
+        {
+          "name": "chest E stands at its world tile",
+          "passed": true,
+          "detail": {
+            "x": 81.5,
+            "y": 188.5
+          }
+        },
+        {
+          "name": "chest E requests exactly 40 agricultural science packs as published",
+          "passed": true,
+          "detail": [
+            {
+              "name": "agricultural-science-pack",
+              "quality": "normal",
+              "comparator": "=",
+              "count": 40
+            }
+          ]
+        },
+        {
+          "name": "chest E is in the logistic network",
+          "passed": true
+        },
+        {
+          "name": "exactly three requester chests stand (the pasted blueprint added none beyond its own)",
+          "passed": true,
+          "detail": {
+            "count": 3
+          }
+        },
+        {
+          "name": "the passive provider is in the logistic network",
+          "passed": true
+        },
+        {
+          "name": "all roboports are one logistic network",
+          "passed": true,
+          "detail": {
+            "count": 1,
+            "ids": [
+              2
+            ],
+            "maxCells": 18,
+            "roboports": [
+              {
+                "x": 173,
+                "y": 68,
+                "network": 2
+              },
+              {
+                "x": 173,
+                "y": 36,
+                "network": 2
+              },
+              {
+                "x": 205,
+                "y": 10,
+                "network": 2
+              },
+              {
+                "x": 176,
+                "y": -24,
+                "network": 2
+              },
+              {
+                "x": 126,
+                "y": -24,
+                "network": 2
+              },
+              {
+                "x": 92,
+                "y": -3,
+                "network": 2
+              },
+              {
+                "x": 56,
+                "y": -3,
+                "network": 2
+              },
+              {
+                "x": 7,
+                "y": 47,
+                "network": 2
+              },
+              {
+                "x": 7,
+                "y": 97,
+                "network": 2
+              },
+              {
+                "x": 57,
+                "y": 146,
+                "network": 2
+              },
+              {
+                "x": 95,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 127,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 159,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 189,
+                "y": 155,
+                "network": 2
+              },
+              {
+                "x": 176,
+                "y": 126,
+                "network": 2
+              },
+              {
+                "x": 190,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 63,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 106,
+                "y": 140,
+                "network": 2
+              }
+            ]
+          }
+        },
+        {
+          "name": "warm-up: no pack lost (fed = provider + chests + robot cargo + taken by the labs)",
+          "passed": true,
+          "detail": {
+            "fedTotal": 600,
+            "provider": 12,
+            "chests": 0,
+            "inRobots": 16,
+            "taken": 572,
+            "sum": 600
+          }
+        },
+        {
+          "name": "warm-up: no robot ever at zero energy",
+          "passed": true,
+          "detail": {
+            "minEnergyJ": 156310.85609475974,
+            "minLoadedEnergyJ": 156310.85609475974,
+            "zeroEnergySamples": 0,
+            "chargingSamplesWithCargo": 2288,
+            "chargingSamplesMidRoute": 2288,
+            "chargingSamplesEmpty": 925,
+            "batteryJ": 1500000
+          }
+        },
+        {
+          "name": "labs blocked: delivered at most 0 packs a minute",
+          "passed": true,
+          "detail": {
+            "measured": 0
+          }
+        },
+        {
+          "name": "labs blocked: provider chest grows by at least 400 packs (the labs are blocked)",
+          "passed": true,
+          "detail": {
+            "drift": 496
+          }
+        },
+        {
+          "name": "labs blocked: no pack lost (fed = provider + chests + robot cargo + taken by the labs)",
+          "passed": true,
+          "detail": {
+            "fedTotal": 1200,
+            "provider": 508,
+            "chests": 120,
+            "inRobots": 0,
+            "taken": 572,
+            "sum": 1200
+          }
+        },
+        {
+          "name": "labs blocked: no robot ever at zero energy",
+          "passed": true,
+          "detail": {
+            "minEnergyJ": 156310.85609475974,
+            "minLoadedEnergyJ": 156310.85609475974,
+            "zeroEnergySamples": 0,
+            "chargingSamplesWithCargo": 483,
+            "chargingSamplesMidRoute": 483,
+            "chargingSamplesEmpty": 182,
+            "batteryJ": 1500000
+          }
+        },
+        {
+          "name": "labs released: delivered at least 58 packs a minute",
+          "passed": true,
+          "detail": {
+            "measured": 72.4
+          }
+        },
+        {
+          "name": "labs released: no pack lost (fed = provider + chests + robot cargo + taken by the labs)",
+          "passed": true,
+          "detail": {
+            "fedTotal": 2100,
+            "provider": 308,
+            "chests": 0,
+            "inRobots": 24,
+            "taken": 1768,
+            "sum": 2100
+          }
+        },
+        {
+          "name": "labs released: no robot ever at zero energy",
+          "passed": true,
+          "detail": {
+            "minEnergyJ": 144306.3962708417,
+            "minLoadedEnergyJ": 144306.3962708417,
+            "zeroEnergySamples": 0,
+            "chargingSamplesWithCargo": 4588,
+            "chargingSamplesMidRoute": 4588,
+            "chargingSamplesEmpty": 1678,
+            "batteryJ": 1500000
+          }
+        },
+        {
+          "name": "labs released: delivery back to 95% of 60 a minute within 120 s",
+          "passed": true,
+          "detail": {
+            "seconds": 60
+          }
+        }
+      ],
+      "gameVersion": "2.1.25",
+      "activeMods": {
+        "base": "2.1.25",
+        "elevated-rails": "2.1.25",
+        "quality": "2.1.25",
+        "recycler": "2.1.25",
+        "space-age": "2.1.25"
+      },
+      "blueprintSha256": "6383d69e8497088dad5923aa0b1019d26352c4ab025fac3be764f187e26e7abb",
+      "prototypeSha256": "e94d95ea037ac22fa849e74031224fd32ad1461c5f0992dd614bb0177f0c43b4",
+      "configurationSha256": "8c1f0a9504b6f5267c517adf3e752b00408c8edf927adc96270b45d53ddb4338",
+      "nativeControlSha256": "9f1769f678472ab4f3c4a2825008eff17cec87e478ae67bfe4b3cc8bcada4193",
+      "actualTicks": 126000,
+      "scenario": {
+        "name": "labs blocked",
+        "description": "10 robots; steady, then the labs take nothing for 10 minutes (requester chests full) while the pack line keeps feeding, then the labs take everything",
+        "bots": 10
+      },
+      "protocol": {
+        "seed": 21030,
+        "delta": {
+          "x": -106,
+          "y": -85
+        },
+        "roboportPowerWatts": 5000000,
+        "surface": "a flat concrete surface (game.create_surface, 320 x 320, all natural entities removed); the real roboports of the save near the line at their real positions shifted by a whole-tile delta, each with a substation and an electric energy interface (5 MW); the existing requester chest and the pack line's passive provider chest at their real positions; no other chest, lab or robot",
+        "research": "exactly manifest.technologyClosure (robots, logistic network, worker-robots-speed-1..6, worker-robots-storage-1..3), nothing else",
+        "robots": "the scenario's number of logistic robots in the roboport at (173,68), the block end; no other robot exists",
+        "feed": "packs inserted into the provider chest at the scenario's per-minute figure (a credit per tick)",
+        "sink": "packs removed from the three requester chests every four ticks at the scenario's per-minute figure shared equally (all: everything there is; none: nothing); delivered means taken by the sink"
+      },
+      "phases": [
+        {
+          "name": "warm-up",
+          "minutes": 10,
+          "measuredFromMinute": 0,
+          "measuredMinutes": 10,
+          "feed": 60,
+          "sink": 60,
+          "bots": 10,
+          "deliveredPerMinute": {
+            "phase": 57.2,
+            "measured": 57.2,
+            "total": 572
+          },
+          "perMinute": [
+            40,
+            48,
+            64,
+            56,
+            64,
+            60,
+            60,
+            60,
+            60,
+            60
+          ],
+          "fedPerMinute": 60,
+          "providerLevels": {
+            "atStart": 0,
+            "atMeasureStart": 0,
+            "atEnd": 12
+          },
+          "providerDrift": 12,
+          "chestLevelsAtEnd": {
+            "N": 0,
+            "W": 0,
+            "E": 0
+          },
+          "conservation": {
+            "fedTotal": 600,
+            "provider": 12,
+            "chests": 0,
+            "inRobots": 16,
+            "taken": 572,
+            "sum": 600
+          },
+          "battery": {
+            "minEnergyJ": 156310.85609475974,
+            "minLoadedEnergyJ": 156310.85609475974,
+            "zeroEnergySamples": 0,
+            "chargingSamplesWithCargo": 2288,
+            "chargingSamplesMidRoute": 2288,
+            "chargingSamplesEmpty": 925,
+            "batteryJ": 1500000
+          },
+          "robotsInFlightMean": 4.103611111111111,
+          "robotsSeen": 10,
+          "events": {},
+          "network": {
+            "count": 1,
+            "ids": [
+              2
+            ],
+            "maxCells": 18,
+            "roboports": [
+              {
+                "x": 173,
+                "y": 68,
+                "network": 2
+              },
+              {
+                "x": 173,
+                "y": 36,
+                "network": 2
+              },
+              {
+                "x": 205,
+                "y": 10,
+                "network": 2
+              },
+              {
+                "x": 176,
+                "y": -24,
+                "network": 2
+              },
+              {
+                "x": 126,
+                "y": -24,
+                "network": 2
+              },
+              {
+                "x": 92,
+                "y": -3,
+                "network": 2
+              },
+              {
+                "x": 56,
+                "y": -3,
+                "network": 2
+              },
+              {
+                "x": 7,
+                "y": 47,
+                "network": 2
+              },
+              {
+                "x": 7,
+                "y": 97,
+                "network": 2
+              },
+              {
+                "x": 57,
+                "y": 146,
+                "network": 2
+              },
+              {
+                "x": 95,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 127,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 159,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 189,
+                "y": 155,
+                "network": 2
+              },
+              {
+                "x": 176,
+                "y": 126,
+                "network": 2
+              },
+              {
+                "x": 190,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 63,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 106,
+                "y": 140,
+                "network": 2
+              }
+            ]
+          },
+          "chestMinuteMinimum": 0
+        },
+        {
+          "name": "labs blocked",
+          "minutes": 10,
+          "measuredFromMinute": 0,
+          "measuredMinutes": 10,
+          "feed": 60,
+          "sink": "none",
+          "bots": 10,
+          "deliveredPerMinute": {
+            "phase": 0,
+            "measured": 0,
+            "total": 0
+          },
+          "perMinute": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fedPerMinute": 60,
+          "providerLevels": {
+            "atStart": 12,
+            "atMeasureStart": 12,
+            "atEnd": 508
+          },
+          "providerDrift": 496,
+          "chestLevelsAtEnd": {
+            "N": 40,
+            "W": 40,
+            "E": 40
+          },
+          "conservation": {
+            "fedTotal": 1200,
+            "provider": 508,
+            "chests": 120,
+            "inRobots": 0,
+            "taken": 572,
+            "sum": 1200
+          },
+          "battery": {
+            "minEnergyJ": 156310.85609475974,
+            "minLoadedEnergyJ": 156310.85609475974,
+            "zeroEnergySamples": 0,
+            "chargingSamplesWithCargo": 483,
+            "chargingSamplesMidRoute": 483,
+            "chargingSamplesEmpty": 182,
+            "batteryJ": 1500000
+          },
+          "robotsInFlightMean": 0.8161111111111111,
+          "robotsSeen": 10,
+          "events": {},
+          "network": {
+            "count": 1,
+            "ids": [
+              2
+            ],
+            "maxCells": 18,
+            "roboports": [
+              {
+                "x": 173,
+                "y": 68,
+                "network": 2
+              },
+              {
+                "x": 173,
+                "y": 36,
+                "network": 2
+              },
+              {
+                "x": 205,
+                "y": 10,
+                "network": 2
+              },
+              {
+                "x": 176,
+                "y": -24,
+                "network": 2
+              },
+              {
+                "x": 126,
+                "y": -24,
+                "network": 2
+              },
+              {
+                "x": 92,
+                "y": -3,
+                "network": 2
+              },
+              {
+                "x": 56,
+                "y": -3,
+                "network": 2
+              },
+              {
+                "x": 7,
+                "y": 47,
+                "network": 2
+              },
+              {
+                "x": 7,
+                "y": 97,
+                "network": 2
+              },
+              {
+                "x": 57,
+                "y": 146,
+                "network": 2
+              },
+              {
+                "x": 95,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 127,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 159,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 189,
+                "y": 155,
+                "network": 2
+              },
+              {
+                "x": 176,
+                "y": 126,
+                "network": 2
+              },
+              {
+                "x": 190,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 63,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 106,
+                "y": 140,
+                "network": 2
+              }
+            ]
+          },
+          "chestMinuteMinimum": 20
+        },
+        {
+          "name": "labs released",
+          "minutes": 15,
+          "measuredFromMinute": 5,
+          "measuredMinutes": 10,
+          "feed": 60,
+          "sink": "all",
+          "bots": 10,
+          "deliveredPerMinute": {
+            "phase": 79.73333333333333,
+            "measured": 72.4,
+            "total": 1196
+          },
+          "perMinute": [
+            168,
+            72,
+            80,
+            76,
+            76,
+            68,
+            68,
+            76,
+            76,
+            68,
+            76,
+            76,
+            72,
+            68,
+            76
+          ],
+          "fedPerMinute": 60,
+          "providerLevels": {
+            "atStart": 508,
+            "atMeasureStart": 444,
+            "atEnd": 308
+          },
+          "providerDrift": -136,
+          "chestLevelsAtEnd": {
+            "N": 0,
+            "W": 0,
+            "E": 0
+          },
+          "conservation": {
+            "fedTotal": 2100,
+            "provider": 308,
+            "chests": 0,
+            "inRobots": 24,
+            "taken": 1768,
+            "sum": 2100
+          },
+          "battery": {
+            "minEnergyJ": 144306.3962708417,
+            "minLoadedEnergyJ": 144306.3962708417,
+            "zeroEnergySamples": 0,
+            "chargingSamplesWithCargo": 4588,
+            "chargingSamplesMidRoute": 4588,
+            "chargingSamplesEmpty": 1678,
+            "batteryJ": 1500000
+          },
+          "robotsInFlightMean": 5.220370370370371,
+          "robotsSeen": 10,
+          "events": {},
+          "network": {
+            "count": 1,
+            "ids": [
+              2
+            ],
+            "maxCells": 18,
+            "roboports": [
+              {
+                "x": 173,
+                "y": 68,
+                "network": 2
+              },
+              {
+                "x": 173,
+                "y": 36,
+                "network": 2
+              },
+              {
+                "x": 205,
+                "y": 10,
+                "network": 2
+              },
+              {
+                "x": 176,
+                "y": -24,
+                "network": 2
+              },
+              {
+                "x": 126,
+                "y": -24,
+                "network": 2
+              },
+              {
+                "x": 92,
+                "y": -3,
+                "network": 2
+              },
+              {
+                "x": 56,
+                "y": -3,
+                "network": 2
+              },
+              {
+                "x": 7,
+                "y": 47,
+                "network": 2
+              },
+              {
+                "x": 7,
+                "y": 97,
+                "network": 2
+              },
+              {
+                "x": 57,
+                "y": 146,
+                "network": 2
+              },
+              {
+                "x": 95,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 127,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 159,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 189,
+                "y": 155,
+                "network": 2
+              },
+              {
+                "x": 176,
+                "y": 126,
+                "network": 2
+              },
+              {
+                "x": 190,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 63,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 106,
+                "y": 140,
+                "network": 2
+              }
+            ]
+          },
+          "chestMinuteMinimum": 0,
+          "recovery": {
+            "target": 60,
+            "share": 0.95,
+            "secondsToReach": 60,
+            "windowSeconds": 60,
+            "fromSecond": 0
+          }
+        }
+      ],
+      "network": {
+        "count": 1,
+        "ids": [
+          2
+        ],
+        "maxCells": 18,
+        "roboports": [
+          {
+            "x": 173,
+            "y": 68,
+            "network": 2
+          },
+          {
+            "x": 173,
+            "y": 36,
+            "network": 2
+          },
+          {
+            "x": 205,
+            "y": 10,
+            "network": 2
+          },
+          {
+            "x": 176,
+            "y": -24,
+            "network": 2
+          },
+          {
+            "x": 126,
+            "y": -24,
+            "network": 2
+          },
+          {
+            "x": 92,
+            "y": -3,
+            "network": 2
+          },
+          {
+            "x": 56,
+            "y": -3,
+            "network": 2
+          },
+          {
+            "x": 7,
+            "y": 47,
+            "network": 2
+          },
+          {
+            "x": 7,
+            "y": 97,
+            "network": 2
+          },
+          {
+            "x": 57,
+            "y": 146,
+            "network": 2
+          },
+          {
+            "x": 95,
+            "y": 189,
+            "network": 2
+          },
+          {
+            "x": 127,
+            "y": 189,
+            "network": 2
+          },
+          {
+            "x": 159,
+            "y": 189,
+            "network": 2
+          },
+          {
+            "x": 189,
+            "y": 155,
+            "network": 2
+          },
+          {
+            "x": 176,
+            "y": 126,
+            "network": 2
+          },
+          {
+            "x": 190,
+            "y": 189,
+            "network": 2
+          },
+          {
+            "x": 63,
+            "y": 189,
+            "network": 2
+          },
+          {
+            "x": 106,
+            "y": 140,
+            "network": 2
+          }
+        ]
+      },
+      "force": {
+        "speedModifier": 3.05,
+        "storageBonus": 3
+      },
+      "technologyClosure": [
+        "steam-power",
+        "electronics",
+        "automation-science-pack",
+        "steel-processing",
+        "logistic-science-pack",
+        "advanced-material-processing",
+        "automation",
+        "automation-2",
+        "concrete",
+        "engine",
+        "fluid-handling",
+        "oil-gathering",
+        "oil-processing",
+        "flammables",
+        "plastics",
+        "advanced-circuit",
+        "sulfur-processing",
+        "chemical-science-pack",
+        "advanced-oil-processing",
+        "rocket-fuel",
+        "processing-unit",
+        "lubricant",
+        "electric-engine",
+        "battery",
+        "robotics",
+        "logistic-robotics",
+        "low-density-structure",
+        "advanced-material-processing-2",
+        "rocket-silo",
+        "space-platform",
+        "space-science-pack",
+        "logistic-system",
+        "construction-robotics",
+        "worker-robots-speed-1",
+        "worker-robots-speed-2",
+        "utility-science-pack",
+        "worker-robots-speed-3",
+        "worker-robots-speed-4",
+        "modules",
+        "productivity-module",
+        "logistics",
+        "logistics-2",
+        "railway",
+        "production-science-pack",
+        "worker-robots-speed-5",
+        "worker-robots-speed-6",
+        "worker-robots-storage-1",
+        "worker-robots-storage-2",
+        "worker-robots-storage-3"
+      ],
+      "wallSeconds": 6.661
+    },
+    "roboport off": {
+      "schema": 1,
+      "passed": true,
+      "failures": {},
+      "checks": [
+        {
+          "name": "research gives the planned bots: speed bonus and payload",
+          "passed": true,
+          "detail": {
+            "speed": 3.05,
+            "storage": 3
+          }
+        },
+        {
+          "name": "the existing requester chest starts with no request",
+          "passed": true,
+          "detail": {}
+        },
+        {
+          "name": "the blueprint produced ghosts for the new chests (the existing chest takes its settings in place)",
+          "passed": true,
+          "detail": {
+            "ghosts": 2
+          }
+        },
+        {
+          "name": "chest N stands at its world tile",
+          "passed": true,
+          "detail": {
+            "x": 81.5,
+            "y": 181.5
+          }
+        },
+        {
+          "name": "chest N requests exactly 40 agricultural science packs as published",
+          "passed": true,
+          "detail": [
+            {
+              "name": "agricultural-science-pack",
+              "quality": "normal",
+              "comparator": "=",
+              "count": 40
+            }
+          ]
+        },
+        {
+          "name": "chest N is in the logistic network",
+          "passed": true
+        },
+        {
+          "name": "chest W stands at its world tile",
+          "passed": true,
+          "detail": {
+            "x": 74.5,
+            "y": 188.5
+          }
+        },
+        {
+          "name": "chest W requests exactly 40 agricultural science packs as published",
+          "passed": true,
+          "detail": [
+            {
+              "name": "agricultural-science-pack",
+              "quality": "normal",
+              "comparator": "=",
+              "count": 40
+            }
+          ]
+        },
+        {
+          "name": "chest W is in the logistic network",
+          "passed": true
+        },
+        {
+          "name": "chest E stands at its world tile",
+          "passed": true,
+          "detail": {
+            "x": 81.5,
+            "y": 188.5
+          }
+        },
+        {
+          "name": "chest E requests exactly 40 agricultural science packs as published",
+          "passed": true,
+          "detail": [
+            {
+              "name": "agricultural-science-pack",
+              "quality": "normal",
+              "comparator": "=",
+              "count": 40
+            }
+          ]
+        },
+        {
+          "name": "chest E is in the logistic network",
+          "passed": true
+        },
+        {
+          "name": "exactly three requester chests stand (the pasted blueprint added none beyond its own)",
+          "passed": true,
+          "detail": {
+            "count": 3
+          }
+        },
+        {
+          "name": "the passive provider is in the logistic network",
+          "passed": true
+        },
+        {
+          "name": "all roboports are one logistic network",
+          "passed": true,
+          "detail": {
+            "count": 1,
+            "ids": [
+              2
+            ],
+            "maxCells": 18,
+            "roboports": [
+              {
+                "x": 173,
+                "y": 68,
+                "network": 2
+              },
+              {
+                "x": 173,
+                "y": 36,
+                "network": 2
+              },
+              {
+                "x": 205,
+                "y": 10,
+                "network": 2
+              },
+              {
+                "x": 176,
+                "y": -24,
+                "network": 2
+              },
+              {
+                "x": 126,
+                "y": -24,
+                "network": 2
+              },
+              {
+                "x": 92,
+                "y": -3,
+                "network": 2
+              },
+              {
+                "x": 56,
+                "y": -3,
+                "network": 2
+              },
+              {
+                "x": 7,
+                "y": 47,
+                "network": 2
+              },
+              {
+                "x": 7,
+                "y": 97,
+                "network": 2
+              },
+              {
+                "x": 57,
+                "y": 146,
+                "network": 2
+              },
+              {
+                "x": 95,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 127,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 159,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 189,
+                "y": 155,
+                "network": 2
+              },
+              {
+                "x": 176,
+                "y": 126,
+                "network": 2
+              },
+              {
+                "x": 190,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 63,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 106,
+                "y": 140,
+                "network": 2
+              }
+            ]
+          }
+        },
+        {
+          "name": "warm-up: no pack lost (fed = provider + chests + robot cargo + taken by the labs)",
+          "passed": true,
+          "detail": {
+            "fedTotal": 600,
+            "provider": 12,
+            "chests": 0,
+            "inRobots": 16,
+            "taken": 572,
+            "sum": 600
+          }
+        },
+        {
+          "name": "warm-up: no robot ever at zero energy",
+          "passed": true,
+          "detail": {
+            "minEnergyJ": 156310.85609475974,
+            "minLoadedEnergyJ": 156310.85609475974,
+            "zeroEnergySamples": 0,
+            "chargingSamplesWithCargo": 2288,
+            "chargingSamplesMidRoute": 2288,
+            "chargingSamplesEmpty": 925,
+            "batteryJ": 1500000
+          }
+        },
+        {
+          "name": "steady: delivered at least 58 packs a minute",
+          "passed": true,
+          "detail": {
+            "measured": 60
+          }
+        },
+        {
+          "name": "steady: no pack lost (fed = provider + chests + robot cargo + taken by the labs)",
+          "passed": true,
+          "detail": {
+            "fedTotal": 1200,
+            "provider": 12,
+            "chests": 0,
+            "inRobots": 16,
+            "taken": 1172,
+            "sum": 1200
+          }
+        },
+        {
+          "name": "steady: no robot ever at zero energy",
+          "passed": true,
+          "detail": {
+            "minEnergyJ": 156310.85609475974,
+            "minLoadedEnergyJ": 156310.85609475974,
+            "zeroEnergySamples": 0,
+            "chargingSamplesWithCargo": 2550,
+            "chargingSamplesMidRoute": 2550,
+            "chargingSamplesEmpty": 910,
+            "batteryJ": 1500000
+          }
+        },
+        {
+          "name": "roboport removed: delivered at least 58 packs a minute",
+          "passed": true,
+          "detail": {
+            "measured": 60
+          }
+        },
+        {
+          "name": "roboport removed: no pack lost (fed = provider + chests + robot cargo + taken by the labs)",
+          "passed": true,
+          "detail": {
+            "fedTotal": 2100,
+            "provider": 12,
+            "chests": 0,
+            "inRobots": 16,
+            "taken": 2072,
+            "sum": 2100
+          }
+        },
+        {
+          "name": "roboport removed: no robot ever at zero energy",
+          "passed": true,
+          "detail": {
+            "minEnergyJ": 53072.49342426754,
+            "minLoadedEnergyJ": 53072.49342426754,
+            "zeroEnergySamples": 0,
+            "chargingSamplesWithCargo": 3867,
+            "chargingSamplesMidRoute": 3867,
+            "chargingSamplesEmpty": 1104,
+            "batteryJ": 1500000
+          }
+        },
+        {
+          "name": "roboport removed: 1 logistic network(s) at the end",
+          "passed": true,
+          "detail": {
+            "count": 1,
+            "ids": [
+              2
+            ],
+            "maxCells": 17,
+            "roboports": [
+              {
+                "x": 173,
+                "y": 68,
+                "network": 2
+              },
+              {
+                "x": 173,
+                "y": 36,
+                "network": 2
+              },
+              {
+                "x": 205,
+                "y": 10,
+                "network": 2
+              },
+              {
+                "x": 176,
+                "y": -24,
+                "network": 2
+              },
+              {
+                "x": 126,
+                "y": -24,
+                "network": 2
+              },
+              {
+                "x": 92,
+                "y": -3,
+                "network": 2
+              },
+              {
+                "x": 56,
+                "y": -3,
+                "network": 2
+              },
+              {
+                "x": 7,
+                "y": 47,
+                "network": 2
+              },
+              {
+                "x": 7,
+                "y": 97,
+                "network": 2
+              },
+              {
+                "x": 57,
+                "y": 146,
+                "network": 2
+              },
+              {
+                "x": 95,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 127,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 159,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 189,
+                "y": 155,
+                "network": 2
+              },
+              {
+                "x": 190,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 63,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 106,
+                "y": 140,
+                "network": 2
+              }
+            ]
+          }
+        },
+        {
+          "name": "roboport removed: delivery back to 95% of 60 a minute within 120 s",
+          "passed": true,
+          "detail": {
+            "seconds": 60
+          }
+        }
+      ],
+      "gameVersion": "2.1.25",
+      "activeMods": {
+        "base": "2.1.25",
+        "elevated-rails": "2.1.25",
+        "quality": "2.1.25",
+        "recycler": "2.1.25",
+        "space-age": "2.1.25"
+      },
+      "blueprintSha256": "6383d69e8497088dad5923aa0b1019d26352c4ab025fac3be764f187e26e7abb",
+      "prototypeSha256": "e94d95ea037ac22fa849e74031224fd32ad1461c5f0992dd614bb0177f0c43b4",
+      "configurationSha256": "d0550b2c2671b229681e4bb9199e9145e99ca4e1bb5de11a826e9a4c3c92fa0e",
+      "nativeControlSha256": "9f1769f678472ab4f3c4a2825008eff17cec87e478ae67bfe4b3cc8bcada4193",
+      "actualTicks": 126000,
+      "scenario": {
+        "name": "roboport off",
+        "description": "10 robots; steady for 10 minutes, then the roboport at (176,126) is removed: the bots reroute, delivery recovers",
+        "bots": 10
+      },
+      "protocol": {
+        "seed": 21030,
+        "delta": {
+          "x": -106,
+          "y": -85
+        },
+        "roboportPowerWatts": 5000000,
+        "surface": "a flat concrete surface (game.create_surface, 320 x 320, all natural entities removed); the real roboports of the save near the line at their real positions shifted by a whole-tile delta, each with a substation and an electric energy interface (5 MW); the existing requester chest and the pack line's passive provider chest at their real positions; no other chest, lab or robot",
+        "research": "exactly manifest.technologyClosure (robots, logistic network, worker-robots-speed-1..6, worker-robots-storage-1..3), nothing else",
+        "robots": "the scenario's number of logistic robots in the roboport at (173,68), the block end; no other robot exists",
+        "feed": "packs inserted into the provider chest at the scenario's per-minute figure (a credit per tick)",
+        "sink": "packs removed from the three requester chests every four ticks at the scenario's per-minute figure shared equally (all: everything there is; none: nothing); delivered means taken by the sink"
+      },
+      "phases": [
+        {
+          "name": "warm-up",
+          "minutes": 10,
+          "measuredFromMinute": 0,
+          "measuredMinutes": 10,
+          "feed": 60,
+          "sink": 60,
+          "bots": 10,
+          "deliveredPerMinute": {
+            "phase": 57.2,
+            "measured": 57.2,
+            "total": 572
+          },
+          "perMinute": [
+            40,
+            48,
+            64,
+            56,
+            64,
+            60,
+            60,
+            60,
+            60,
+            60
+          ],
+          "fedPerMinute": 60,
+          "providerLevels": {
+            "atStart": 0,
+            "atMeasureStart": 0,
+            "atEnd": 12
+          },
+          "providerDrift": 12,
+          "chestLevelsAtEnd": {
+            "N": 0,
+            "W": 0,
+            "E": 0
+          },
+          "conservation": {
+            "fedTotal": 600,
+            "provider": 12,
+            "chests": 0,
+            "inRobots": 16,
+            "taken": 572,
+            "sum": 600
+          },
+          "battery": {
+            "minEnergyJ": 156310.85609475974,
+            "minLoadedEnergyJ": 156310.85609475974,
+            "zeroEnergySamples": 0,
+            "chargingSamplesWithCargo": 2288,
+            "chargingSamplesMidRoute": 2288,
+            "chargingSamplesEmpty": 925,
+            "batteryJ": 1500000
+          },
+          "robotsInFlightMean": 4.103611111111111,
+          "robotsSeen": 10,
+          "events": {},
+          "network": {
+            "count": 1,
+            "ids": [
+              2
+            ],
+            "maxCells": 18,
+            "roboports": [
+              {
+                "x": 173,
+                "y": 68,
+                "network": 2
+              },
+              {
+                "x": 173,
+                "y": 36,
+                "network": 2
+              },
+              {
+                "x": 205,
+                "y": 10,
+                "network": 2
+              },
+              {
+                "x": 176,
+                "y": -24,
+                "network": 2
+              },
+              {
+                "x": 126,
+                "y": -24,
+                "network": 2
+              },
+              {
+                "x": 92,
+                "y": -3,
+                "network": 2
+              },
+              {
+                "x": 56,
+                "y": -3,
+                "network": 2
+              },
+              {
+                "x": 7,
+                "y": 47,
+                "network": 2
+              },
+              {
+                "x": 7,
+                "y": 97,
+                "network": 2
+              },
+              {
+                "x": 57,
+                "y": 146,
+                "network": 2
+              },
+              {
+                "x": 95,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 127,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 159,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 189,
+                "y": 155,
+                "network": 2
+              },
+              {
+                "x": 176,
+                "y": 126,
+                "network": 2
+              },
+              {
+                "x": 190,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 63,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 106,
+                "y": 140,
+                "network": 2
+              }
+            ]
+          },
+          "chestMinuteMinimum": 0
+        },
+        {
+          "name": "steady",
+          "minutes": 10,
+          "measuredFromMinute": 0,
+          "measuredMinutes": 10,
+          "feed": 60,
+          "sink": 60,
+          "bots": 10,
+          "deliveredPerMinute": {
+            "phase": 60,
+            "measured": 60,
+            "total": 600
+          },
+          "perMinute": [
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60
+          ],
+          "fedPerMinute": 60,
+          "providerLevels": {
+            "atStart": 12,
+            "atMeasureStart": 12,
+            "atEnd": 12
+          },
+          "providerDrift": 0,
+          "chestLevelsAtEnd": {
+            "N": 0,
+            "W": 0,
+            "E": 0
+          },
+          "conservation": {
+            "fedTotal": 1200,
+            "provider": 12,
+            "chests": 0,
+            "inRobots": 16,
+            "taken": 1172,
+            "sum": 1200
+          },
+          "battery": {
+            "minEnergyJ": 156310.85609475974,
+            "minLoadedEnergyJ": 156310.85609475974,
+            "zeroEnergySamples": 0,
+            "chargingSamplesWithCargo": 2550,
+            "chargingSamplesMidRoute": 2550,
+            "chargingSamplesEmpty": 910,
+            "batteryJ": 1500000
+          },
+          "robotsInFlightMean": 4.336111111111111,
+          "robotsSeen": 10,
+          "events": {},
+          "network": {
+            "count": 1,
+            "ids": [
+              2
+            ],
+            "maxCells": 18,
+            "roboports": [
+              {
+                "x": 173,
+                "y": 68,
+                "network": 2
+              },
+              {
+                "x": 173,
+                "y": 36,
+                "network": 2
+              },
+              {
+                "x": 205,
+                "y": 10,
+                "network": 2
+              },
+              {
+                "x": 176,
+                "y": -24,
+                "network": 2
+              },
+              {
+                "x": 126,
+                "y": -24,
+                "network": 2
+              },
+              {
+                "x": 92,
+                "y": -3,
+                "network": 2
+              },
+              {
+                "x": 56,
+                "y": -3,
+                "network": 2
+              },
+              {
+                "x": 7,
+                "y": 47,
+                "network": 2
+              },
+              {
+                "x": 7,
+                "y": 97,
+                "network": 2
+              },
+              {
+                "x": 57,
+                "y": 146,
+                "network": 2
+              },
+              {
+                "x": 95,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 127,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 159,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 189,
+                "y": 155,
+                "network": 2
+              },
+              {
+                "x": 176,
+                "y": 126,
+                "network": 2
+              },
+              {
+                "x": 190,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 63,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 106,
+                "y": 140,
+                "network": 2
+              }
+            ]
+          },
+          "chestMinuteMinimum": 0
+        },
+        {
+          "name": "roboport removed",
+          "minutes": 15,
+          "measuredFromMinute": 5,
+          "measuredMinutes": 10,
+          "feed": 60,
+          "sink": 60,
+          "bots": 10,
+          "deliveredPerMinute": {
+            "phase": 60,
+            "measured": 60,
+            "total": 900
+          },
+          "perMinute": [
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60
+          ],
+          "fedPerMinute": 60,
+          "providerLevels": {
+            "atStart": 12,
+            "atMeasureStart": 12,
+            "atEnd": 12
+          },
+          "providerDrift": 0,
+          "chestLevelsAtEnd": {
+            "N": 0,
+            "W": 0,
+            "E": 0
+          },
+          "conservation": {
+            "fedTotal": 2100,
+            "provider": 12,
+            "chests": 0,
+            "inRobots": 16,
+            "taken": 2072,
+            "sum": 2100
+          },
+          "battery": {
+            "minEnergyJ": 53072.49342426754,
+            "minLoadedEnergyJ": 53072.49342426754,
+            "zeroEnergySamples": 0,
+            "chargingSamplesWithCargo": 3867,
+            "chargingSamplesMidRoute": 3867,
+            "chargingSamplesEmpty": 1104,
+            "batteryJ": 1500000
+          },
+          "robotsInFlightMean": 4.101296296296296,
+          "robotsSeen": 10,
+          "events": [
+            {
+              "tick": 1,
+              "kind": "roboport removed",
+              "x": 176,
+              "y": 126,
+              "networkAfter": {
+                "count": 1,
+                "ids": [
+                  2
+                ],
+                "maxCells": 17,
+                "roboports": [
+                  {
+                    "x": 173,
+                    "y": 68,
+                    "network": 2
+                  },
+                  {
+                    "x": 173,
+                    "y": 36,
+                    "network": 2
+                  },
+                  {
+                    "x": 205,
+                    "y": 10,
+                    "network": 2
+                  },
+                  {
+                    "x": 176,
+                    "y": -24,
+                    "network": 2
+                  },
+                  {
+                    "x": 126,
+                    "y": -24,
+                    "network": 2
+                  },
+                  {
+                    "x": 92,
+                    "y": -3,
+                    "network": 2
+                  },
+                  {
+                    "x": 56,
+                    "y": -3,
+                    "network": 2
+                  },
+                  {
+                    "x": 7,
+                    "y": 47,
+                    "network": 2
+                  },
+                  {
+                    "x": 7,
+                    "y": 97,
+                    "network": 2
+                  },
+                  {
+                    "x": 57,
+                    "y": 146,
+                    "network": 2
+                  },
+                  {
+                    "x": 95,
+                    "y": 189,
+                    "network": 2
+                  },
+                  {
+                    "x": 127,
+                    "y": 189,
+                    "network": 2
+                  },
+                  {
+                    "x": 159,
+                    "y": 189,
+                    "network": 2
+                  },
+                  {
+                    "x": 189,
+                    "y": 155,
+                    "network": 2
+                  },
+                  {
+                    "x": 190,
+                    "y": 189,
+                    "network": 2
+                  },
+                  {
+                    "x": 63,
+                    "y": 189,
+                    "network": 2
+                  },
+                  {
+                    "x": 106,
+                    "y": 140,
+                    "network": 2
+                  }
+                ]
+              }
+            }
+          ],
+          "network": {
+            "count": 1,
+            "ids": [
+              2
+            ],
+            "maxCells": 17,
+            "roboports": [
+              {
+                "x": 173,
+                "y": 68,
+                "network": 2
+              },
+              {
+                "x": 173,
+                "y": 36,
+                "network": 2
+              },
+              {
+                "x": 205,
+                "y": 10,
+                "network": 2
+              },
+              {
+                "x": 176,
+                "y": -24,
+                "network": 2
+              },
+              {
+                "x": 126,
+                "y": -24,
+                "network": 2
+              },
+              {
+                "x": 92,
+                "y": -3,
+                "network": 2
+              },
+              {
+                "x": 56,
+                "y": -3,
+                "network": 2
+              },
+              {
+                "x": 7,
+                "y": 47,
+                "network": 2
+              },
+              {
+                "x": 7,
+                "y": 97,
+                "network": 2
+              },
+              {
+                "x": 57,
+                "y": 146,
+                "network": 2
+              },
+              {
+                "x": 95,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 127,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 159,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 189,
+                "y": 155,
+                "network": 2
+              },
+              {
+                "x": 190,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 63,
+                "y": 189,
+                "network": 2
+              },
+              {
+                "x": 106,
+                "y": 140,
+                "network": 2
+              }
+            ]
+          },
+          "chestMinuteMinimum": 0,
+          "recovery": {
+            "target": 60,
+            "share": 0.95,
+            "secondsToReach": 60,
+            "windowSeconds": 60,
+            "fromSecond": 0
+          }
+        }
+      ],
+      "network": {
+        "count": 1,
+        "ids": [
+          2
+        ],
+        "maxCells": 18,
+        "roboports": [
+          {
+            "x": 173,
+            "y": 68,
+            "network": 2
+          },
+          {
+            "x": 173,
+            "y": 36,
+            "network": 2
+          },
+          {
+            "x": 205,
+            "y": 10,
+            "network": 2
+          },
+          {
+            "x": 176,
+            "y": -24,
+            "network": 2
+          },
+          {
+            "x": 126,
+            "y": -24,
+            "network": 2
+          },
+          {
+            "x": 92,
+            "y": -3,
+            "network": 2
+          },
+          {
+            "x": 56,
+            "y": -3,
+            "network": 2
+          },
+          {
+            "x": 7,
+            "y": 47,
+            "network": 2
+          },
+          {
+            "x": 7,
+            "y": 97,
+            "network": 2
+          },
+          {
+            "x": 57,
+            "y": 146,
+            "network": 2
+          },
+          {
+            "x": 95,
+            "y": 189,
+            "network": 2
+          },
+          {
+            "x": 127,
+            "y": 189,
+            "network": 2
+          },
+          {
+            "x": 159,
+            "y": 189,
+            "network": 2
+          },
+          {
+            "x": 189,
+            "y": 155,
+            "network": 2
+          },
+          {
+            "x": 176,
+            "y": 126,
+            "network": 2
+          },
+          {
+            "x": 190,
+            "y": 189,
+            "network": 2
+          },
+          {
+            "x": 63,
+            "y": 189,
+            "network": 2
+          },
+          {
+            "x": 106,
+            "y": 140,
+            "network": 2
+          }
+        ]
+      },
+      "force": {
+        "speedModifier": 3.05,
+        "storageBonus": 3
+      },
+      "technologyClosure": [
+        "steam-power",
+        "electronics",
+        "automation-science-pack",
+        "steel-processing",
+        "logistic-science-pack",
+        "advanced-material-processing",
+        "automation",
+        "automation-2",
+        "concrete",
+        "engine",
+        "fluid-handling",
+        "oil-gathering",
+        "oil-processing",
+        "flammables",
+        "plastics",
+        "advanced-circuit",
+        "sulfur-processing",
+        "chemical-science-pack",
+        "advanced-oil-processing",
+        "rocket-fuel",
+        "processing-unit",
+        "lubricant",
+        "electric-engine",
+        "battery",
+        "robotics",
+        "logistic-robotics",
+        "low-density-structure",
+        "advanced-material-processing-2",
+        "rocket-silo",
+        "space-platform",
+        "space-science-pack",
+        "logistic-system",
+        "construction-robotics",
+        "worker-robots-speed-1",
+        "worker-robots-speed-2",
+        "utility-science-pack",
+        "worker-robots-speed-3",
+        "worker-robots-speed-4",
+        "modules",
+        "productivity-module",
+        "logistics",
+        "logistics-2",
+        "railway",
+        "production-science-pack",
+        "worker-robots-speed-5",
+        "worker-robots-speed-6",
+        "worker-robots-storage-1",
+        "worker-robots-storage-2",
+        "worker-robots-storage-3"
+      ],
+      "wallSeconds": 6.656
+    }
+  },
+  "measured": {
+    "steady": {
+      "botsUsed": 10,
+      "deliveredPerMinute": 60,
+      "outputsPerMinute": {
+        "agricultural-science-pack": 60
+      },
+      "inputsPerMinute": {
+        "agricultural-science-pack": 60
+      },
+      "providerDrift": 0,
+      "providerLevels": {
+        "atStart": 12,
+        "atMeasureStart": 12,
+        "atEnd": 12
+      },
+      "chestMinuteMinimum": 0,
+      "robotsInFlightMean": 4.3,
+      "minutes": 30
+    },
+    "battery": {
+      "minEnergyJ": 156310.85609475974,
+      "minLoadedEnergyJ": 156310.85609475974,
+      "batteryJ": 1500000,
+      "zeroEnergySamples": 0,
+      "chargingSamplesWithCargo": 7650,
+      "chargingSamplesMidRoute": 7650,
+      "chargingSamplesEmpty": 2730
+    },
+    "fiveBots": {
+      "botsUsed": 5,
+      "deliveredPerMinute": 36,
+      "perBot": 7.2,
+      "botsForTarget": 9,
+      "robotsInFlightMean": 2.6
+    },
+    "labsBlocked": {
+      "blockedDelivered": 0,
+      "providerGrowth": 496,
+      "conservation": {
+        "fed": 1200,
+        "provider": 508,
+        "chests": 120,
+        "inRobots": 0,
+        "taken": 572
+      },
+      "releasedDeliveredPerMinute": 72.4,
+      "recoverySeconds": 60,
+      "conservationAfter": {
+        "fed": 2100,
+        "provider": 308,
+        "chests": 0,
+        "inRobots": 24,
+        "taken": 1768
+      }
+    },
+    "roboportOff": {
+      "removed": [
+        176,
+        126
+      ],
+      "beforePerMinute": 60,
+      "afterPerMinute": 60,
+      "recoverySeconds": 60,
+      "minEnergyBeforeJ": 156310.85609475974,
+      "minEnergyAfterJ": 53072.49342426754,
+      "networksAfter": 1
+    }
+  }
+}

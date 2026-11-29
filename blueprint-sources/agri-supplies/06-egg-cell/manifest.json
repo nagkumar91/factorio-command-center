@@ -1,0 +1,2326 @@
+{
+  "schema": 1,
+  "id": "06-egg-cell",
+  "revision": 1,
+  "candidateSha256": "d575e520dfcf06d4e0a1e71058e8d0d0f914ef90390732564d39604a2ab1f6fc",
+  "requiredGameVersion": "2.1.25",
+  "prototypeSha256": "67a5eed7f4cc0d0aa3d33b85a690f7d580183762f43075552bc30af81209c0b5",
+  "intendedUse": "the only place pentapod eggs exist: three independent egg lineages in a sealed, laser-guarded yard make agricultural science packs from bioflux and nutrients",
+  "products": [
+    "agricultural-science-pack"
+  ],
+  "targets": {
+    "agricultural-science-pack": 60
+  },
+  "equipment": {
+    "machines": [
+      "biochamber",
+      "assembling-machine-3"
+    ],
+    "inserter": "fast-inserter",
+    "transport": "fast-transport-belt",
+    "modulesPerChamber": 4,
+    "module": "productivity-module-2",
+    "defence": "laser-turret",
+    "quality": "normal"
+  },
+  "footprint": {
+    "bounds": {
+      "left": 0,
+      "top": 0,
+      "right": 25,
+      "bottom": 25
+    },
+    "width": 25,
+    "height": 25,
+    "area": 625,
+    "includes": "every entity: wall ring, gates, chambers, belts, pipes, water station, lasers, controls and panels; external supply and the outside belts, power and bots excluded",
+    "counts": {
+      "arithmetic-combinator": 3,
+      "assembling-machine-3": 1,
+      "biochamber": 9,
+      "boiler": 1,
+      "decider-combinator": 10,
+      "display-panel": 8,
+      "fast-inserter": 45,
+      "fast-splitter": 1,
+      "fast-transport-belt": 82,
+      "fast-underground-belt": 10,
+      "laser-turret": 8,
+      "pipe": 22,
+      "pipe-to-ground": 10,
+      "programmable-speaker": 1,
+      "steam-engine": 1,
+      "steel-chest": 12,
+      "stone-wall": 93,
+      "storage-tank": 1,
+      "substation": 6
+    },
+    "entities": 324
+  },
+  "origin": {
+    "x": 170,
+    "y": 74
+  },
+  "yard": {
+    "x0": 170,
+    "y0": 74,
+    "x1": 194,
+    "y1": 98
+  },
+  "eggCap": 12,
+  "keepAliveMinutes": 10,
+  "inputPorts": [
+    {
+      "id": "IN-1",
+      "item": "bioflux",
+      "kind": "belt",
+      "side": "north",
+      "flow": "south",
+      "entity": 154,
+      "tile": {
+        "x": 7,
+        "y": 0
+      },
+      "world": {
+        "x": 177,
+        "y": 74
+      },
+      "externalContact": {
+        "x": 177,
+        "y": 73
+      },
+      "perMinute": 34.5,
+      "panel": 303,
+      "label": "IN: bioflux 34.5/min"
+    },
+    {
+      "id": "IN-2",
+      "item": "nutrients",
+      "kind": "belt",
+      "side": "north",
+      "flow": "south",
+      "entity": 111,
+      "tile": {
+        "x": 9,
+        "y": 0
+      },
+      "world": {
+        "x": 179,
+        "y": 74
+      },
+      "externalContact": {
+        "x": 179,
+        "y": 73
+      },
+      "perMinute": 902.8,
+      "panel": 304,
+      "label": "IN: nutrients 902.8/min",
+      "perLaneNote": "one lane of a turbo belt or both of a fast belt"
+    }
+  ],
+  "handFedInputs": [
+    {
+      "id": "IN-3",
+      "item": "water-barrel",
+      "kind": "chests",
+      "entities": [
+        {
+          "entity": 285,
+          "world": {
+            "x": 191,
+            "y": 95
+          },
+          "tile": {
+            "x": 21,
+            "y": 21
+          }
+        },
+        {
+          "entity": 287,
+          "world": {
+            "x": 192,
+            "y": 95
+          },
+          "tile": {
+            "x": 22,
+            "y": 21
+          }
+        },
+        {
+          "entity": 289,
+          "world": {
+            "x": 193,
+            "y": 95
+          },
+          "tile": {
+            "x": 23,
+            "y": 21
+          }
+        }
+      ],
+      "perMinute": 23.8,
+      "hourlyBarrels": 1427,
+      "stackSlots": 144,
+      "barrelsHeld": 1440
+    }
+  ],
+  "outputPorts": [
+    {
+      "id": "OUT-1",
+      "item": "agricultural-science-pack",
+      "kind": "belt",
+      "side": "east",
+      "flow": "east",
+      "entity": 203,
+      "tile": {
+        "x": 24,
+        "y": 12
+      },
+      "world": {
+        "x": 194,
+        "y": 86
+      },
+      "externalContact": {
+        "x": 195,
+        "y": 86
+      },
+      "perMinute": 60,
+      "panel": 305,
+      "label": "OUT: agricultural-science-pack 60/min"
+    }
+  ],
+  "packOutputs": [
+    {
+      "lineage": "A",
+      "inserter": 207,
+      "inserterWorld": {
+        "x": 186,
+        "y": 80
+      },
+      "beltEntity": 184,
+      "beltWorld": {
+        "x": 187,
+        "y": 80
+      },
+      "perMinute": 20
+    },
+    {
+      "lineage": "B",
+      "inserter": 211,
+      "inserterWorld": {
+        "x": 186,
+        "y": 86
+      },
+      "beltEntity": 190,
+      "beltWorld": {
+        "x": 187,
+        "y": 86
+      },
+      "perMinute": 20
+    },
+    {
+      "lineage": "C",
+      "inserter": 215,
+      "inserterWorld": {
+        "x": 186,
+        "y": 92
+      },
+      "beltEntity": 191,
+      "beltWorld": {
+        "x": 187,
+        "y": 92
+      },
+      "perMinute": 20
+    }
+  ],
+  "power": {
+    "entry": 297,
+    "panel": 306,
+    "label": "POWER: connect substation",
+    "externalPole": {
+      "x": 14,
+      "y": -2
+    },
+    "externalPoleWorld": {
+      "x": 184,
+      "y": 72
+    },
+    "poles": [
+      297,
+      298,
+      299,
+      300,
+      301,
+      302
+    ]
+  },
+  "machines": [
+    {
+      "entity": 102,
+      "name": "biochamber",
+      "recipe": "pentapod-egg",
+      "role": "egg",
+      "lineage": "A",
+      "key": "e1",
+      "tile": {
+        "x": 5,
+        "y": 5
+      },
+      "world": {
+        "x": 175,
+        "y": 79
+      },
+      "direction": 0,
+      "modules": 4
+    },
+    {
+      "entity": 103,
+      "name": "biochamber",
+      "recipe": "pentapod-egg",
+      "role": "egg",
+      "lineage": "A",
+      "key": "e2",
+      "tile": {
+        "x": 9,
+        "y": 5
+      },
+      "world": {
+        "x": 179,
+        "y": 79
+      },
+      "direction": 0,
+      "modules": 4
+    },
+    {
+      "entity": 104,
+      "name": "biochamber",
+      "recipe": "agricultural-science-pack",
+      "role": "pack",
+      "lineage": "A",
+      "key": "p",
+      "tile": {
+        "x": 13,
+        "y": 5
+      },
+      "world": {
+        "x": 183,
+        "y": 79
+      },
+      "direction": 0,
+      "modules": 4
+    },
+    {
+      "entity": 105,
+      "name": "biochamber",
+      "recipe": "pentapod-egg",
+      "role": "egg",
+      "lineage": "B",
+      "key": "e1",
+      "tile": {
+        "x": 5,
+        "y": 11
+      },
+      "world": {
+        "x": 175,
+        "y": 85
+      },
+      "direction": 8,
+      "modules": 4
+    },
+    {
+      "entity": 106,
+      "name": "biochamber",
+      "recipe": "pentapod-egg",
+      "role": "egg",
+      "lineage": "B",
+      "key": "e2",
+      "tile": {
+        "x": 9,
+        "y": 11
+      },
+      "world": {
+        "x": 179,
+        "y": 85
+      },
+      "direction": 8,
+      "modules": 4
+    },
+    {
+      "entity": 107,
+      "name": "biochamber",
+      "recipe": "agricultural-science-pack",
+      "role": "pack",
+      "lineage": "B",
+      "key": "p",
+      "tile": {
+        "x": 13,
+        "y": 11
+      },
+      "world": {
+        "x": 183,
+        "y": 85
+      },
+      "direction": 0,
+      "modules": 4
+    },
+    {
+      "entity": 108,
+      "name": "biochamber",
+      "recipe": "pentapod-egg",
+      "role": "egg",
+      "lineage": "C",
+      "key": "e1",
+      "tile": {
+        "x": 5,
+        "y": 17
+      },
+      "world": {
+        "x": 175,
+        "y": 91
+      },
+      "direction": 0,
+      "modules": 4
+    },
+    {
+      "entity": 109,
+      "name": "biochamber",
+      "recipe": "pentapod-egg",
+      "role": "egg",
+      "lineage": "C",
+      "key": "e2",
+      "tile": {
+        "x": 9,
+        "y": 17
+      },
+      "world": {
+        "x": 179,
+        "y": 91
+      },
+      "direction": 0,
+      "modules": 4
+    },
+    {
+      "entity": 110,
+      "name": "biochamber",
+      "recipe": "agricultural-science-pack",
+      "role": "pack",
+      "lineage": "C",
+      "key": "p",
+      "tile": {
+        "x": 13,
+        "y": 17
+      },
+      "world": {
+        "x": 183,
+        "y": 91
+      },
+      "direction": 0,
+      "modules": 4
+    }
+  ],
+  "roles": {
+    "1": {
+      "role": "wall"
+    },
+    "2": {
+      "role": "wall"
+    },
+    "3": {
+      "role": "wall"
+    },
+    "4": {
+      "role": "wall"
+    },
+    "5": {
+      "role": "wall"
+    },
+    "6": {
+      "role": "wall"
+    },
+    "7": {
+      "role": "wall"
+    },
+    "8": {
+      "role": "wall"
+    },
+    "9": {
+      "role": "wall"
+    },
+    "10": {
+      "role": "wall"
+    },
+    "11": {
+      "role": "wall"
+    },
+    "12": {
+      "role": "wall"
+    },
+    "13": {
+      "role": "wall"
+    },
+    "14": {
+      "role": "wall"
+    },
+    "15": {
+      "role": "wall"
+    },
+    "16": {
+      "role": "wall"
+    },
+    "17": {
+      "role": "wall"
+    },
+    "18": {
+      "role": "wall"
+    },
+    "19": {
+      "role": "wall"
+    },
+    "20": {
+      "role": "wall"
+    },
+    "21": {
+      "role": "wall"
+    },
+    "22": {
+      "role": "wall"
+    },
+    "23": {
+      "role": "wall"
+    },
+    "24": {
+      "role": "wall"
+    },
+    "25": {
+      "role": "wall"
+    },
+    "26": {
+      "role": "wall"
+    },
+    "27": {
+      "role": "wall"
+    },
+    "28": {
+      "role": "wall"
+    },
+    "29": {
+      "role": "wall"
+    },
+    "30": {
+      "role": "wall"
+    },
+    "31": {
+      "role": "wall"
+    },
+    "32": {
+      "role": "wall"
+    },
+    "33": {
+      "role": "wall"
+    },
+    "34": {
+      "role": "wall"
+    },
+    "35": {
+      "role": "wall"
+    },
+    "36": {
+      "role": "wall"
+    },
+    "37": {
+      "role": "wall"
+    },
+    "38": {
+      "role": "wall"
+    },
+    "39": {
+      "role": "wall"
+    },
+    "40": {
+      "role": "wall"
+    },
+    "41": {
+      "role": "wall"
+    },
+    "42": {
+      "role": "wall"
+    },
+    "43": {
+      "role": "wall"
+    },
+    "44": {
+      "role": "wall"
+    },
+    "45": {
+      "role": "wall"
+    },
+    "46": {
+      "role": "wall"
+    },
+    "47": {
+      "role": "wall"
+    },
+    "48": {
+      "role": "wall"
+    },
+    "49": {
+      "role": "wall"
+    },
+    "50": {
+      "role": "wall"
+    },
+    "51": {
+      "role": "wall"
+    },
+    "52": {
+      "role": "wall"
+    },
+    "53": {
+      "role": "wall"
+    },
+    "54": {
+      "role": "wall"
+    },
+    "55": {
+      "role": "wall"
+    },
+    "56": {
+      "role": "wall"
+    },
+    "57": {
+      "role": "wall"
+    },
+    "58": {
+      "role": "wall"
+    },
+    "59": {
+      "role": "wall"
+    },
+    "60": {
+      "role": "wall"
+    },
+    "61": {
+      "role": "wall"
+    },
+    "62": {
+      "role": "wall"
+    },
+    "63": {
+      "role": "wall"
+    },
+    "64": {
+      "role": "wall"
+    },
+    "65": {
+      "role": "wall"
+    },
+    "66": {
+      "role": "wall"
+    },
+    "67": {
+      "role": "wall"
+    },
+    "68": {
+      "role": "wall"
+    },
+    "69": {
+      "role": "wall"
+    },
+    "70": {
+      "role": "wall"
+    },
+    "71": {
+      "role": "wall"
+    },
+    "72": {
+      "role": "wall"
+    },
+    "73": {
+      "role": "wall"
+    },
+    "74": {
+      "role": "wall"
+    },
+    "75": {
+      "role": "wall"
+    },
+    "76": {
+      "role": "wall"
+    },
+    "77": {
+      "role": "wall"
+    },
+    "78": {
+      "role": "wall"
+    },
+    "79": {
+      "role": "wall"
+    },
+    "80": {
+      "role": "wall"
+    },
+    "81": {
+      "role": "wall"
+    },
+    "82": {
+      "role": "wall"
+    },
+    "83": {
+      "role": "wall"
+    },
+    "84": {
+      "role": "wall"
+    },
+    "85": {
+      "role": "wall"
+    },
+    "86": {
+      "role": "wall"
+    },
+    "87": {
+      "role": "wall"
+    },
+    "88": {
+      "role": "wall"
+    },
+    "89": {
+      "role": "wall"
+    },
+    "90": {
+      "role": "wall"
+    },
+    "91": {
+      "role": "wall"
+    },
+    "92": {
+      "role": "wall"
+    },
+    "93": {
+      "role": "wall"
+    },
+    "94": {
+      "role": "laser"
+    },
+    "95": {
+      "role": "laser"
+    },
+    "96": {
+      "role": "laser"
+    },
+    "97": {
+      "role": "laser"
+    },
+    "98": {
+      "role": "laser"
+    },
+    "99": {
+      "role": "laser"
+    },
+    "100": {
+      "role": "laser"
+    },
+    "101": {
+      "role": "laser"
+    },
+    "102": {
+      "role": "egg",
+      "lineage": "A",
+      "key": "e1"
+    },
+    "103": {
+      "role": "egg",
+      "lineage": "A",
+      "key": "e2"
+    },
+    "104": {
+      "role": "pack",
+      "lineage": "A",
+      "key": "p"
+    },
+    "105": {
+      "role": "egg",
+      "lineage": "B",
+      "key": "e1"
+    },
+    "106": {
+      "role": "egg",
+      "lineage": "B",
+      "key": "e2"
+    },
+    "107": {
+      "role": "pack",
+      "lineage": "B",
+      "key": "p"
+    },
+    "108": {
+      "role": "egg",
+      "lineage": "C",
+      "key": "e1"
+    },
+    "109": {
+      "role": "egg",
+      "lineage": "C",
+      "key": "e2"
+    },
+    "110": {
+      "role": "pack",
+      "lineage": "C",
+      "key": "p"
+    },
+    "111": {
+      "role": "nutrient-belt"
+    },
+    "112": {
+      "role": "nutrient-belt"
+    },
+    "113": {
+      "role": "nutrient-belt"
+    },
+    "114": {
+      "role": "nutrient-belt"
+    },
+    "115": {
+      "role": "nutrient-belt"
+    },
+    "116": {
+      "role": "nutrient-belt"
+    },
+    "117": {
+      "role": "nutrient-belt"
+    },
+    "118": {
+      "role": "nutrient-belt"
+    },
+    "119": {
+      "role": "nutrient-belt"
+    },
+    "120": {
+      "role": "nutrient-belt"
+    },
+    "121": {
+      "role": "nutrient-belt"
+    },
+    "122": {
+      "role": "nutrient-belt"
+    },
+    "123": {
+      "role": "nutrient-belt"
+    },
+    "124": {
+      "role": "nutrient-belt"
+    },
+    "125": {
+      "role": "nutrient-belt"
+    },
+    "126": {
+      "role": "nutrient-belt"
+    },
+    "127": {
+      "role": "nutrient-belt"
+    },
+    "128": {
+      "role": "nutrient-belt"
+    },
+    "129": {
+      "role": "nutrient-belt"
+    },
+    "130": {
+      "role": "nutrient-belt"
+    },
+    "131": {
+      "role": "nutrient-belt"
+    },
+    "132": {
+      "role": "nutrient-belt"
+    },
+    "133": {
+      "role": "nutrient-belt"
+    },
+    "134": {
+      "role": "nutrient-belt"
+    },
+    "135": {
+      "role": "nutrient-belt"
+    },
+    "136": {
+      "role": "nutrient-belt"
+    },
+    "137": {
+      "role": "nutrient-belt"
+    },
+    "138": {
+      "role": "nutrient-belt"
+    },
+    "139": {
+      "role": "nutrient-belt"
+    },
+    "140": {
+      "role": "nutrient-belt"
+    },
+    "141": {
+      "role": "nutrient-belt"
+    },
+    "142": {
+      "role": "nutrient-belt"
+    },
+    "143": {
+      "role": "nutrient-belt"
+    },
+    "144": {
+      "role": "nutrient-belt"
+    },
+    "145": {
+      "role": "nutrient-belt"
+    },
+    "146": {
+      "role": "nutrient-belt"
+    },
+    "147": {
+      "role": "nutrient-belt"
+    },
+    "148": {
+      "role": "nutrient-belt"
+    },
+    "149": {
+      "role": "nutrient-belt"
+    },
+    "150": {
+      "role": "nutrient-belt"
+    },
+    "151": {
+      "role": "nutrient-belt"
+    },
+    "152": {
+      "role": "nutrient-belt"
+    },
+    "153": {
+      "role": "nutrient-belt"
+    },
+    "154": {
+      "role": "bioflux-belt"
+    },
+    "155": {
+      "role": "bioflux-belt"
+    },
+    "156": {
+      "role": "bioflux-belt"
+    },
+    "157": {
+      "role": "bioflux-belt"
+    },
+    "158": {
+      "role": "bioflux-belt"
+    },
+    "159": {
+      "role": "bioflux-belt"
+    },
+    "160": {
+      "role": "bioflux-belt"
+    },
+    "161": {
+      "role": "bioflux-belt"
+    },
+    "162": {
+      "role": "bioflux-belt"
+    },
+    "163": {
+      "role": "bioflux-belt"
+    },
+    "164": {
+      "role": "bioflux-belt"
+    },
+    "165": {
+      "role": "bioflux-belt"
+    },
+    "166": {
+      "role": "bioflux-belt"
+    },
+    "167": {
+      "role": "bioflux-belt"
+    },
+    "168": {
+      "role": "bioflux-belt"
+    },
+    "169": {
+      "role": "bioflux-belt"
+    },
+    "170": {
+      "role": "bioflux-belt"
+    },
+    "171": {
+      "role": "bioflux-belt"
+    },
+    "172": {
+      "role": "bioflux-belt"
+    },
+    "173": {
+      "role": "bioflux-belt"
+    },
+    "174": {
+      "role": "bioflux-belt"
+    },
+    "175": {
+      "role": "bioflux-belt"
+    },
+    "176": {
+      "role": "bioflux-belt"
+    },
+    "177": {
+      "role": "bioflux-belt"
+    },
+    "178": {
+      "role": "bioflux-belt"
+    },
+    "179": {
+      "role": "bioflux-belt"
+    },
+    "180": {
+      "role": "bioflux-belt"
+    },
+    "181": {
+      "role": "bioflux-belt"
+    },
+    "182": {
+      "role": "bioflux-belt"
+    },
+    "183": {
+      "role": "bioflux-belt"
+    },
+    "184": {
+      "role": "pack-belt"
+    },
+    "185": {
+      "role": "pack-belt"
+    },
+    "186": {
+      "role": "pack-belt"
+    },
+    "187": {
+      "role": "pack-belt"
+    },
+    "188": {
+      "role": "pack-belt"
+    },
+    "189": {
+      "role": "pack-belt"
+    },
+    "190": {
+      "role": "pack-belt"
+    },
+    "191": {
+      "role": "pack-belt"
+    },
+    "192": {
+      "role": "pack-belt"
+    },
+    "193": {
+      "role": "pack-belt"
+    },
+    "194": {
+      "role": "pack-belt"
+    },
+    "195": {
+      "role": "pack-belt"
+    },
+    "196": {
+      "role": "pack-belt"
+    },
+    "197": {
+      "role": "pack-belt"
+    },
+    "198": {
+      "role": "pack-belt"
+    },
+    "199": {
+      "role": "pack-belt"
+    },
+    "200": {
+      "role": "pack-belt"
+    },
+    "201": {
+      "role": "pack-belt"
+    },
+    "202": {
+      "role": "pack-belt"
+    },
+    "203": {
+      "role": "pack-belt"
+    },
+    "204": {
+      "role": "egg-loop"
+    },
+    "205": {
+      "role": "egg-loop"
+    },
+    "206": {
+      "role": "egg-to-pack"
+    },
+    "207": {
+      "role": "pack-out"
+    },
+    "208": {
+      "role": "egg-loop"
+    },
+    "209": {
+      "role": "egg-loop"
+    },
+    "210": {
+      "role": "egg-to-pack"
+    },
+    "211": {
+      "role": "pack-out"
+    },
+    "212": {
+      "role": "egg-loop"
+    },
+    "213": {
+      "role": "egg-loop"
+    },
+    "214": {
+      "role": "egg-to-pack"
+    },
+    "215": {
+      "role": "pack-out"
+    },
+    "216": {
+      "role": "nutrient-in",
+      "lineage": "A",
+      "key": "e1"
+    },
+    "217": {
+      "role": "nutrient-in",
+      "lineage": "A",
+      "key": "e1"
+    },
+    "218": {
+      "role": "nutrient-in",
+      "lineage": "A",
+      "key": "e2"
+    },
+    "219": {
+      "role": "nutrient-in",
+      "lineage": "A",
+      "key": "e2"
+    },
+    "220": {
+      "role": "nutrient-in",
+      "lineage": "A",
+      "key": "p"
+    },
+    "221": {
+      "role": "nutrient-in",
+      "lineage": "B",
+      "key": "e1"
+    },
+    "222": {
+      "role": "nutrient-in",
+      "lineage": "B",
+      "key": "e1"
+    },
+    "223": {
+      "role": "nutrient-in",
+      "lineage": "B",
+      "key": "e2"
+    },
+    "224": {
+      "role": "nutrient-in",
+      "lineage": "B",
+      "key": "e2"
+    },
+    "225": {
+      "role": "nutrient-in",
+      "lineage": "B",
+      "key": "p"
+    },
+    "226": {
+      "role": "nutrient-in",
+      "lineage": "C",
+      "key": "e1"
+    },
+    "227": {
+      "role": "nutrient-in",
+      "lineage": "C",
+      "key": "e1"
+    },
+    "228": {
+      "role": "nutrient-in",
+      "lineage": "C",
+      "key": "e2"
+    },
+    "229": {
+      "role": "nutrient-in",
+      "lineage": "C",
+      "key": "e2"
+    },
+    "230": {
+      "role": "nutrient-in",
+      "lineage": "C",
+      "key": "p"
+    },
+    "231": {
+      "role": "bioflux-in",
+      "lineage": "A"
+    },
+    "232": {
+      "role": "bioflux-in",
+      "lineage": "B"
+    },
+    "233": {
+      "role": "bioflux-in",
+      "lineage": "C"
+    },
+    "234": {
+      "role": "spoilage-chest"
+    },
+    "235": {
+      "role": "spoilage-chest"
+    },
+    "236": {
+      "role": "spoilage-out",
+      "lineage": "B",
+      "key": "e1"
+    },
+    "237": {
+      "role": "spoilage-out",
+      "lineage": "B",
+      "key": "e2"
+    },
+    "238": {
+      "role": "spoilage-out",
+      "lineage": "C",
+      "key": "e1"
+    },
+    "239": {
+      "role": "spoilage-out",
+      "lineage": "C",
+      "key": "e2"
+    },
+    "240": {
+      "role": "spoilage-chest"
+    },
+    "241": {
+      "role": "spoilage-out",
+      "lineage": "A",
+      "key": "e2"
+    },
+    "242": {
+      "role": "spoilage-chest"
+    },
+    "243": {
+      "role": "spoilage-sink"
+    },
+    "244": {
+      "role": "spoilage-chest"
+    },
+    "245": {
+      "role": "spoilage-sink"
+    },
+    "246": {
+      "role": "boiler"
+    },
+    "247": {
+      "role": "pipe"
+    },
+    "248": {
+      "role": "steam-engine"
+    },
+    "249": {
+      "role": "egg-burner"
+    },
+    "250": {
+      "role": "spoilage-chest"
+    },
+    "251": {
+      "role": "spoilage-out",
+      "lineage": "A",
+      "key": "e1"
+    },
+    "252": {
+      "role": "pipe"
+    },
+    "253": {
+      "role": "pipe"
+    },
+    "254": {
+      "role": "pipe"
+    },
+    "255": {
+      "role": "pipe"
+    },
+    "256": {
+      "role": "pipe"
+    },
+    "257": {
+      "role": "pipe"
+    },
+    "258": {
+      "role": "pipe"
+    },
+    "259": {
+      "role": "pipe"
+    },
+    "260": {
+      "role": "pipe"
+    },
+    "261": {
+      "role": "pipe"
+    },
+    "262": {
+      "role": "pipe"
+    },
+    "263": {
+      "role": "pipe"
+    },
+    "264": {
+      "role": "pipe"
+    },
+    "265": {
+      "role": "pipe"
+    },
+    "266": {
+      "role": "pipe"
+    },
+    "267": {
+      "role": "pipe"
+    },
+    "268": {
+      "role": "pipe"
+    },
+    "269": {
+      "role": "pipe"
+    },
+    "270": {
+      "role": "pipe"
+    },
+    "271": {
+      "role": "pipe"
+    },
+    "272": {
+      "role": "pipe"
+    },
+    "273": {
+      "role": "tank"
+    },
+    "274": {
+      "role": "pipe"
+    },
+    "275": {
+      "role": "pipe"
+    },
+    "276": {
+      "role": "pipe"
+    },
+    "277": {
+      "role": "pipe"
+    },
+    "278": {
+      "role": "pipe"
+    },
+    "279": {
+      "role": "pipe"
+    },
+    "280": {
+      "role": "pipe"
+    },
+    "281": {
+      "role": "pipe"
+    },
+    "282": {
+      "role": "pipe"
+    },
+    "283": {
+      "role": "pipe"
+    },
+    "284": {
+      "role": "unbarrel"
+    },
+    "285": {
+      "role": "barrel-chest"
+    },
+    "286": {
+      "role": "barrel-in"
+    },
+    "287": {
+      "role": "barrel-chest"
+    },
+    "288": {
+      "role": "barrel-in"
+    },
+    "289": {
+      "role": "barrel-chest"
+    },
+    "290": {
+      "role": "barrel-in"
+    },
+    "291": {
+      "role": "barrel-out"
+    },
+    "292": {
+      "role": "return-chest"
+    },
+    "293": {
+      "role": "barrel-out"
+    },
+    "294": {
+      "role": "return-chest"
+    },
+    "295": {
+      "role": "barrel-out"
+    },
+    "296": {
+      "role": "return-chest"
+    },
+    "297": {
+      "role": "substation"
+    },
+    "298": {
+      "role": "substation"
+    },
+    "299": {
+      "role": "substation"
+    },
+    "300": {
+      "role": "substation"
+    },
+    "301": {
+      "role": "substation"
+    },
+    "302": {
+      "role": "substation"
+    },
+    "310": {
+      "role": "control",
+      "what": "timer clock"
+    },
+    "311": {
+      "role": "control",
+      "what": "timer reset"
+    },
+    "312": {
+      "role": "control",
+      "what": "keep-alive pulse"
+    },
+    "313": {
+      "role": "control",
+      "what": "pack idle clock"
+    },
+    "314": {
+      "role": "control",
+      "what": "pack idle gate"
+    },
+    "315": {
+      "role": "control",
+      "what": "pack arm A",
+      "lineage": "A"
+    },
+    "316": {
+      "role": "control",
+      "what": "pack arm B",
+      "lineage": "B"
+    },
+    "317": {
+      "role": "control",
+      "what": "pack arm C",
+      "lineage": "C"
+    },
+    "318": {
+      "role": "control",
+      "what": "burner"
+    },
+    "319": {
+      "role": "control",
+      "what": "lack"
+    },
+    "320": {
+      "role": "control",
+      "what": "alarm clock"
+    },
+    "321": {
+      "role": "control",
+      "what": "alarm gate"
+    },
+    "322": {
+      "role": "control",
+      "what": "alarm"
+    },
+    "323": {
+      "role": "alarm"
+    },
+    "324": {
+      "role": "alarm"
+    }
+  },
+  "routes": [
+    {
+      "inserter": 204,
+      "label": "A: E1 -> E2",
+      "lineage": "A",
+      "sourceEntity": 102,
+      "destEntity": 103,
+      "egg": true
+    },
+    {
+      "inserter": 205,
+      "label": "A: E2 -> E1",
+      "lineage": "A",
+      "sourceEntity": 103,
+      "destEntity": 102,
+      "egg": true
+    },
+    {
+      "inserter": 206,
+      "label": "A: E2 -> P",
+      "lineage": "A",
+      "sourceEntity": 103,
+      "destEntity": 104,
+      "egg": true
+    },
+    {
+      "inserter": 207,
+      "label": "A: P -> pack belt",
+      "lineage": "A",
+      "sourceEntity": 104,
+      "destBelt": [
+        17,
+        6
+      ]
+    },
+    {
+      "inserter": 208,
+      "label": "B: E1 -> E2",
+      "lineage": "B",
+      "sourceEntity": 105,
+      "destEntity": 106,
+      "egg": true
+    },
+    {
+      "inserter": 209,
+      "label": "B: E2 -> E1",
+      "lineage": "B",
+      "sourceEntity": 106,
+      "destEntity": 105,
+      "egg": true
+    },
+    {
+      "inserter": 210,
+      "label": "B: E2 -> P",
+      "lineage": "B",
+      "sourceEntity": 106,
+      "destEntity": 107,
+      "egg": true
+    },
+    {
+      "inserter": 211,
+      "label": "B: P -> pack belt",
+      "lineage": "B",
+      "sourceEntity": 107,
+      "destBelt": [
+        17,
+        12
+      ]
+    },
+    {
+      "inserter": 212,
+      "label": "C: E1 -> E2",
+      "lineage": "C",
+      "sourceEntity": 108,
+      "destEntity": 109,
+      "egg": true
+    },
+    {
+      "inserter": 213,
+      "label": "C: E2 -> E1",
+      "lineage": "C",
+      "sourceEntity": 109,
+      "destEntity": 108,
+      "egg": true
+    },
+    {
+      "inserter": 214,
+      "label": "C: E2 -> P",
+      "lineage": "C",
+      "sourceEntity": 109,
+      "destEntity": 110,
+      "egg": true
+    },
+    {
+      "inserter": 215,
+      "label": "C: P -> pack belt",
+      "lineage": "C",
+      "sourceEntity": 110,
+      "destBelt": [
+        17,
+        18
+      ]
+    },
+    {
+      "inserter": 216,
+      "label": "A: nutrients -> E1",
+      "lineage": "A",
+      "sourceBeltTile": [
+        6,
+        9
+      ],
+      "destEntity": 102,
+      "nutrient": true
+    },
+    {
+      "inserter": 217,
+      "label": "A: nutrients -> E1",
+      "lineage": "A",
+      "sourceBeltTile": [
+        7,
+        9
+      ],
+      "destEntity": 102,
+      "nutrient": true
+    },
+    {
+      "inserter": 218,
+      "label": "A: nutrients -> E2",
+      "lineage": "A",
+      "sourceBeltTile": [
+        9,
+        9
+      ],
+      "destEntity": 103,
+      "nutrient": true
+    },
+    {
+      "inserter": 219,
+      "label": "A: nutrients -> E2",
+      "lineage": "A",
+      "sourceBeltTile": [
+        10,
+        9
+      ],
+      "destEntity": 103,
+      "nutrient": true
+    },
+    {
+      "inserter": 220,
+      "label": "A: nutrients -> P",
+      "lineage": "A",
+      "sourceBeltTile": [
+        14,
+        9
+      ],
+      "destEntity": 104,
+      "nutrient": true
+    },
+    {
+      "inserter": 221,
+      "label": "B: nutrients -> E1",
+      "lineage": "B",
+      "sourceBeltTile": [
+        6,
+        9
+      ],
+      "destEntity": 105,
+      "nutrient": true
+    },
+    {
+      "inserter": 222,
+      "label": "B: nutrients -> E1",
+      "lineage": "B",
+      "sourceBeltTile": [
+        7,
+        9
+      ],
+      "destEntity": 105,
+      "nutrient": true
+    },
+    {
+      "inserter": 223,
+      "label": "B: nutrients -> E2",
+      "lineage": "B",
+      "sourceBeltTile": [
+        9,
+        9
+      ],
+      "destEntity": 106,
+      "nutrient": true
+    },
+    {
+      "inserter": 224,
+      "label": "B: nutrients -> E2",
+      "lineage": "B",
+      "sourceBeltTile": [
+        10,
+        9
+      ],
+      "destEntity": 106,
+      "nutrient": true
+    },
+    {
+      "inserter": 225,
+      "label": "B: nutrients -> P",
+      "lineage": "B",
+      "sourceBeltTile": [
+        14,
+        9
+      ],
+      "destEntity": 107,
+      "nutrient": true
+    },
+    {
+      "inserter": 226,
+      "label": "C: nutrients -> E1",
+      "lineage": "C",
+      "sourceBeltTile": [
+        6,
+        21
+      ],
+      "destEntity": 108,
+      "nutrient": true
+    },
+    {
+      "inserter": 227,
+      "label": "C: nutrients -> E1",
+      "lineage": "C",
+      "sourceBeltTile": [
+        7,
+        21
+      ],
+      "destEntity": 108,
+      "nutrient": true
+    },
+    {
+      "inserter": 228,
+      "label": "C: nutrients -> E2",
+      "lineage": "C",
+      "sourceBeltTile": [
+        9,
+        21
+      ],
+      "destEntity": 109,
+      "nutrient": true
+    },
+    {
+      "inserter": 229,
+      "label": "C: nutrients -> E2",
+      "lineage": "C",
+      "sourceBeltTile": [
+        10,
+        21
+      ],
+      "destEntity": 109,
+      "nutrient": true
+    },
+    {
+      "inserter": 230,
+      "label": "C: nutrients -> P",
+      "lineage": "C",
+      "sourceBeltTile": [
+        14,
+        21
+      ],
+      "destEntity": 110,
+      "nutrient": true
+    },
+    {
+      "inserter": 231,
+      "label": "A: bioflux -> P",
+      "lineage": "A",
+      "sourceBeltTile": [
+        14,
+        3
+      ],
+      "destEntity": 104,
+      "bioflux": true
+    },
+    {
+      "inserter": 232,
+      "label": "B: bioflux -> P",
+      "lineage": "B",
+      "sourceBeltTile": [
+        14,
+        15
+      ],
+      "destEntity": 107,
+      "bioflux": true
+    },
+    {
+      "inserter": 233,
+      "label": "C: bioflux -> P",
+      "lineage": "C",
+      "sourceBeltTile": [
+        14,
+        15
+      ],
+      "destEntity": 110,
+      "bioflux": true
+    },
+    {
+      "inserter": 236,
+      "label": "B: spoilage E1 -> chest",
+      "lineage": "B",
+      "sourceEntity": 105,
+      "destChestTile": [
+        7,
+        15
+      ],
+      "spoilage": true
+    },
+    {
+      "inserter": 237,
+      "label": "B: spoilage E2 -> chest",
+      "lineage": "B",
+      "sourceEntity": 106,
+      "destChestTile": [
+        9,
+        15
+      ],
+      "spoilage": true
+    },
+    {
+      "inserter": 238,
+      "label": "C: spoilage E1 -> chest",
+      "lineage": "C",
+      "sourceEntity": 108,
+      "destChestTile": [
+        7,
+        15
+      ],
+      "spoilage": true
+    },
+    {
+      "inserter": 239,
+      "label": "C: spoilage E2 -> chest",
+      "lineage": "C",
+      "sourceEntity": 109,
+      "destChestTile": [
+        9,
+        15
+      ],
+      "spoilage": true
+    },
+    {
+      "inserter": 241,
+      "label": "A: spoilage E2 -> chest",
+      "lineage": "A",
+      "sourceEntity": 103,
+      "destChestTile": [
+        9,
+        3
+      ],
+      "spoilage": true
+    },
+    {
+      "inserter": 243,
+      "label": "nutrient row north: spoilage -> chest",
+      "sourceBeltTile": [
+        14,
+        9
+      ],
+      "destChestTile": [
+        16,
+        9
+      ],
+      "spoilage": true
+    },
+    {
+      "inserter": 245,
+      "label": "nutrient row south: spoilage -> chest",
+      "sourceBeltTile": [
+        14,
+        21
+      ],
+      "destChestTile": [
+        16,
+        21
+      ],
+      "spoilage": true
+    },
+    {
+      "inserter": 249,
+      "label": "A: E1 -> egg burner (boiler)",
+      "lineage": "A",
+      "sourceEntity": 102,
+      "destEntity": 246,
+      "egg": true,
+      "burner": true
+    },
+    {
+      "inserter": 251,
+      "label": "A: spoilage E1 -> chest",
+      "lineage": "A",
+      "sourceEntity": 102,
+      "destChestTile": [
+        3,
+        6
+      ],
+      "spoilage": true
+    },
+    {
+      "inserter": 286,
+      "label": "barrel chest 191 -> unbarreler",
+      "sourceChestTile": [
+        21,
+        21
+      ],
+      "destEntity": 284,
+      "barrel": true
+    },
+    {
+      "inserter": 288,
+      "label": "barrel chest 192 -> unbarreler",
+      "sourceChestTile": [
+        22,
+        21
+      ],
+      "destEntity": 284,
+      "barrel": true
+    },
+    {
+      "inserter": 290,
+      "label": "barrel chest 193 -> unbarreler",
+      "sourceChestTile": [
+        23,
+        21
+      ],
+      "destEntity": 284,
+      "barrel": true
+    },
+    {
+      "inserter": 291,
+      "label": "unbarreler -> return chest 1",
+      "sourceEntity": 284,
+      "destChestTile": [
+        19,
+        18
+      ],
+      "barrel": true
+    },
+    {
+      "inserter": 293,
+      "label": "return chest 1 -> 2",
+      "sourceChestTile": [
+        19,
+        18
+      ],
+      "destChestTile": [
+        19,
+        20
+      ],
+      "barrel": true
+    },
+    {
+      "inserter": 295,
+      "label": "return chest 2 -> 3",
+      "sourceChestTile": [
+        19,
+        20
+      ],
+      "destChestTile": [
+        19,
+        22
+      ],
+      "barrel": true
+    }
+  ],
+  "controls": {
+    "stage": "circuits",
+    "thresholds": {
+      "LINEAGE_CAP": 3,
+      "LINEAGE_RESERVE": 3,
+      "BURN_ABOVE": 24,
+      "PULSE_TICKS": 840,
+      "PERIOD_TICKS": 36000,
+      "IDLE_TICKS": 3600,
+      "PACK_STOP": 150,
+      "NUTRIENT_SHORT": 120,
+      "WATER_LOW": 5000,
+      "ALARM_TICKS": 7200,
+      "PULSE_SIGNAL_VALUE": -100
+    },
+    "cappedArms": 3,
+    "timer": {
+      "clock": 310,
+      "reset": 311,
+      "pulse": 312,
+      "packIdleClock": 313,
+      "packIdleGate": 314
+    },
+    "packLogic": {
+      "A": {
+        "decider": 315,
+        "arm": 206
+      },
+      "B": {
+        "decider": 316,
+        "arm": 210
+      },
+      "C": {
+        "decider": 317,
+        "arm": 214
+      }
+    },
+    "burner": {
+      "decider": 318,
+      "arm": 249
+    },
+    "alarm": {
+      "lack": 319,
+      "clock": 320,
+      "gate": 321,
+      "alarm": 322,
+      "speaker": 323,
+      "panel": 324
+    },
+    "nets": {
+      "eggs": "green wires through all nine chambers",
+      "lineage": "red wires inside each lineage",
+      "pulse": "green J net through the three return arms"
+    }
+  },
+  "technologyClosure": [
+    "steam-power",
+    "electronics",
+    "automation-science-pack",
+    "steel-processing",
+    "logistic-science-pack",
+    "advanced-material-processing",
+    "automation",
+    "automation-2",
+    "concrete",
+    "engine",
+    "fluid-handling",
+    "oil-gathering",
+    "oil-processing",
+    "flammables",
+    "plastics",
+    "advanced-circuit",
+    "sulfur-processing",
+    "chemical-science-pack",
+    "advanced-oil-processing",
+    "rocket-fuel",
+    "processing-unit",
+    "lubricant",
+    "electric-engine",
+    "battery",
+    "robotics",
+    "logistic-robotics",
+    "low-density-structure",
+    "advanced-material-processing-2",
+    "rocket-silo",
+    "space-platform",
+    "space-science-pack",
+    "space-platform-thruster",
+    "landfill",
+    "planet-discovery-gleba",
+    "agriculture",
+    "yumako",
+    "jellynut",
+    "biochamber",
+    "bioflux",
+    "bioflux-processing",
+    "bacteria-cultivation",
+    "artificial-soil",
+    "agricultural-science-pack",
+    "stone-wall",
+    "laser",
+    "military",
+    "military-2",
+    "military-science-pack",
+    "laser-turret",
+    "logistics",
+    "logistics-2",
+    "fast-inserter",
+    "modules",
+    "speed-module",
+    "productivity-module",
+    "railway",
+    "production-science-pack",
+    "automation-3",
+    "electric-energy-distribution-1",
+    "electric-energy-distribution-2",
+    "circuit-network",
+    "productivity-module-2"
+  ],
+  "requirements": [
+    {
+      "recipe": "agricultural-science-pack",
+      "technology": "agricultural-science-pack"
+    },
+    {
+      "recipe": "stone-wall",
+      "technology": "stone-wall"
+    },
+    {
+      "recipe": "laser-turret",
+      "technology": "laser-turret"
+    },
+    {
+      "recipe": "biochamber",
+      "technology": "biochamber"
+    },
+    {
+      "recipe": "fast-transport-belt",
+      "technology": "logistics-2"
+    },
+    {
+      "recipe": "fast-underground-belt",
+      "technology": "logistics-2"
+    },
+    {
+      "recipe": "fast-splitter",
+      "technology": "logistics-2"
+    },
+    {
+      "recipe": "fast-inserter",
+      "technology": "fast-inserter"
+    },
+    {
+      "recipe": "steel-chest",
+      "technology": "steel-processing"
+    },
+    {
+      "recipe": "boiler",
+      "technology": "steam-power"
+    },
+    {
+      "recipe": "pipe",
+      "technology": "steam-power"
+    },
+    {
+      "recipe": "steam-engine",
+      "technology": "steam-power"
+    },
+    {
+      "recipe": "pipe-to-ground",
+      "technology": "steam-power"
+    },
+    {
+      "recipe": "storage-tank",
+      "technology": "fluid-handling"
+    },
+    {
+      "recipe": "assembling-machine-3",
+      "technology": "automation-3"
+    },
+    {
+      "recipe": "substation",
+      "technology": "electric-energy-distribution-2"
+    },
+    {
+      "recipe": "display-panel",
+      "technology": "circuit-network"
+    },
+    {
+      "recipe": "arithmetic-combinator",
+      "technology": "circuit-network"
+    },
+    {
+      "recipe": "decider-combinator",
+      "technology": "circuit-network"
+    },
+    {
+      "recipe": "programmable-speaker",
+      "technology": "circuit-network"
+    },
+    {
+      "recipe": "pentapod-egg",
+      "technology": "biochamber"
+    },
+    {
+      "recipe": "empty-water-barrel",
+      "technology": "fluid-handling"
+    },
+    {
+      "recipe": "productivity-module-2",
+      "technology": "productivity-module-2"
+    }
+  ],
+  "sizing": {
+    "targets": {
+      "agricultural-science-pack": 60
+    },
+    "speed": 1.2,
+    "productivity": 0.74,
+    "powerW": 1700000,
+    "nutrientsPerSecondWorking": 0.85,
+    "nMod": 4,
+    "eggCraftSeconds": 12.5,
+    "packCraftSeconds": 3.3333333333333335,
+    "eggsPerCraft": 2.74,
+    "netEggsPerCraft": 1.7400000000000002,
+    "packsPerCraft": 1.74,
+    "machines": {
+      "pentapod-egg": 6,
+      "agricultural-science-pack": 3
+    },
+    "craftsPerMinute": {
+      "pentapod-egg": 19.817677368212443,
+      "agricultural-science-pack": 34.48275862068966
+    },
+    "capacityCraftsPerMinute": {
+      "pentapod-egg": 28.8,
+      "agricultural-science-pack": 54
+    },
+    "duty": {
+      "pentapod-egg": 0.6881137975073764,
+      "agricultural-science-pack": 0.6385696040868455
+    },
+    "perMinute": {
+      "agricultural-science-pack": 60.00000000000001,
+      "bioflux": 34.48275862068966,
+      "nutrientsEggIngredient": 594.5303210463733,
+      "nutrientsEggFuel": 210.5628220372572,
+      "nutrientsPackFuel": 97.70114942528737,
+      "water": 1189.0606420927465,
+      "waterBarrels": 23.78121284185493,
+      "netEggs": 34.48275862068966,
+      "nutrients": 902.7942925089178
+    },
+    "perChamber": {
+      "egg": {
+        "nutrients": 134.18219051393842,
+        "water": 198.17677368212443,
+        "waterBarrels": 3.9635354736424886
+      },
+      "pack": {
+        "nutrients": 32.567049808429125,
+        "bioflux": 11.49425287356322,
+        "packs": 20.000000000000004
+      }
+    },
+    "eggSpoilSeconds": 900,
+    "eggSpoilMinutes": 15,
+    "startNutrients": 45,
+    "water": {
+      "barrelWater": 50,
+      "steelChestStacks": 48,
+      "barrelStack": 10,
+      "tank": 25000
+    },
+    "wriggler": {
+      "name": "big-wriggler-pentapod-premature",
+      "max_health": 400,
+      "movement_speed": 0.2,
+      "resistances": [
+        {
+          "percent": 50,
+          "type": "laser"
+        }
+      ],
+      "healing_per_tick": -0.13333333333333333,
+      "collision_box": [
+        [
+          -0.2,
+          -0.2
+        ],
+        [
+          0.2,
+          0.2
+        ]
+      ],
+      "absorptions_to_join_attack": {
+        "spores": 0
+      },
+      "ai_settings": {
+        "allow_try_return_to_spawner": true,
+        "destroy_when_commands_fail": true,
+        "join_attacks": false
+      },
+      "attack_cooldown": 26,
+      "attack_range": 1.8,
+      "attack_amounts": [
+        {
+          "amount": 9,
+          "type": "physical"
+        },
+        {
+          "amount": 9,
+          "type": "poison"
+        }
+      ]
+    }
+  },
+  "status": {
+    "static": "static-audit.json",
+    "native": "native-report.json; qualified only when that report passed for candidateSha256"
+  },
+  "measured": {
+    "outputsPerMinute": {
+      "agricultural-science-pack": 59.5
+    },
+    "inputsPerMinute": {
+      "bioflux": 34.5,
+      "nutrients": 918.3,
+      "water-barrel": 23.6
+    },
+    "steadyTankWater": 25000,
+    "warmUpPacksPerMinute": 55.4,
+    "steady": {
+      "packsPerMinute": 59.5,
+      "bioflux": 34.5,
+      "nutrients": 918.3,
+      "minutes": 30,
+      "eggCraftsPerMinute": 19.7,
+      "packCraftsPerMinute": 34.2,
+      "netEggsPerMinute": 34.2,
+      "eggsMax": 23,
+      "eggsMean": 12.8,
+      "eggsAboveTwelvePercent": 53.8,
+      "oldestEggMinutes": 1.3,
+      "perLineageMax": {
+        "A": 8,
+        "B": 8,
+        "C": 8
+      },
+      "barrelsUsedPerMinute": 23.6
+    },
+    "dry": {
+      "waterInEveryEggChamber": true,
+      "tankWater": 25000,
+      "craftsMade": 0,
+      "barrelsUsed": 606
+    },
+    "ramp": {
+      "marketEggs": 3,
+      "secondsToTotal": {
+        "6": 40,
+        "9": 40,
+        "12": 55
+      },
+      "eggsMax": 23
+    },
+    "stall10": {
+      "eggsMax": 36,
+      "oldestEggMinutes": 8.9,
+      "wrigglers": 0,
+      "packsAfterRelease": 60.4
+    },
+    "hatch": {
+      "wrigglers": 6,
+      "maxSecondsToDie": 2.08,
+      "alive": 0,
+      "chambersLost": 0,
+      "eggsAtAction": 8,
+      "touched": 2
+    },
+    "burst": {
+      "wrigglers": 12,
+      "maxSecondsToDie": 4.1,
+      "alive": 0,
+      "chambersLost": 1,
+      "eggsAtAction": 12,
+      "touched": 12
+    },
+    "killed": {
+      "packsPerMinute": 39.2,
+      "chambersStanding": 6,
+      "eggsMax": 15
+    }
+  },
+  "outputsPerMinute": {
+    "agricultural-science-pack": 59.5
+  },
+  "inputsPerMinute": {
+    "bioflux": 34.5,
+    "nutrients": 918.3,
+    "water-barrel": 23.6
+  }
+}

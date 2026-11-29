@@ -1,0 +1,1125 @@
+{
+  "schema": 1,
+  "id": "07-pack-line",
+  "revision": 1,
+  "candidateSha256": "8a671522ab97e84fbf7da61c67825f6f0b16eae403c82883f20bf1515a0c5df2",
+  "requiredGameVersion": "2.1.25",
+  "prototypeSha256": "d8ac2e8972e7c60901de4eaa9bea17cb4fe0582249c46592b2b6026b337205e3",
+  "intendedUse": "carry bioflux from the bioflux chambers into the three pack chambers of the egg cell and carry the finished agricultural science packs out to one passive provider chest for the lab robots",
+  "products": [
+    "agricultural-science-pack"
+  ],
+  "targets": {
+    "agricultural-science-pack": 60
+  },
+  "equipment": {
+    "inserter": "fast-inserter",
+    "transport": "fast-transport-belt",
+    "underground": "fast-underground-belt",
+    "chest": "passive-provider-chest",
+    "power": "substation",
+    "modules": 0,
+    "beacons": 0,
+    "quality": "normal"
+  },
+  "footprint": {
+    "bounds": {
+      "left": 0,
+      "top": 0,
+      "right": 20,
+      "bottom": 28
+    },
+    "width": 20,
+    "height": 28,
+    "area": 560,
+    "includes": "all entities, panels, substation, belts, chest and lamp; external supply excluded",
+    "counts": {
+      "display-panel": 7,
+      "fast-inserter": 7,
+      "fast-transport-belt": 56,
+      "fast-underground-belt": 8,
+      "passive-provider-chest": 1,
+      "small-lamp": 1,
+      "substation": 1
+    },
+    "entities": 81
+  },
+  "site": {
+    "description": "Factorio 2.1.25 Space Age, save surface nauvis (every surface condition stripped)",
+    "originWorldTile": {
+      "x": 177,
+      "y": 64
+    },
+    "note": "blueprint tile (0,0) is world tile (177,64); world tile = blueprint tile + origin"
+  },
+  "inputPorts": [
+    {
+      "id": "IN-1",
+      "item": "bioflux",
+      "kind": "belt",
+      "side": "north",
+      "flow": "south",
+      "entity": 1,
+      "tile": {
+        "x": 0,
+        "y": 0
+      },
+      "worldTile": {
+        "x": 177,
+        "y": 64
+      },
+      "worldCentre": {
+        "x": 177.5,
+        "y": 64.5
+      },
+      "externalContact": {
+        "x": 0,
+        "y": -1
+      },
+      "approach": [
+        {
+          "x": 0,
+          "y": -1
+        },
+        {
+          "x": 0,
+          "y": -2
+        },
+        {
+          "x": 0,
+          "y": -3
+        }
+      ],
+      "vector": [
+        0,
+        -1
+      ],
+      "panel": 75,
+      "label": "IN: bioflux 34.5/min",
+      "perMinute": 34.5,
+      "maxPerMinute": 54
+    }
+  ],
+  "outputPorts": [
+    {
+      "id": "OUT-1",
+      "item": "agricultural-science-pack",
+      "kind": "chest",
+      "side": "east",
+      "flow": "east",
+      "entity": 72,
+      "tile": {
+        "x": 19,
+        "y": 22
+      },
+      "worldTile": {
+        "x": 196,
+        "y": 86
+      },
+      "worldCentre": {
+        "x": 196.5,
+        "y": 86.5
+      },
+      "externalContact": {
+        "x": 20,
+        "y": 22
+      },
+      "approach": [
+        {
+          "x": 20,
+          "y": 22
+        },
+        {
+          "x": 21,
+          "y": 22
+        },
+        {
+          "x": 22,
+          "y": 22
+        }
+      ],
+      "vector": [
+        1,
+        0
+      ],
+      "panel": 79,
+      "label": "OUT: agricultural-science-pack 60/min",
+      "perMinute": 60,
+      "maxPerMinute": 94
+    }
+  ],
+  "chamberPorts": [
+    {
+      "id": "P-A",
+      "standIn": {
+        "tile": {
+          "x": 3,
+          "y": 19
+        },
+        "size": 3,
+        "worldCentre": {
+          "x": 181.5,
+          "y": 84.5
+        },
+        "note": "pack chamber of the egg cell blueprint (not part of this blueprint)"
+      },
+      "bioflux": {
+        "entity": 65,
+        "tile": {
+          "x": 4,
+          "y": 18
+        },
+        "worldTile": {
+          "x": 181,
+          "y": 82
+        },
+        "worldCentre": {
+          "x": 181.5,
+          "y": 82.5
+        },
+        "item": "bioflux",
+        "direction": "into the chamber",
+        "perMinute": 11.5,
+        "maxPerMinute": 18
+      },
+      "packs": {
+        "entity": 68,
+        "tile": {
+          "x": 4,
+          "y": 22
+        },
+        "worldTile": {
+          "x": 181,
+          "y": 86
+        },
+        "worldCentre": {
+          "x": 181.5,
+          "y": 86.5
+        },
+        "item": "agricultural-science-pack",
+        "direction": "out of the chamber",
+        "perMinute": 20,
+        "maxPerMinute": 31.3
+      },
+      "panel": 76
+    },
+    {
+      "id": "P-B",
+      "standIn": {
+        "tile": {
+          "x": 11,
+          "y": 19
+        },
+        "size": 3,
+        "worldCentre": {
+          "x": 189.5,
+          "y": 84.5
+        },
+        "note": "pack chamber of the egg cell blueprint (not part of this blueprint)"
+      },
+      "bioflux": {
+        "entity": 66,
+        "tile": {
+          "x": 12,
+          "y": 18
+        },
+        "worldTile": {
+          "x": 189,
+          "y": 82
+        },
+        "worldCentre": {
+          "x": 189.5,
+          "y": 82.5
+        },
+        "item": "bioflux",
+        "direction": "into the chamber",
+        "perMinute": 11.5,
+        "maxPerMinute": 18
+      },
+      "packs": {
+        "entity": 69,
+        "tile": {
+          "x": 12,
+          "y": 22
+        },
+        "worldTile": {
+          "x": 189,
+          "y": 86
+        },
+        "worldCentre": {
+          "x": 189.5,
+          "y": 86.5
+        },
+        "item": "agricultural-science-pack",
+        "direction": "out of the chamber",
+        "perMinute": 20,
+        "maxPerMinute": 31.3
+      },
+      "panel": 78
+    },
+    {
+      "id": "P-C",
+      "standIn": {
+        "tile": {
+          "x": 3,
+          "y": 27
+        },
+        "size": 3,
+        "worldCentre": {
+          "x": 181.5,
+          "y": 92.5
+        },
+        "note": "pack chamber of the egg cell blueprint (not part of this blueprint)"
+      },
+      "bioflux": {
+        "entity": 67,
+        "tile": {
+          "x": 4,
+          "y": 26
+        },
+        "worldTile": {
+          "x": 181,
+          "y": 90
+        },
+        "worldCentre": {
+          "x": 181.5,
+          "y": 90.5
+        },
+        "item": "bioflux",
+        "direction": "into the chamber",
+        "perMinute": 11.5,
+        "maxPerMinute": 18
+      },
+      "packs": {
+        "entity": 70,
+        "tile": {
+          "x": 3,
+          "y": 26
+        },
+        "worldTile": {
+          "x": 180,
+          "y": 90
+        },
+        "worldCentre": {
+          "x": 180.5,
+          "y": 90.5
+        },
+        "item": "agricultural-science-pack",
+        "direction": "out of the chamber",
+        "perMinute": 20,
+        "maxPerMinute": 31.3
+      },
+      "panel": 77
+    }
+  ],
+  "standIns": [
+    {
+      "id": "P-A",
+      "tile": {
+        "x": 3,
+        "y": 19,
+        "size": 3
+      },
+      "center": {
+        "x": 4.5,
+        "y": 20.5
+      },
+      "world": {
+        "x": 181.5,
+        "y": 84.5
+      },
+      "feed": 65,
+      "out": 68,
+      "panel": 76,
+      "perMinuteBioflux": 11.5,
+      "perMinutePacks": 20,
+      "maxBioflux": 18,
+      "maxPacks": 31.3
+    },
+    {
+      "id": "P-B",
+      "tile": {
+        "x": 11,
+        "y": 19,
+        "size": 3
+      },
+      "center": {
+        "x": 12.5,
+        "y": 20.5
+      },
+      "world": {
+        "x": 189.5,
+        "y": 84.5
+      },
+      "feed": 66,
+      "out": 69,
+      "panel": 78,
+      "perMinuteBioflux": 11.5,
+      "perMinutePacks": 20,
+      "maxBioflux": 18,
+      "maxPacks": 31.3
+    },
+    {
+      "id": "P-C",
+      "tile": {
+        "x": 3,
+        "y": 27,
+        "size": 3
+      },
+      "center": {
+        "x": 4.5,
+        "y": 28.5
+      },
+      "world": {
+        "x": 181.5,
+        "y": 92.5
+      },
+      "feed": 67,
+      "out": 70,
+      "panel": 77,
+      "perMinuteBioflux": 11.5,
+      "perMinutePacks": 20,
+      "maxBioflux": 18,
+      "maxPacks": 31.3
+    }
+  ],
+  "alarm": {
+    "lamp": 73,
+    "chest": 72,
+    "panel": 80,
+    "label": "ALARM: lamp on above 80% of the chest (7680 of 9600 packs)",
+    "signal": "agricultural-science-pack",
+    "above": 7679,
+    "shareOfCapacity": 0.8
+  },
+  "gates": {
+    "north": {
+      "entity": 11,
+      "world": {
+        "x": 177,
+        "y": 74
+      }
+    },
+    "east": {
+      "entity": 64,
+      "world": {
+        "x": 194,
+        "y": 86
+      }
+    }
+  },
+  "power": {
+    "entry": 74,
+    "panel": 81,
+    "label": "POWER: connect substation",
+    "externalPole": {
+      "x": 12,
+      "y": 30
+    },
+    "poles": [
+      74
+    ]
+  },
+  "routes": [
+    {
+      "inserter": 65,
+      "label": "bioflux belt -> pack chamber P-A (bioflux only)",
+      "kind": "feed",
+      "chamber": "P-A",
+      "pickup": {
+        "belts": [
+          21
+        ]
+      },
+      "drop": {
+        "standIn": "P-A"
+      },
+      "filters": [
+        "bioflux"
+      ]
+    },
+    {
+      "inserter": 68,
+      "label": "pack chamber P-A -> pack collector (packs, and their spoilage)",
+      "kind": "pack",
+      "chamber": "P-A",
+      "pickup": {
+        "standIn": "P-A"
+      },
+      "drop": {
+        "belts": [
+          50
+        ]
+      },
+      "filters": [
+        "agricultural-science-pack",
+        "spoilage"
+      ]
+    },
+    {
+      "inserter": 66,
+      "label": "bioflux belt -> pack chamber P-B (bioflux only)",
+      "kind": "feed",
+      "chamber": "P-B",
+      "pickup": {
+        "belts": [
+          25
+        ]
+      },
+      "drop": {
+        "standIn": "P-B"
+      },
+      "filters": [
+        "bioflux"
+      ]
+    },
+    {
+      "inserter": 69,
+      "label": "pack chamber P-B -> pack collector (packs, and their spoilage)",
+      "kind": "pack",
+      "chamber": "P-B",
+      "pickup": {
+        "standIn": "P-B"
+      },
+      "drop": {
+        "belts": [
+          58
+        ]
+      },
+      "filters": [
+        "agricultural-science-pack",
+        "spoilage"
+      ]
+    },
+    {
+      "inserter": 67,
+      "label": "bioflux belt -> pack chamber P-C (bioflux only)",
+      "kind": "feed",
+      "chamber": "P-C",
+      "pickup": {
+        "belts": [
+          46
+        ]
+      },
+      "drop": {
+        "standIn": "P-C"
+      },
+      "filters": [
+        "bioflux"
+      ]
+    },
+    {
+      "inserter": 70,
+      "label": "pack chamber P-C -> pack collector (packs, and their spoilage)",
+      "kind": "pack",
+      "chamber": "P-C",
+      "pickup": {
+        "standIn": "P-C"
+      },
+      "drop": {
+        "belts": [
+          47
+        ]
+      },
+      "filters": [
+        "agricultural-science-pack",
+        "spoilage"
+      ]
+    },
+    {
+      "inserter": 71,
+      "label": "pack collector (gate) -> passive provider chest",
+      "kind": "chest",
+      "pickup": {
+        "belts": [
+          64
+        ]
+      },
+      "drop": {
+        "chest": 72
+      }
+    }
+  ],
+  "wires": [
+    [
+      72,
+      1,
+      73,
+      1
+    ]
+  ],
+  "technologyClosure": [
+    "steam-power",
+    "electronics",
+    "automation-science-pack",
+    "steel-processing",
+    "logistic-science-pack",
+    "advanced-material-processing",
+    "automation",
+    "automation-2",
+    "concrete",
+    "engine",
+    "fluid-handling",
+    "oil-gathering",
+    "oil-processing",
+    "flammables",
+    "plastics",
+    "advanced-circuit",
+    "sulfur-processing",
+    "chemical-science-pack",
+    "advanced-oil-processing",
+    "rocket-fuel",
+    "processing-unit",
+    "lubricant",
+    "electric-engine",
+    "battery",
+    "robotics",
+    "logistic-robotics",
+    "low-density-structure",
+    "advanced-material-processing-2",
+    "rocket-silo",
+    "space-platform",
+    "space-science-pack",
+    "space-platform-thruster",
+    "landfill",
+    "planet-discovery-gleba",
+    "agriculture",
+    "yumako",
+    "jellynut",
+    "biochamber",
+    "bioflux",
+    "bioflux-processing",
+    "bacteria-cultivation",
+    "artificial-soil",
+    "agricultural-science-pack",
+    "logistics",
+    "logistics-2",
+    "fast-inserter",
+    "construction-robotics",
+    "lamp",
+    "electric-energy-distribution-1",
+    "electric-energy-distribution-2",
+    "circuit-network"
+  ],
+  "requirements": [
+    {
+      "recipe": "agricultural-science-pack",
+      "technology": "agricultural-science-pack"
+    },
+    {
+      "recipe": "fast-transport-belt",
+      "technology": "logistics-2"
+    },
+    {
+      "recipe": "fast-underground-belt",
+      "technology": "logistics-2"
+    },
+    {
+      "recipe": "fast-inserter",
+      "technology": "fast-inserter"
+    },
+    {
+      "recipe": "passive-provider-chest",
+      "technology": "construction-robotics"
+    },
+    {
+      "recipe": "small-lamp",
+      "technology": "lamp"
+    },
+    {
+      "recipe": "substation",
+      "technology": "electric-energy-distribution-2"
+    },
+    {
+      "recipe": "display-panel",
+      "technology": "circuit-network"
+    }
+  ],
+  "beltLengths": {
+    "bioflux": 46,
+    "collector": 18
+  },
+  "beltOrder": {
+    "bioflux": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "collector": [
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64
+    ]
+  },
+  "sizing": {
+    "speed": 1.2,
+    "productivity": 0.74,
+    "recipeTime": 4,
+    "ingredientsPerCraft": {
+      "bioflux": 1,
+      "pentapod-egg": 1
+    },
+    "packsPerCraft": 1.74,
+    "chambers": 3,
+    "craftsPerMinuteEach": 18,
+    "packsPerMinuteEach": 31.32,
+    "targetPacksPerMinute": 60,
+    "perMinute": {
+      "bioflux": 34.48275862068966,
+      "agricultural-science-pack": 60,
+      "perChamberBioflux": 11.49425287356322,
+      "perChamberPacks": 20
+    },
+    "maxPerMinute": {
+      "bioflux": 54,
+      "agricultural-science-pack": 93.96000000000001,
+      "perChamberBioflux": 18,
+      "perChamberPacks": 31.32
+    },
+    "chamberDuty": 0.6385696040868455,
+    "fuelPerMinuteWhileCrafting": 51,
+    "fuelPerMinuteEachAtTarget": 32.56704980842912,
+    "chest": {
+      "slots": 48,
+      "stack": 200,
+      "capacity": 9600,
+      "alarmShare": 0.8,
+      "alarmAbove": 7679,
+      "alarmAt": 7680,
+      "minutesToFillAtTarget": 160
+    },
+    "beltTilesPerSecond": 3.75,
+    "biofluxLifeMinutes": 120,
+    "packLifeMinutes": 60
+  },
+  "status": {
+    "static": "static-audit.json",
+    "native": "native-report.json; qualified only when that report passed for candidateSha256"
+  },
+  "measured": {
+    "outputsPerMinute": {
+      "agricultural-science-pack": 60
+    },
+    "inputsPerMinute": {
+      "bioflux": 34.5
+    },
+    "steady": {
+      "outputsPerMinute": {
+        "agricultural-science-pack": 60
+      },
+      "inputsPerMinute": {
+        "bioflux": 34.5
+      },
+      "chamberCraftsPerMinute": {
+        "P-A": 11.5,
+        "P-B": 11.5,
+        "P-C": 11.5
+      },
+      "chamberPacksPerMinute": {
+        "P-A": 20,
+        "P-B": 20,
+        "P-C": 20
+      },
+      "chamberStatusPercent": {
+        "P-A": {
+          "working": 67.1,
+          "item_ingredient_shortage": 32.9
+        },
+        "P-B": {
+          "item_ingredient_shortage": 32.9,
+          "working": 67.1
+        },
+        "P-C": {
+          "item_ingredient_shortage": 32.5,
+          "working": 67.5
+        }
+      },
+      "minutes": 30,
+      "chestAtEnd": 2377,
+      "eggsPutInPerMinute": 34.5
+    },
+    "atTheLimit": {
+      "outputsPerMinute": {
+        "agricultural-science-pack": 94.1
+      },
+      "inputsPerMinute": {
+        "bioflux": 54
+      },
+      "chamberCraftsPerMinute": {
+        "P-A": 18,
+        "P-B": 18,
+        "P-C": 18
+      },
+      "chamberPacksPerMinute": {
+        "P-A": 31.4,
+        "P-B": 31.3,
+        "P-C": 31.3
+      },
+      "chamberStatusPercent": {
+        "P-A": {
+          "working": 100
+        },
+        "P-B": {
+          "working": 100
+        },
+        "P-C": {
+          "working": 100
+        }
+      },
+      "minutes": 20,
+      "biofluxConsumedPerMinute": 54
+    },
+    "eggsPlentiful": {
+      "outputsPerMinute": {
+        "agricultural-science-pack": 60
+      },
+      "inputsPerMinute": {
+        "bioflux": 34.5
+      },
+      "chamberCraftsPerMinute": {
+        "P-A": 18,
+        "P-B": 16.5,
+        "P-C": 0
+      },
+      "chamberPacksPerMinute": {
+        "P-A": 31.3,
+        "P-B": 28.7,
+        "P-C": 0
+      },
+      "minutes": 30,
+      "biofluxConsumedPerMinute": 34.5
+    },
+    "chestEmptied": {
+      "outputsPerMinute": {
+        "agricultural-science-pack": 60
+      },
+      "inputsPerMinute": {
+        "bioflux": 34.5
+      },
+      "chamberCraftsPerMinute": {
+        "P-A": 11.5,
+        "P-B": 11.5,
+        "P-C": 11.5
+      },
+      "chamberPacksPerMinute": {
+        "P-A": 20.1,
+        "P-B": 20,
+        "P-C": 20
+      },
+      "levelChangeOverWindow": 0,
+      "minutes": 20
+    },
+    "chestFull": {
+      "chestAtEnd": 9600,
+      "secondsToStall": 105,
+      "alarmAtEnd": {
+        "status": "working",
+        "signal": 9600,
+        "lit": true
+      },
+      "packsOnCollectorAtEnd": {
+        "agricultural-science-pack": 67
+      },
+      "chamberOutputAtEnd": {
+        "P-A": {
+          "input": {
+            "bioflux": 2
+          },
+          "output": {
+            "agricultural-science-pack": 3
+          },
+          "fuel": {
+            "nutrients": 10
+          },
+          "status": "full_output"
+        },
+        "P-B": {
+          "input": {
+            "bioflux": 2
+          },
+          "output": {
+            "agricultural-science-pack": 2
+          },
+          "fuel": {
+            "nutrients": 10
+          },
+          "status": "full_output"
+        },
+        "P-C": {
+          "input": {
+            "bioflux": 2
+          },
+          "output": {
+            "agricultural-science-pack": 3
+          },
+          "fuel": {
+            "nutrients": 10
+          },
+          "status": "full_output"
+        }
+      },
+      "biofluxOnLineAtEnd": {
+        "bioflux": 422
+      }
+    },
+    "alarm": {
+      "below": {
+        "status": "disabled_by_control_behavior",
+        "signal": 7679,
+        "lit": false
+      },
+      "atThreshold": {
+        "status": "working",
+        "signal": 7680,
+        "lit": true
+      },
+      "chestCounts": {
+        "below": 7679,
+        "at": 7680
+      },
+      "whenFull": {
+        "status": "working",
+        "signal": 9600,
+        "lit": true
+      },
+      "afterEmptied": {
+        "status": "disabled_by_control_behavior",
+        "signal": 4550,
+        "lit": false
+      }
+    },
+    "stalled": {
+      "minutes": 10,
+      "chamberCraftsInLast5": [
+        0,
+        0,
+        0
+      ],
+      "holdingsAtEnd": {
+        "chambers": {
+          "P-A": {
+            "input": {},
+            "output": {},
+            "fuel": {
+              "nutrients": 10
+            },
+            "status": "item_ingredient_shortage"
+          },
+          "P-B": {
+            "input": {},
+            "output": {},
+            "fuel": {
+              "nutrients": 10
+            },
+            "status": "item_ingredient_shortage"
+          },
+          "P-C": {
+            "input": {},
+            "output": {},
+            "fuel": {
+              "nutrients": 10
+            },
+            "status": "item_ingredient_shortage"
+          }
+        },
+        "biofluxLineItems": {},
+        "collectorItems": {
+          "spoilage": 12
+        },
+        "hands": [
+          {
+            "inserter": 68,
+            "item": "spoilage",
+            "count": 1
+          },
+          {
+            "inserter": 70,
+            "item": "spoilage",
+            "count": 1
+          }
+        ],
+        "chestItems": {
+          "spoilage": 31
+        },
+        "chestMaxSpoilPercent": 0,
+        "chestSpoilageSlots": [
+          1
+        ]
+      }
+    },
+    "recoverySeconds": {
+      "chest emptied": 60,
+      "bioflux again": 93
+    },
+    "conservation": {
+      "steady": {
+        "biofluxFed": 1379,
+        "biofluxConsumed": 1370,
+        "biofluxOnLine": 5,
+        "biofluxInChambers": 4,
+        "biofluxInHands": 0,
+        "biofluxUnaccounted": 0,
+        "packsProduced": 2380,
+        "packsInChest": 2377,
+        "packsPreloaded": 0,
+        "packsTakenOut": 0,
+        "packsOnCollector": 3,
+        "packsInHands": 0,
+        "packsInChamberOutputs": 0,
+        "packsUnaccounted": 0
+      },
+      "chest full": {
+        "biofluxFed": 1136,
+        "biofluxConsumed": 708,
+        "biofluxOnLine": 422,
+        "biofluxInChambers": 6,
+        "biofluxInHands": 0,
+        "biofluxUnaccounted": 0,
+        "packsProduced": 1227,
+        "packsInChest": 4550,
+        "packsPreloaded": 17004,
+        "packsTakenOut": 13679,
+        "packsOnCollector": 2,
+        "packsInHands": 0,
+        "packsInChamberOutputs": 0,
+        "packsUnaccounted": 0
+      },
+      "chest emptied": {
+        "biofluxFed": 1207,
+        "biofluxConsumed": 1199,
+        "biofluxOnLine": 4,
+        "biofluxInChambers": 4,
+        "biofluxInHands": 0,
+        "biofluxUnaccounted": 0,
+        "packsProduced": 2081,
+        "packsInChest": 0,
+        "packsPreloaded": 0,
+        "packsTakenOut": 2077,
+        "packsOnCollector": 4,
+        "packsInHands": 0,
+        "packsInChamberOutputs": 0,
+        "packsUnaccounted": 0
+      },
+      "bioflux stalled": {
+        "biofluxFed": 862,
+        "biofluxConsumed": 853,
+        "biofluxOnLine": 5,
+        "biofluxInChambers": 4,
+        "biofluxInHands": 0,
+        "biofluxUnaccounted": 0,
+        "packsProduced": 1481,
+        "packsInChest": 0,
+        "packsPreloaded": 0,
+        "packsTakenOut": 1476,
+        "packsOnCollector": 5,
+        "packsInHands": 0,
+        "packsInChamberOutputs": 0,
+        "packsUnaccounted": 0
+      },
+      "eggs plentiful": {
+        "biofluxFed": 1379,
+        "biofluxConsumed": 1374,
+        "biofluxOnLine": 3,
+        "biofluxInChambers": 2,
+        "biofluxInHands": 0,
+        "biofluxUnaccounted": 0,
+        "packsProduced": 2387,
+        "packsInChest": 2384,
+        "packsPreloaded": 0,
+        "packsTakenOut": 0,
+        "packsOnCollector": 3,
+        "packsInHands": 0,
+        "packsInChamberOutputs": 0,
+        "packsUnaccounted": 0
+      },
+      "overfed": {
+        "biofluxFed": 2041,
+        "biofluxConsumed": 1613,
+        "biofluxOnLine": 422,
+        "biofluxInChambers": 6,
+        "biofluxInHands": 0,
+        "biofluxUnaccounted": 0,
+        "packsProduced": 2801,
+        "packsInChest": 0,
+        "packsPreloaded": 0,
+        "packsTakenOut": 2796,
+        "packsOnCollector": 4,
+        "packsInHands": 1,
+        "packsInChamberOutputs": 0,
+        "packsUnaccounted": 0
+      }
+    },
+    "eggsOrForeignItemsOnBlueprint": {
+      "steady": 0,
+      "chest full": 0,
+      "chest emptied": 0,
+      "bioflux stalled": 0,
+      "eggs plentiful": 0,
+      "overfed": 0
+    }
+  },
+  "outputsPerMinute": {
+    "agricultural-science-pack": 60
+  },
+  "inputsPerMinute": {
+    "bioflux": 34.5
+  }
+}

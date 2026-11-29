@@ -1,0 +1,244 @@
+{
+  "passed": true,
+  "checksTotal": 32,
+  "checks": [
+    {
+      "name": "All entity names exist in the pinned prototypes",
+      "passed": true
+    },
+    {
+      "name": "Unique entity IDs",
+      "passed": true
+    },
+    {
+      "name": "Blueprint version is 2.1.25",
+      "passed": true
+    },
+    {
+      "name": "Only the entities the brief allows: biochambers, fast inserters (input and seed arms), bulk inserters (the mash arms, only), yellow belts, medium poles, passive provider chests, display panels",
+      "passed": true
+    },
+    {
+      "name": "No underground belt, pipe, splitter, loader, robot, beacon, circuit wire, tile, nonnormal quality or custom inserter reach",
+      "passed": true
+    },
+    {
+      "name": "Native collision boxes do not overlap",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Published footprint is the selection-box envelope of all entities, with its top-left tile at the anchor",
+      "passed": true,
+      "detail": {
+        "bounds": {
+          "left": 0,
+          "top": 0,
+          "right": 7,
+          "bottom": 11
+        },
+        "width": 7,
+        "height": 11,
+        "area": 77
+      }
+    },
+    {
+      "name": "Footprint entity counts match",
+      "passed": true
+    },
+    {
+      "name": "In world tiles the footprint lies inside the brief's box x164-175, y53-66 and clear of the roboport (171-175, 66-70)",
+      "passed": true,
+      "detail": {
+        "left": 165,
+        "right": 172,
+        "top": 54,
+        "bottom": 65
+      }
+    },
+    {
+      "name": "Machines are exactly the manifest list (entity, name, recipe, direction)",
+      "passed": true
+    },
+    {
+      "name": "Two biochambers on the fixed recipe yumako-processing, centred where the brief says (world (168.5, 57.5) and (168.5, 61.5)); the recipe is makeable in a biochamber",
+      "passed": true
+    },
+    {
+      "name": "Each biochamber requests exactly 4 productivity-module-2 (it has 4 slots, allows productivity, and the recipe allows productivity); no other entity carries items",
+      "passed": true
+    },
+    {
+      "name": "The brief's cell: productivity 1.74 (base 0.5 plus four modules), crafting speed 1.2, 1.7 MW = 0.85 nutrients a second while crafting",
+      "passed": true,
+      "detail": {
+        "productivity": 0.74,
+        "speed": 1.2,
+        "power": 1700000
+      }
+    },
+    {
+      "name": "One chamber alone can carry the target (case (c)): 68.5 fruit a minute <= 72; two chambers have 2.1 times the need",
+      "passed": true,
+      "detail": {
+        "craftsPerMinuteEach": 72
+      }
+    },
+    {
+      "name": "Figures follow from the recipe: mash 2 x 1.74 = 3.48 and seeds 0.02 x 1.74 per craft; 68.5 fruit a minute give 238.4 mash, 2.38 seeds, 48.5 nutrients",
+      "passed": true,
+      "detail": {
+        "yumako": 68.5,
+        "yumako-mash": 238.38,
+        "yumako-seed": 2.3838,
+        "nutrients": 48.520833333333336,
+        "nutrientsEach": 24.260416666666668
+      }
+    },
+    {
+      "name": "The biochamber burns nutrients (its only fuel, so each fuel arm has a nutrients belt tile); yumako, mash and seeds are chemical fuel and cannot",
+      "passed": true
+    },
+    {
+      "name": "Five separate belt lines and no belt outside them: the fruit column (7 tiles), two single nutrients tiles, two single mash tiles; no line joins another",
+      "passed": true,
+      "detail": [
+        [
+          "open",
+          7
+        ],
+        [
+          "open",
+          1
+        ],
+        [
+          "open",
+          1
+        ],
+        [
+          "open",
+          1
+        ],
+        [
+          "open",
+          1
+        ]
+      ]
+    },
+    {
+      "name": "The mash tiles are the footprint's east column, flowing east, open ended",
+      "passed": true
+    },
+    {
+      "name": "The fruit belt is world x 165.5, y 55.5-61.5, flowing south, the first tile its head (brief 1 drops on y 55.5 and 57.5)",
+      "passed": true
+    },
+    {
+      "name": "Every inserter has exactly one declared route; a fruit, a fuel, a seed and a mash arm for each chamber",
+      "passed": true
+    },
+    {
+      "name": "Every inserter picks up from and drops onto exactly the entities of its route",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Input arms are where the brief puts them (fruit (166.5, 57.5), (166.5, 61.5); fuel (167.5, 55.5), (167.5, 63.5)) and carry no filter",
+      "passed": true
+    },
+    {
+      "name": "Seed arms are the brief's (169.5, 55.5) and (169.5, 63.5): whitelist yumako-seed and spoilage, into the chests (169.5, 54.5) and (169.5, 64.5)",
+      "passed": true
+    },
+    {
+      "name": "Mash arms: 1 bulk inserter a chamber on the east face (world x 170.5), whitelist filter yumako-mash only (nothing but mash leaves a chamber on the mash belt)",
+      "passed": true
+    },
+    {
+      "name": "Two passive provider chests (48 slots, seeds stack 10) at the brief's (169.5, 54.5) and (169.5, 64.5); no inserter takes from them",
+      "passed": true
+    },
+    {
+      "name": "Every inserter is inside a medium pole's supply area (the biochambers burn nutrients and need no power)",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Two medium poles within wire reach of each other; one is the entry, labelled by its display panel; room outside for an external pole within wire reach",
+      "passed": true
+    },
+    {
+      "name": "Port world coordinates are the brief's: nutrients N1 (167.5, 54.5), N2 (167.5, 64.5); mash (171.5, 57.5), (171.5, 61.5); seed chests (169.5, 54.5), (169.5, 64.5); fruit belt head (165.5, 55.5)",
+      "passed": true,
+      "detail": [
+        [
+          "IN-FRUIT",
+          {
+            "x": 165.5,
+            "y": 55.5
+          }
+        ],
+        [
+          "N1",
+          {
+            "x": 167.5,
+            "y": 54.5
+          }
+        ],
+        [
+          "N2",
+          {
+            "x": 167.5,
+            "y": 64.5
+          }
+        ],
+        [
+          "M-OUT-1",
+          {
+            "x": 171.5,
+            "y": 57.5
+          }
+        ],
+        [
+          "M-OUT-2",
+          {
+            "x": 171.5,
+            "y": 61.5
+          }
+        ],
+        [
+          "SEED-1",
+          {
+            "x": 169.5,
+            "y": 54.5
+          }
+        ],
+        [
+          "SEED-2",
+          {
+            "x": 169.5,
+            "y": 64.5
+          }
+        ]
+      ]
+    },
+    {
+      "name": "The mash ports face east and their outside contact tile is clear (brief 4 continues the belt there); the nutrients tiles have a free approach on the outside",
+      "passed": true
+    },
+    {
+      "name": "Every port has a display panel with its item icon, \"IN:\"/\"OUT:\" text and the per-minute figure, within three tiles",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "The port set is exactly: fruit and nutrients (N1, N2) in; mash (two belt tiles) and seeds (two chests) out; eight panels in all (seven ports and the power label)",
+      "passed": true
+    },
+    {
+      "name": "Blueprint label and description are set, four icons",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

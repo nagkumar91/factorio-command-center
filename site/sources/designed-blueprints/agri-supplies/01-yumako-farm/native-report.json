@@ -1,0 +1,6136 @@
+{
+  "schema": 1,
+  "blueprintSha256": "4d6fc9a73b7e62ed0d9075076b18bcbd6517e54c3ce61bfcdf846df665a831d3",
+  "configurationSha256": "1519cc11e29128d607ac24eba1bef9a11c40c3f1298e118dc9042d7ff840fa2f",
+  "gameVersion": "2.1.25",
+  "activeMods": {
+    "base": "2.1.25",
+    "elevated-rails": "2.1.25",
+    "quality": "2.1.25",
+    "space-age": "2.1.25"
+  },
+  "nativeControlSha256": "f98245d94e91ad1fbd47ad3cf6eba8d82b8fa9a41d86f141221016e2c4d54047",
+  "runnerSha256": "9108dd263f334ea690e56d3e4c328990aaa619d6cc3de1e5348bb6bfc5a01ce6",
+  "protocol": {
+    "seed": 21031,
+    "externalPowerWatts": 5000000,
+    "targetFruitPerMinute": 68.5,
+    "targetFloorPerMinute": 66,
+    "starvedMax": 0.01,
+    "minSeedStock": 20,
+    "phases": {
+      "capacity": {
+        "from": 0,
+        "to": 30,
+        "measureFrom": 14
+      },
+      "target": {
+        "from": 30,
+        "to": 66,
+        "measureFrom": 36
+      },
+      "blocked": {
+        "from": 66,
+        "to": 76
+      },
+      "recovery": {
+        "from": 76,
+        "to": 86
+      },
+      "seedcut": {
+        "from": 86,
+        "to": 96
+      },
+      "reseed": {
+        "from": 96,
+        "to": 110
+      },
+      "poweroff": {
+        "from": 110,
+        "to": 112
+      },
+      "poweron": {
+        "from": 112,
+        "to": 124
+      },
+      "longblock": {
+        "from": 124,
+        "to": 190
+      },
+      "longrelease": {
+        "from": 190,
+        "to": 200
+      }
+    }
+  },
+  "checks": [
+    {
+      "name": "the surface is nauvis with pressure 1000 (the tower needs 1000 to 2000)",
+      "passed": true,
+      "detail": {
+        "pressure": 1000
+      }
+    },
+    {
+      "name": "the ground at the tower, at its inserters and at the F-OUT tiles is as in the save: soil up to x 164 and y 59, grass beyond",
+      "passed": true
+    },
+    {
+      "name": "the blueprint makes one ghost for each entity and no tile ghost",
+      "passed": true,
+      "detail": {
+        "ghosts": 8,
+        "entities": 8
+      }
+    },
+    {
+      "name": "every entity imported at its exact position (and direction where it has one)",
+      "passed": true
+    },
+    {
+      "name": "no entity beyond the blueprint",
+      "passed": true,
+      "detail": {
+        "found": 8,
+        "expected": 8
+      }
+    },
+    {
+      "name": "output inserter #2 takes from the tower onto the F-OUT belt",
+      "passed": true,
+      "detail": {
+        "pickup": "agricultural-tower",
+        "drop": "transport-belt",
+        "drop_position": {
+          "y": 55.5,
+          "x": 165.69921875
+        }
+      }
+    },
+    {
+      "name": "output inserter #3 takes from the tower onto the F-OUT belt",
+      "passed": true,
+      "detail": {
+        "pickup": "agricultural-tower",
+        "drop": "transport-belt",
+        "drop_position": {
+          "y": 57.5,
+          "x": 165.69921875
+        }
+      }
+    },
+    {
+      "name": "the seed inserter takes from the requester chest and drops into the tower",
+      "passed": true,
+      "detail": {
+        "pickup": "requester-chest",
+        "drop": "agricultural-tower"
+      }
+    },
+    {
+      "name": "the spoilage inserter takes from the tower into the passive provider chest",
+      "passed": true,
+      "detail": {
+        "pickup": "agricultural-tower",
+        "drop": "passive-provider-chest"
+      }
+    },
+    {
+      "name": "the filters imported from the string: spoilage on the spoilage inserter, yumako on both belt inserters",
+      "passed": true,
+      "detail": {
+        "spoil": "spoilage",
+        "a": "yumako",
+        "b": "yumako"
+      }
+    },
+    {
+      "name": "the requester chest asks for yumako-seed 30 and nothing else (imported from the string)",
+      "passed": true,
+      "detail": {
+        "count": 1,
+        "filters": 1,
+        "name": "yumako-seed",
+        "min": 30
+      }
+    },
+    {
+      "name": "target run: the exit receives at least the floor (66 a minute) of the 68.5 demanded",
+      "passed": true,
+      "detail": {
+        "delivered": 68.5
+      }
+    },
+    {
+      "name": "target run: the consumer is starved for at most the allowed fraction of the time",
+      "passed": true,
+      "detail": {
+        "starved": 0
+      }
+    },
+    {
+      "name": "target run: the seed stock (tower plus chest) never falls below 20 with seeds returned only as the recipe returns them",
+      "passed": true,
+      "detail": {
+        "min": 59
+      }
+    },
+    {
+      "name": "target run: seeds planted keep up with the seeds returned and the stock does not run down",
+      "passed": true,
+      "detail": {
+        "start": 60,
+        "end": 60
+      }
+    },
+    {
+      "name": "target run: at least the 6.9 trees the target needs stood at every sample",
+      "passed": true,
+      "detail": {
+        "min": 13,
+        "needed": 7
+      }
+    },
+    {
+      "name": "capacity run: the measured ceiling is reported (expected about 150 a minute) and is at least the 100 a minute the allowed maximum needs",
+      "passed": true,
+      "detail": {
+        "capacity": 131.25
+      }
+    },
+    {
+      "name": "blocked exit: nothing is taken, the tower waits (belt and tower output hold fruit) and harvesting stops",
+      "passed": true,
+      "detail": {
+        "belt": 39,
+        "towerOutput": 90
+      }
+    },
+    {
+      "name": "blocked exit: no tree was lost while the exit was blocked (a standing tree stays until harvested)",
+      "passed": true,
+      "detail": {
+        "before": 14,
+        "after": 14
+      }
+    },
+    {
+      "name": "blocked exit: recovery to the demand within 6 minutes of release",
+      "passed": true,
+      "detail": {
+        "first": 1,
+        "perMinute": [
+          68,
+          68,
+          69,
+          68,
+          69,
+          68,
+          69,
+          68,
+          69,
+          68
+        ]
+      }
+    },
+    {
+      "name": "seed supply cut: planting stops (stock empty, no tree added) and standing trees survive: the trees gone are exactly the trees harvested, to within one",
+      "passed": true,
+      "detail": {
+        "start": 14,
+        "max": 14,
+        "min": 1,
+        "end": 1,
+        "harvestedTreesEquivalent": 14,
+        "seedsAtEnd": 0
+      }
+    },
+    {
+      "name": "seed supply cut: harvesting continues (fruit is delivered at the demand while trees stand)",
+      "passed": true,
+      "detail": {
+        "delivered": 68.4
+      }
+    },
+    {
+      "name": "seeds back: planting resumes (trees stand again) and over the last four minutes the exit receives the demand again",
+      "passed": true,
+      "detail": {
+        "delivered": 68.5,
+        "treesAtEnd": 14,
+        "treesMinDuringCut": 1,
+        "minutesBelowFloor": 4
+      }
+    },
+    {
+      "name": "power cut of 2 minutes: nothing is delivered beyond the belt content, no tree lost",
+      "passed": true,
+      "detail": {
+        "before": 14,
+        "after": 14,
+        "delivered": 40
+      }
+    },
+    {
+      "name": "power restored: the exit receives the demand within 6 minutes",
+      "passed": true,
+      "detail": {
+        "first": 1,
+        "perMinute": [
+          67,
+          69,
+          68,
+          69,
+          68,
+          69,
+          68,
+          69,
+          68,
+          69,
+          68,
+          69
+        ],
+        "rate": 68.5
+      }
+    },
+    {
+      "name": "every electric entity of the blueprint was powered at every sample outside the power cut",
+      "passed": true,
+      "detail": {
+        "unpowered": 0
+      }
+    },
+    {
+      "name": "no spoilage reached the F-OUT belt in the capacity, target, blocked and recovery runs (to the start of the seed cut), and at most 4 stray items by the end of the power run",
+      "passed": true,
+      "detail": {
+        "strayAtSeedCut": 0,
+        "strayAtPowerEnd": 2
+      }
+    },
+    {
+      "name": "long block (66 minutes, longer than the fruit lives): the stack that spoils in the tower leaves by the spoilage inserter into the passive provider chest and the tower is not jammed",
+      "passed": true,
+      "detail": {
+        "chest": 50,
+        "tower": 0,
+        "firstMinuteAtDemand": 1,
+        "stray": 43
+      }
+    },
+    {
+      "name": "long block: no tree lost while blocked",
+      "passed": true,
+      "detail": {
+        "before": 14,
+        "after": 14
+      }
+    },
+    {
+      "name": "no tree stands off the natural soil",
+      "passed": true,
+      "detail": {
+        "problems": 0
+      }
+    },
+    {
+      "name": "the exit belt carried only yumako",
+      "passed": true,
+      "detail": {
+        "foreign": 0
+      }
+    }
+  ],
+  "failures": {},
+  "minutes": [
+    {
+      "minute": 1,
+      "mode": "capacity",
+      "trees": 14,
+      "matureTrees": 0,
+      "delivered": 0,
+      "towerSeeds": 30,
+      "chestSeeds": 15,
+      "seedCredit": 0,
+      "returned": 0,
+      "credited": 0,
+      "towerOutput": 0,
+      "beltFruit": 0,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 0,
+      "status": {
+        "no_power": 1,
+        "working": 36,
+        "waiting_for_plants_to_grow": 23
+      },
+      "energy": {
+        "tower": 3708444.3540039062,
+        "inserters": 281354.18253326416
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 2,
+      "mode": "capacity",
+      "trees": 14,
+      "matureTrees": 0,
+      "delivered": 0,
+      "towerSeeds": 30,
+      "chestSeeds": 15,
+      "seedCredit": 0,
+      "returned": 0,
+      "credited": 0,
+      "towerOutput": 0,
+      "beltFruit": 0,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 0,
+      "status": {
+        "waiting_for_plants_to_grow": 60
+      },
+      "energy": {
+        "tower": 3708444.3540039062,
+        "inserters": 449354.17681121826
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 3,
+      "mode": "capacity",
+      "trees": 14,
+      "matureTrees": 0,
+      "delivered": 0,
+      "towerSeeds": 30,
+      "chestSeeds": 15,
+      "seedCredit": 0,
+      "returned": 0,
+      "credited": 0,
+      "towerOutput": 0,
+      "beltFruit": 0,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 0,
+      "status": {
+        "waiting_for_plants_to_grow": 60
+      },
+      "energy": {
+        "tower": 3708444.3540039062,
+        "inserters": 617354.1710891724
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 4,
+      "mode": "capacity",
+      "trees": 14,
+      "matureTrees": 0,
+      "delivered": 0,
+      "towerSeeds": 30,
+      "chestSeeds": 15,
+      "seedCredit": 0,
+      "returned": 0,
+      "credited": 0,
+      "towerOutput": 0,
+      "beltFruit": 0,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 0,
+      "status": {
+        "waiting_for_plants_to_grow": 60
+      },
+      "energy": {
+        "tower": 3708444.3540039062,
+        "inserters": 785354.1653671265
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 5,
+      "mode": "capacity",
+      "trees": 14,
+      "matureTrees": 0,
+      "delivered": 0,
+      "towerSeeds": 30,
+      "chestSeeds": 15,
+      "seedCredit": 0,
+      "returned": 0,
+      "credited": 0,
+      "towerOutput": 0,
+      "beltFruit": 0,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 0,
+      "status": {
+        "waiting_for_plants_to_grow": 60
+      },
+      "energy": {
+        "tower": 3708444.3540039062,
+        "inserters": 953354.1596450806
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 6,
+      "mode": "capacity",
+      "trees": 13,
+      "matureTrees": 5,
+      "delivered": 349,
+      "towerSeeds": 30,
+      "chestSeeds": 18,
+      "seedCredit": 1.145199999999988,
+      "returned": 11,
+      "credited": 12.145200000000047,
+      "towerOutput": 70,
+      "beltFruit": 27,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 0,
+      "status": {
+        "waiting_for_plants_to_grow": 9,
+        "working": 26,
+        "not_enough_space_in_output": 25
+      },
+      "energy": {
+        "tower": 6948444.274902344,
+        "inserters": 6306247.332557678
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 7,
+      "mode": "capacity",
+      "trees": 14,
+      "matureTrees": 0,
+      "delivered": 700,
+      "towerSeeds": 30,
+      "chestSeeds": 25,
+      "seedCredit": 0.35999999999997545,
+      "returned": 24,
+      "credited": 24.36000000000026,
+      "towerOutput": 0,
+      "beltFruit": 0,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 0,
+      "status": {
+        "working": 15,
+        "not_enough_space_in_output": 15,
+        "waiting_for_plants_to_grow": 30
+      },
+      "energy": {
+        "tower": 8898444.227294922,
+        "inserters": 10906126.931476593
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 8,
+      "mode": "capacity",
+      "trees": 14,
+      "matureTrees": 0,
+      "delivered": 700,
+      "towerSeeds": 30,
+      "chestSeeds": 25,
+      "seedCredit": 0.35999999999997545,
+      "returned": 24,
+      "credited": 24.36000000000026,
+      "towerOutput": 0,
+      "beltFruit": 0,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 0,
+      "status": {
+        "waiting_for_plants_to_grow": 60
+      },
+      "energy": {
+        "tower": 8898444.227294922,
+        "inserters": 11074126.925754547
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 9,
+      "mode": "capacity",
+      "trees": 14,
+      "matureTrees": 0,
+      "delivered": 700,
+      "towerSeeds": 30,
+      "chestSeeds": 25,
+      "seedCredit": 0.35999999999997545,
+      "returned": 24,
+      "credited": 24.36000000000026,
+      "towerOutput": 0,
+      "beltFruit": 0,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 0,
+      "status": {
+        "waiting_for_plants_to_grow": 60
+      },
+      "energy": {
+        "tower": 8898444.227294922,
+        "inserters": 11242126.920032501
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 10,
+      "mode": "capacity",
+      "trees": 14,
+      "matureTrees": 0,
+      "delivered": 700,
+      "towerSeeds": 30,
+      "chestSeeds": 25,
+      "seedCredit": 0.35999999999997545,
+      "returned": 24,
+      "credited": 24.36000000000026,
+      "towerOutput": 0,
+      "beltFruit": 0,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 0,
+      "status": {
+        "waiting_for_plants_to_grow": 60
+      },
+      "energy": {
+        "tower": 8898444.227294922,
+        "inserters": 11410126.914310455
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 11,
+      "mode": "capacity",
+      "trees": 14,
+      "matureTrees": 0,
+      "delivered": 1002,
+      "towerSeeds": 30,
+      "chestSeeds": 27,
+      "seedCredit": 0.869599999999965,
+      "returned": 34,
+      "credited": 34.86960000000015,
+      "towerOutput": 66,
+      "beltFruit": 28,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 0,
+      "status": {
+        "waiting_for_plants_to_grow": 20,
+        "working": 22,
+        "not_enough_space_in_output": 18
+      },
+      "energy": {
+        "tower": 11865110.821533203,
+        "inserters": 16135248.974777222
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 12,
+      "mode": "capacity",
+      "trees": 14,
+      "matureTrees": 0,
+      "delivered": 1400,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 5.719999999999957,
+      "returned": 43,
+      "credited": 48.719999999998976,
+      "towerOutput": 0,
+      "beltFruit": 0,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 0,
+      "status": {
+        "waiting_for_plants_to_grow": 27,
+        "not_enough_space_in_output": 15,
+        "working": 18
+      },
+      "energy": {
+        "tower": 14230110.763793945,
+        "inserters": 21362899.686141968
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 13,
+      "mode": "capacity",
+      "trees": 14,
+      "matureTrees": 0,
+      "delivered": 1400,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 5.719999999999957,
+      "returned": 43,
+      "credited": 48.719999999998976,
+      "towerOutput": 0,
+      "beltFruit": 0,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 0,
+      "status": {
+        "waiting_for_plants_to_grow": 60
+      },
+      "energy": {
+        "tower": 14230110.763793945,
+        "inserters": 21530899.680419922
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 14,
+      "mode": "capacity",
+      "trees": 14,
+      "matureTrees": 0,
+      "delivered": 1400,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 5.719999999999957,
+      "returned": 43,
+      "credited": 48.719999999998976,
+      "towerOutput": 0,
+      "beltFruit": 0,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 0,
+      "status": {
+        "waiting_for_plants_to_grow": 60
+      },
+      "energy": {
+        "tower": 14230110.763793945,
+        "inserters": 21698899.674697876
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 15,
+      "mode": "capacity",
+      "trees": 14,
+      "matureTrees": 0,
+      "delivered": 1400,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 5.719999999999957,
+      "returned": 43,
+      "credited": 48.719999999998976,
+      "towerOutput": 0,
+      "beltFruit": 0,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 0,
+      "status": {
+        "waiting_for_plants_to_grow": 60
+      },
+      "energy": {
+        "tower": 14230110.763793945,
+        "inserters": 21866899.66897583
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 16,
+      "mode": "capacity",
+      "trees": 14,
+      "matureTrees": 1,
+      "delivered": 1658,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 7.698399999999897,
+      "returned": 50,
+      "credited": 57.698399999998216,
+      "towerOutput": 60,
+      "beltFruit": 28,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 0,
+      "status": {
+        "waiting_for_plants_to_grow": 26,
+        "working": 20,
+        "not_enough_space_in_output": 14
+      },
+      "energy": {
+        "tower": 16870110.69934082,
+        "inserters": 25984070.78763771
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 17,
+      "mode": "capacity",
+      "trees": 14,
+      "matureTrees": 0,
+      "delivered": 2100,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 16.080000000000158,
+      "returned": 57,
+      "credited": 73.07999999999876,
+      "towerOutput": 0,
+      "beltFruit": 0,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 0,
+      "status": {
+        "not_enough_space_in_output": 14,
+        "working": 20,
+        "waiting_for_plants_to_grow": 26
+      },
+      "energy": {
+        "tower": 19520110.634643555,
+        "inserters": 31819672.440807343
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 18,
+      "mode": "capacity",
+      "trees": 14,
+      "matureTrees": 0,
+      "delivered": 2100,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 16.080000000000158,
+      "returned": 57,
+      "credited": 73.07999999999876,
+      "towerOutput": 0,
+      "beltFruit": 0,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 0,
+      "status": {
+        "waiting_for_plants_to_grow": 60
+      },
+      "energy": {
+        "tower": 19520110.634643555,
+        "inserters": 31987672.435085297
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 19,
+      "mode": "capacity",
+      "trees": 14,
+      "matureTrees": 0,
+      "delivered": 2100,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 16.080000000000158,
+      "returned": 57,
+      "credited": 73.07999999999876,
+      "towerOutput": 0,
+      "beltFruit": 0,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 0,
+      "status": {
+        "waiting_for_plants_to_grow": 60
+      },
+      "energy": {
+        "tower": 19520110.634643555,
+        "inserters": 32155672.42936325
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 20,
+      "mode": "capacity",
+      "trees": 14,
+      "matureTrees": 0,
+      "delivered": 2100,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 16.080000000000158,
+      "returned": 57,
+      "credited": 73.07999999999876,
+      "towerOutput": 0,
+      "beltFruit": 0,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 0,
+      "status": {
+        "waiting_for_plants_to_grow": 60
+      },
+      "energy": {
+        "tower": 19520110.634643555,
+        "inserters": 32323672.423641205
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 21,
+      "mode": "capacity",
+      "trees": 14,
+      "matureTrees": 1,
+      "delivered": 2310,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 17.388000000000286,
+      "returned": 63,
+      "credited": 80.38799999999964,
+      "towerOutput": 60,
+      "beltFruit": 29,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 0,
+      "status": {
+        "waiting_for_plants_to_grow": 28,
+        "working": 17,
+        "not_enough_space_in_output": 15
+      },
+      "energy": {
+        "tower": 21828443.911621094,
+        "inserters": 35769931.60016632
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 22,
+      "mode": "capacity",
+      "trees": 14,
+      "matureTrees": 0,
+      "delivered": 2758,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 24.97840000000056,
+      "returned": 71,
+      "credited": 95.9784000000015,
+      "towerOutput": 12,
+      "beltFruit": 29,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 0,
+      "status": {
+        "not_enough_space_in_output": 24,
+        "working": 21,
+        "waiting_for_plants_to_grow": 15
+      },
+      "energy": {
+        "tower": 24823443.838500977,
+        "inserters": 42086041.83835602
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 23,
+      "mode": "capacity",
+      "trees": 14,
+      "matureTrees": 0,
+      "delivered": 2800,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 26.440000000000584,
+      "returned": 71,
+      "credited": 97.44000000000167,
+      "towerOutput": 0,
+      "beltFruit": 0,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 0,
+      "status": {
+        "waiting_for_plants_to_grow": 60
+      },
+      "energy": {
+        "tower": 24823443.838500977,
+        "inserters": 42444445.18975067
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 24,
+      "mode": "capacity",
+      "trees": 14,
+      "matureTrees": 0,
+      "delivered": 2800,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 26.440000000000584,
+      "returned": 71,
+      "credited": 97.44000000000167,
+      "towerOutput": 0,
+      "beltFruit": 0,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 0,
+      "status": {
+        "waiting_for_plants_to_grow": 60
+      },
+      "energy": {
+        "tower": 24823443.838500977,
+        "inserters": 42612445.184028625
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 25,
+      "mode": "capacity",
+      "trees": 14,
+      "matureTrees": 0,
+      "delivered": 2800,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 26.440000000000584,
+      "returned": 71,
+      "credited": 97.44000000000167,
+      "towerOutput": 0,
+      "beltFruit": 0,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 0,
+      "status": {
+        "waiting_for_plants_to_grow": 60
+      },
+      "energy": {
+        "tower": 24823443.838500977,
+        "inserters": 42780445.17830658
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 26,
+      "mode": "capacity",
+      "trees": 14,
+      "matureTrees": 1,
+      "delivered": 2965,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 27.182000000000684,
+      "returned": 76,
+      "credited": 103.18200000000236,
+      "towerOutput": 54,
+      "beltFruit": 28,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 0,
+      "status": {
+        "waiting_for_plants_to_grow": 35,
+        "working": 16,
+        "not_enough_space_in_output": 9
+      },
+      "energy": {
+        "tower": 26748443.791503906,
+        "inserters": 45614993.291986465
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 27,
+      "mode": "capacity",
+      "trees": 14,
+      "matureTrees": 0,
+      "delivered": 3413,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 33.77240000000046,
+      "returned": 85,
+      "credited": 118.77240000000423,
+      "towerOutput": 56,
+      "beltFruit": 28,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 0,
+      "status": {
+        "not_enough_space_in_output": 24,
+        "waiting_for_plants_to_grow": 13,
+        "working": 23
+      },
+      "energy": {
+        "tower": 30105110.376220703,
+        "inserters": 51938003.88033676
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 28,
+      "mode": "capacity",
+      "trees": 14,
+      "matureTrees": 0,
+      "delivered": 3500,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 36.8000000000002,
+      "returned": 85,
+      "credited": 121.80000000000459,
+      "towerOutput": 0,
+      "beltFruit": 0,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 0,
+      "status": {
+        "waiting_for_plants_to_grow": 60
+      },
+      "energy": {
+        "tower": 30105110.376220703,
+        "inserters": 52901217.944416046
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 29,
+      "mode": "capacity",
+      "trees": 14,
+      "matureTrees": 0,
+      "delivered": 3500,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 36.8000000000002,
+      "returned": 85,
+      "credited": 121.80000000000459,
+      "towerOutput": 0,
+      "beltFruit": 0,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 0,
+      "status": {
+        "waiting_for_plants_to_grow": 60
+      },
+      "energy": {
+        "tower": 30105110.376220703,
+        "inserters": 53069217.938694
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 30,
+      "mode": "capacity",
+      "trees": 14,
+      "matureTrees": 0,
+      "delivered": 3500,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 36.8000000000002,
+      "returned": 85,
+      "credited": 121.80000000000459,
+      "towerOutput": 0,
+      "beltFruit": 0,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 0,
+      "status": {
+        "waiting_for_plants_to_grow": 60
+      },
+      "energy": {
+        "tower": 30105110.376220703,
+        "inserters": 53237217.932971954
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 31,
+      "mode": "target",
+      "trees": 14,
+      "matureTrees": 2,
+      "delivered": 3520,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 34.496000000000144,
+      "returned": 88,
+      "credited": 122.49600000000467,
+      "towerOutput": 88,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "waiting_for_plants_to_grow": 38,
+        "working": 10,
+        "not_enough_space_in_output": 12
+      },
+      "energy": {
+        "tower": 31301777.013671875,
+        "inserters": 54241933.37076759
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 32,
+      "mode": "target",
+      "trees": 14,
+      "matureTrees": 10,
+      "delivered": 3589,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 35.89719999999994,
+      "returned": 89,
+      "credited": 124.89720000000496,
+      "towerOutput": 68,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 58,
+        "working": 2
+      },
+      "energy": {
+        "tower": 31581777.006835938,
+        "inserters": 55368850.507045746
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 33,
+      "mode": "target",
+      "trees": 14,
+      "matureTrees": 9,
+      "delivered": 3657,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 37.26359999999974,
+      "returned": 90,
+      "credited": 127.26360000000524,
+      "towerOutput": 50,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 56,
+        "waiting_for_plants_to_grow": 1,
+        "working": 3
+      },
+      "energy": {
+        "tower": 32018443.662841797,
+        "inserters": 56468567.16355705
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 34,
+      "mode": "target",
+      "trees": 14,
+      "matureTrees": 7,
+      "delivered": 3726,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 37.66479999999954,
+      "returned": 92,
+      "credited": 129.66480000000485,
+      "towerOutput": 82,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "waiting_for_plants_to_grow": 2,
+        "working": 5,
+        "not_enough_space_in_output": 53
+      },
+      "energy": {
+        "tower": 32736776.978637695,
+        "inserters": 57575184.17022896
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 35,
+      "mode": "target",
+      "trees": 14,
+      "matureTrees": 6,
+      "delivered": 3794,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 39.03119999999934,
+      "returned": 93,
+      "credited": 132.03120000000416,
+      "towerOutput": 64,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 57,
+        "waiting_for_plants_to_grow": 1,
+        "working": 2
+      },
+      "energy": {
+        "tower": 33021776.971679688,
+        "inserters": 58674900.826740265
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 36,
+      "mode": "target",
+      "trees": 14,
+      "matureTrees": 7,
+      "delivered": 3863,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 39.432399999999134,
+      "returned": 95,
+      "credited": 134.43240000000347,
+      "towerOutput": 94,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 53,
+        "waiting_for_plants_to_grow": 2,
+        "working": 5
+      },
+      "energy": {
+        "tower": 33761776.95361328,
+        "inserters": 59808718.313179016
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 37,
+      "mode": "target",
+      "trees": 14,
+      "matureTrees": 7,
+      "delivered": 3931,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 40.798799999998934,
+      "returned": 96,
+      "credited": 136.79880000000279,
+      "towerOutput": 76,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 57,
+        "working": 3
+      },
+      "energy": {
+        "tower": 34146776.94421387,
+        "inserters": 60908434.96969032
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 38,
+      "mode": "target",
+      "trees": 14,
+      "matureTrees": 7,
+      "delivered": 4000,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 42.19999999999873,
+      "returned": 97,
+      "credited": 139.2000000000021,
+      "towerOutput": 58,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 57,
+        "working": 3
+      },
+      "energy": {
+        "tower": 34560110.267456055,
+        "inserters": 62008151.62620163
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 39,
+      "mode": "target",
+      "trees": 14,
+      "matureTrees": 7,
+      "delivered": 4068,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 42.56639999999853,
+      "returned": 99,
+      "credited": 141.5664000000014,
+      "towerOutput": 90,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 53,
+        "waiting_for_plants_to_grow": 2,
+        "working": 5
+      },
+      "energy": {
+        "tower": 35331776.9152832,
+        "inserters": 63114768.632873535
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 40,
+      "mode": "target",
+      "trees": 14,
+      "matureTrees": 7,
+      "delivered": 4137,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 43.96759999999833,
+      "returned": 100,
+      "credited": 143.96760000000071,
+      "towerOutput": 70,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 54,
+        "working": 6
+      },
+      "energy": {
+        "tower": 35970110.23303223,
+        "inserters": 64241685.76915169
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 41,
+      "mode": "target",
+      "trees": 14,
+      "matureTrees": 8,
+      "delivered": 4205,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 45.33399999999813,
+      "returned": 101,
+      "credited": 146.33400000000003,
+      "towerOutput": 52,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 58,
+        "working": 2
+      },
+      "energy": {
+        "tower": 36306776.89147949,
+        "inserters": 65341402.425662994
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 42,
+      "mode": "target",
+      "trees": 14,
+      "matureTrees": 7,
+      "delivered": 4274,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 45.735199999997924,
+      "returned": 103,
+      "credited": 148.73519999999934,
+      "towerOutput": 84,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 56,
+        "working": 3,
+        "waiting_for_plants_to_grow": 1
+      },
+      "energy": {
+        "tower": 36928443.54296875,
+        "inserters": 66448019.4323349
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 43,
+      "mode": "target",
+      "trees": 14,
+      "matureTrees": 7,
+      "delivered": 4342,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 47.101599999997724,
+      "returned": 104,
+      "credited": 151.10159999999865,
+      "towerOutput": 66,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 56,
+        "working": 4
+      },
+      "energy": {
+        "tower": 37365110.19897461,
+        "inserters": 67547736.0888462
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 44,
+      "mode": "target",
+      "trees": 14,
+      "matureTrees": 7,
+      "delivered": 4411,
+      "towerSeeds": 30,
+      "chestSeeds": 29,
+      "seedCredit": 48.50279999999752,
+      "returned": 105,
+      "credited": 153.50279999999796,
+      "towerOutput": 96,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 55,
+        "working": 5
+      },
+      "energy": {
+        "tower": 38061776.84863281,
+        "inserters": 68681553.57528496
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 45,
+      "mode": "target",
+      "trees": 14,
+      "matureTrees": 7,
+      "delivered": 4479,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 48.86919999999732,
+      "returned": 107,
+      "credited": 155.86919999999728,
+      "towerOutput": 78,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 58,
+        "waiting_for_plants_to_grow": 1,
+        "working": 1
+      },
+      "energy": {
+        "tower": 38346776.841674805,
+        "inserters": 69781270.23179626
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 46,
+      "mode": "target",
+      "trees": 14,
+      "matureTrees": 7,
+      "delivered": 4548,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 50.27039999999712,
+      "returned": 108,
+      "credited": 158.27039999999658,
+      "towerOutput": 60,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 55,
+        "waiting_for_plants_to_grow": 1,
+        "working": 4
+      },
+      "energy": {
+        "tower": 38811776.830322266,
+        "inserters": 70880986.88830757
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 47,
+      "mode": "target",
+      "trees": 14,
+      "matureTrees": 7,
+      "delivered": 4616,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 50.63679999999692,
+      "returned": 110,
+      "credited": 160.6367999999959,
+      "towerOutput": 92,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 53,
+        "waiting_for_plants_to_grow": 2,
+        "working": 5
+      },
+      "energy": {
+        "tower": 39471776.814208984,
+        "inserters": 71987603.89497948
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 48,
+      "mode": "target",
+      "trees": 14,
+      "matureTrees": 7,
+      "delivered": 4685,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 52.037999999996714,
+      "returned": 111,
+      "credited": 163.0379999999952,
+      "towerOutput": 72,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 56,
+        "waiting_for_plants_to_grow": 1,
+        "working": 3
+      },
+      "energy": {
+        "tower": 39896776.80383301,
+        "inserters": 73114521.03125763
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 49,
+      "mode": "target",
+      "trees": 14,
+      "matureTrees": 8,
+      "delivered": 4753,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 53.404399999996514,
+      "returned": 112,
+      "credited": 165.40439999999452,
+      "towerOutput": 54,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 57,
+        "working": 3
+      },
+      "energy": {
+        "tower": 40260110.1282959,
+        "inserters": 74214237.68776894
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 50,
+      "mode": "target",
+      "trees": 14,
+      "matureTrees": 7,
+      "delivered": 4822,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 53.80559999999631,
+      "returned": 114,
+      "credited": 167.80559999999383,
+      "towerOutput": 86,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 50,
+        "waiting_for_plants_to_grow": 2,
+        "working": 8
+      },
+      "energy": {
+        "tower": 41278443.43676758,
+        "inserters": 75320854.69444084
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 51,
+      "mode": "target",
+      "trees": 14,
+      "matureTrees": 7,
+      "delivered": 4890,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 55.17199999999611,
+      "returned": 115,
+      "credited": 170.17199999999315,
+      "towerOutput": 68,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 57,
+        "working": 3
+      },
+      "energy": {
+        "tower": 41610110.095336914,
+        "inserters": 76420571.35095215
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 52,
+      "mode": "target",
+      "trees": 13,
+      "matureTrees": 7,
+      "delivered": 4959,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 56.57319999999591,
+      "returned": 116,
+      "credited": 172.57319999999245,
+      "towerOutput": 98,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 57,
+        "working": 3
+      },
+      "energy": {
+        "tower": 42080110.083862305,
+        "inserters": 77547488.4872303
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 53,
+      "mode": "target",
+      "trees": 14,
+      "matureTrees": 7,
+      "delivered": 5027,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 56.93959999999571,
+      "returned": 118,
+      "credited": 174.93959999999177,
+      "towerOutput": 80,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "working": 4,
+        "not_enough_space_in_output": 55,
+        "waiting_for_plants_to_grow": 1
+      },
+      "energy": {
+        "tower": 42615110.07080078,
+        "inserters": 78654105.4939022
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 54,
+      "mode": "target",
+      "trees": 14,
+      "matureTrees": 7,
+      "delivered": 5096,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 58.340799999995504,
+      "returned": 119,
+      "credited": 177.34079999999108,
+      "towerOutput": 62,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 57,
+        "working": 3
+      },
+      "energy": {
+        "tower": 42981776.728515625,
+        "inserters": 79753822.15041351
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 55,
+      "mode": "target",
+      "trees": 14,
+      "matureTrees": 7,
+      "delivered": 5164,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 58.707199999995304,
+      "returned": 121,
+      "credited": 179.7071999999904,
+      "towerOutput": 94,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 55,
+        "working": 5
+      },
+      "energy": {
+        "tower": 43631776.712646484,
+        "inserters": 80860439.15708542
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 56,
+      "mode": "target",
+      "trees": 14,
+      "matureTrees": 7,
+      "delivered": 5233,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 60.1083999999951,
+      "returned": 122,
+      "credited": 182.1083999999897,
+      "towerOutput": 74,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 57,
+        "working": 3
+      },
+      "energy": {
+        "tower": 44090110.03479004,
+        "inserters": 81987356.29336357
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 57,
+      "mode": "target",
+      "trees": 14,
+      "matureTrees": 7,
+      "delivered": 5301,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 61.4747999999949,
+      "returned": 123,
+      "credited": 184.47479999998902,
+      "towerOutput": 56,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 58,
+        "working": 2
+      },
+      "energy": {
+        "tower": 44371776.69458008,
+        "inserters": 83087072.94987488
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 58,
+      "mode": "target",
+      "trees": 14,
+      "matureTrees": 7,
+      "delivered": 5370,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 61.8759999999947,
+      "returned": 125,
+      "credited": 186.87599999998832,
+      "towerOutput": 88,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 52,
+        "waiting_for_plants_to_grow": 2,
+        "working": 6
+      },
+      "energy": {
+        "tower": 45180110.00817871,
+        "inserters": 84193689.95654678
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 59,
+      "mode": "target",
+      "trees": 14,
+      "matureTrees": 7,
+      "delivered": 5438,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 63.2423999999945,
+      "returned": 126,
+      "credited": 189.24239999998764,
+      "towerOutput": 70,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 57,
+        "waiting_for_plants_to_grow": 1,
+        "working": 2
+      },
+      "energy": {
+        "tower": 45538443.33276367,
+        "inserters": 85293406.61305809
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 60,
+      "mode": "target",
+      "trees": 14,
+      "matureTrees": 8,
+      "delivered": 5507,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 64.64359999999445,
+      "returned": 127,
+      "credited": 191.64359999998695,
+      "towerOutput": 50,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 56,
+        "waiting_for_plants_to_grow": 1,
+        "working": 3
+      },
+      "energy": {
+        "tower": 45931776.65649414,
+        "inserters": 86420323.74933624
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 61,
+      "mode": "target",
+      "trees": 14,
+      "matureTrees": 7,
+      "delivered": 5575,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 65.00999999999472,
+      "returned": 129,
+      "credited": 194.00999999998626,
+      "towerOutput": 82,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "waiting_for_plants_to_grow": 2,
+        "working": 7,
+        "not_enough_space_in_output": 51
+      },
+      "energy": {
+        "tower": 46905109.96606445,
+        "inserters": 87526940.75600815
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 62,
+      "mode": "target",
+      "trees": 14,
+      "matureTrees": 7,
+      "delivered": 5644,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 66.411199999995,
+      "returned": 130,
+      "credited": 196.41119999998557,
+      "towerOutput": 64,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 57,
+        "waiting_for_plants_to_grow": 1,
+        "working": 2
+      },
+      "energy": {
+        "tower": 47228443.291503906,
+        "inserters": 88626657.41251945
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 63,
+      "mode": "target",
+      "trees": 14,
+      "matureTrees": 7,
+      "delivered": 5712,
+      "towerSeeds": 30,
+      "chestSeeds": 29,
+      "seedCredit": 67.77759999999529,
+      "returned": 131,
+      "credited": 198.7775999999849,
+      "towerOutput": 96,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 54,
+        "working": 5,
+        "waiting_for_plants_to_grow": 1
+      },
+      "energy": {
+        "tower": 47931776.607666016,
+        "inserters": 89733274.41919136
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 64,
+      "mode": "target",
+      "trees": 14,
+      "matureTrees": 7,
+      "delivered": 5781,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 68.17879999999558,
+      "returned": 133,
+      "credited": 201.1787999999842,
+      "towerOutput": 76,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 57,
+        "waiting_for_plants_to_grow": 1,
+        "working": 2
+      },
+      "energy": {
+        "tower": 48283443.26574707,
+        "inserters": 90860191.55546951
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 65,
+      "mode": "target",
+      "trees": 14,
+      "matureTrees": 7,
+      "delivered": 5849,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 69.54519999999586,
+      "returned": 134,
+      "credited": 203.5451999999835,
+      "towerOutput": 58,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 57,
+        "working": 3
+      },
+      "energy": {
+        "tower": 48638443.25708008,
+        "inserters": 91959908.21198082
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 66,
+      "mode": "target",
+      "trees": 14,
+      "matureTrees": 7,
+      "delivered": 5918,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 69.94639999999615,
+      "returned": 136,
+      "credited": 205.94639999998282,
+      "towerOutput": 90,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 55,
+        "working": 5
+      },
+      "energy": {
+        "tower": 49368443.23925781,
+        "inserters": 93066525.21865273
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 67,
+      "mode": "blocked",
+      "trees": 14,
+      "matureTrees": 8,
+      "delivered": 5918,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 69.94639999999615,
+      "returned": 136,
+      "credited": 205.94639999998282,
+      "towerOutput": 90,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 49368443.23925781,
+        "inserters": 93234525.21293068
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 68,
+      "mode": "blocked",
+      "trees": 14,
+      "matureTrees": 10,
+      "delivered": 5918,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 69.94639999999615,
+      "returned": 136,
+      "credited": 205.94639999998282,
+      "towerOutput": 90,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 49368443.23925781,
+        "inserters": 93402525.20720863
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 69,
+      "mode": "blocked",
+      "trees": 14,
+      "matureTrees": 11,
+      "delivered": 5918,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 69.94639999999615,
+      "returned": 136,
+      "credited": 205.94639999998282,
+      "towerOutput": 90,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 49368443.23925781,
+        "inserters": 93570525.20148659
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 70,
+      "mode": "blocked",
+      "trees": 14,
+      "matureTrees": 12,
+      "delivered": 5918,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 69.94639999999615,
+      "returned": 136,
+      "credited": 205.94639999998282,
+      "towerOutput": 90,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 49368443.23925781,
+        "inserters": 93738525.19576454
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 71,
+      "mode": "blocked",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 5918,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 69.94639999999615,
+      "returned": 136,
+      "credited": 205.94639999998282,
+      "towerOutput": 90,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 49368443.23925781,
+        "inserters": 93906525.1900425
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 72,
+      "mode": "blocked",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 5918,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 69.94639999999615,
+      "returned": 136,
+      "credited": 205.94639999998282,
+      "towerOutput": 90,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 49368443.23925781,
+        "inserters": 94074525.18432045
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 73,
+      "mode": "blocked",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 5918,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 69.94639999999615,
+      "returned": 136,
+      "credited": 205.94639999998282,
+      "towerOutput": 90,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 49368443.23925781,
+        "inserters": 94242525.1785984
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 74,
+      "mode": "blocked",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 5918,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 69.94639999999615,
+      "returned": 136,
+      "credited": 205.94639999998282,
+      "towerOutput": 90,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 49368443.23925781,
+        "inserters": 94410525.17287636
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 75,
+      "mode": "blocked",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 5918,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 69.94639999999615,
+      "returned": 136,
+      "credited": 205.94639999998282,
+      "towerOutput": 90,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 49368443.23925781,
+        "inserters": 94578525.16715431
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 76,
+      "mode": "blocked",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 5918,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 69.94639999999615,
+      "returned": 136,
+      "credited": 205.94639999998282,
+      "towerOutput": 90,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 49368443.23925781,
+        "inserters": 94746525.16143227
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 77,
+      "mode": "recovery",
+      "trees": 14,
+      "matureTrees": 13,
+      "delivered": 5986,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 71.31279999999643,
+      "returned": 137,
+      "credited": 208.31279999998213,
+      "towerOutput": 72,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 58,
+        "working": 2
+      },
+      "energy": {
+        "tower": 49643443.232543945,
+        "inserters": 95846241.81794357
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 78,
+      "mode": "recovery",
+      "trees": 14,
+      "matureTrees": 12,
+      "delivered": 6054,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 72.67919999999671,
+      "returned": 138,
+      "credited": 210.67919999998145,
+      "towerOutput": 54,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 57,
+        "working": 3
+      },
+      "energy": {
+        "tower": 50035109.88964844,
+        "inserters": 96945958.47445488
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 79,
+      "mode": "recovery",
+      "trees": 14,
+      "matureTrees": 10,
+      "delivered": 6123,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 73.080399999997,
+      "returned": 140,
+      "credited": 213.08039999998076,
+      "towerOutput": 84,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 53,
+        "waiting_for_plants_to_grow": 1,
+        "working": 6
+      },
+      "energy": {
+        "tower": 50806776.537475586,
+        "inserters": 98079775.96089363
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 80,
+      "mode": "recovery",
+      "trees": 14,
+      "matureTrees": 9,
+      "delivered": 6191,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 74.44679999999728,
+      "returned": 141,
+      "credited": 215.44679999998007,
+      "towerOutput": 66,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 57,
+        "working": 3
+      },
+      "energy": {
+        "tower": 51195109.861328125,
+        "inserters": 99179492.61740494
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 81,
+      "mode": "recovery",
+      "trees": 13,
+      "matureTrees": 7,
+      "delivered": 6260,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 75.84799999999757,
+      "returned": 142,
+      "credited": 217.84799999997938,
+      "towerOutput": 98,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 53,
+        "working": 6,
+        "waiting_for_plants_to_grow": 1
+      },
+      "energy": {
+        "tower": 52030109.84094238,
+        "inserters": 100279209.27391624
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 82,
+      "mode": "recovery",
+      "trees": 14,
+      "matureTrees": 7,
+      "delivered": 6328,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 76.21439999999785,
+      "returned": 144,
+      "credited": 220.2143999999787,
+      "towerOutput": 80,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "working": 4,
+        "not_enough_space_in_output": 55,
+        "waiting_for_plants_to_grow": 1
+      },
+      "energy": {
+        "tower": 52500109.82946777,
+        "inserters": 101385826.28058815
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 83,
+      "mode": "recovery",
+      "trees": 14,
+      "matureTrees": 7,
+      "delivered": 6397,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 77.61559999999814,
+      "returned": 145,
+      "credited": 222.615599999978,
+      "towerOutput": 60,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 57,
+        "waiting_for_plants_to_grow": 1,
+        "working": 2
+      },
+      "energy": {
+        "tower": 52781776.48925781,
+        "inserters": 102512743.4168663
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 84,
+      "mode": "recovery",
+      "trees": 14,
+      "matureTrees": 7,
+      "delivered": 6465,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 77.98199999999842,
+      "returned": 147,
+      "credited": 224.98199999997732,
+      "towerOutput": 92,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 53,
+        "waiting_for_plants_to_grow": 2,
+        "working": 5
+      },
+      "energy": {
+        "tower": 53566776.47009277,
+        "inserters": 103619360.42353821
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 85,
+      "mode": "recovery",
+      "trees": 14,
+      "matureTrees": 7,
+      "delivered": 6534,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 79.38319999999871,
+      "returned": 148,
+      "credited": 227.38319999997663,
+      "towerOutput": 74,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 57,
+        "working": 3
+      },
+      "energy": {
+        "tower": 53905109.795166016,
+        "inserters": 104719077.08004951
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 86,
+      "mode": "recovery",
+      "trees": 14,
+      "matureTrees": 7,
+      "delivered": 6602,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 80.74959999999899,
+      "returned": 149,
+      "credited": 229.74959999997594,
+      "towerOutput": 56,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "not_enough_space_in_output": 57,
+        "waiting_for_plants_to_grow": 1,
+        "working": 2
+      },
+      "energy": {
+        "tower": 54193443.12145996,
+        "inserters": 105818793.73656082
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 87,
+      "mode": "seedcut",
+      "trees": 13,
+      "matureTrees": 7,
+      "delivered": 6670,
+      "towerSeeds": 0,
+      "chestSeeds": 0,
+      "seedCredit": 80.74959999999899,
+      "returned": 149,
+      "credited": 229.74959999997594,
+      "towerOutput": 88,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "item_ingredient_shortage": 52,
+        "not_enough_space_in_output": 4,
+        "waiting_for_plants_to_grow": 1,
+        "working": 3
+      },
+      "energy": {
+        "tower": 54751776.44116211,
+        "inserters": 106915060.21799183
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 88,
+      "mode": "seedcut",
+      "trees": 12,
+      "matureTrees": 7,
+      "delivered": 6738,
+      "towerSeeds": 0,
+      "chestSeeds": 0,
+      "seedCredit": 80.74959999999899,
+      "returned": 149,
+      "credited": 229.74959999997594,
+      "towerOutput": 70,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "item_ingredient_shortage": 58,
+        "working": 2
+      },
+      "energy": {
+        "tower": 54998443.10180664,
+        "inserters": 108007876.52434254
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 89,
+      "mode": "seedcut",
+      "trees": 11,
+      "matureTrees": 8,
+      "delivered": 6807,
+      "towerSeeds": 0,
+      "chestSeeds": 0,
+      "seedCredit": 80.74959999999899,
+      "returned": 149,
+      "credited": 229.74959999997594,
+      "towerOutput": 50,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "item_ingredient_shortage": 58,
+        "working": 2
+      },
+      "energy": {
+        "tower": 55248443.095703125,
+        "inserters": 109127893.31046009
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 90,
+      "mode": "seedcut",
+      "trees": 9,
+      "matureTrees": 7,
+      "delivered": 6875,
+      "towerSeeds": 0,
+      "chestSeeds": 0,
+      "seedCredit": 80.74959999999899,
+      "returned": 149,
+      "credited": 229.74959999997594,
+      "towerOutput": 82,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "item_ingredient_shortage": 58,
+        "working": 2
+      },
+      "energy": {
+        "tower": 55690109.751586914,
+        "inserters": 110220709.6168108
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 91,
+      "mode": "seedcut",
+      "trees": 8,
+      "matureTrees": 7,
+      "delivered": 6944,
+      "towerSeeds": 0,
+      "chestSeeds": 0,
+      "seedCredit": 80.74959999999899,
+      "returned": 149,
+      "credited": 229.74959999997594,
+      "towerOutput": 64,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "item_ingredient_shortage": 55,
+        "working": 5
+      },
+      "energy": {
+        "tower": 56185109.73950195,
+        "inserters": 111313525.9231615
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 92,
+      "mode": "seedcut",
+      "trees": 6,
+      "matureTrees": 6,
+      "delivered": 7012,
+      "towerSeeds": 0,
+      "chestSeeds": 0,
+      "seedCredit": 80.74959999999899,
+      "returned": 149,
+      "credited": 229.74959999997594,
+      "towerOutput": 96,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "item_ingredient_shortage": 58,
+        "working": 2
+      },
+      "energy": {
+        "tower": 56530109.7310791,
+        "inserters": 112406342.22951221
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 93,
+      "mode": "seedcut",
+      "trees": 5,
+      "matureTrees": 5,
+      "delivered": 7081,
+      "towerSeeds": 0,
+      "chestSeeds": 0,
+      "seedCredit": 80.74959999999899,
+      "returned": 149,
+      "credited": 229.74959999997594,
+      "towerOutput": 76,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "item_ingredient_shortage": 59,
+        "working": 1
+      },
+      "energy": {
+        "tower": 56653443.06140137,
+        "inserters": 113526359.01562977
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 94,
+      "mode": "seedcut",
+      "trees": 4,
+      "matureTrees": 4,
+      "delivered": 7149,
+      "towerSeeds": 0,
+      "chestSeeds": 0,
+      "seedCredit": 80.74959999999899,
+      "returned": 149,
+      "credited": 229.74959999997594,
+      "towerOutput": 58,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "item_ingredient_shortage": 58,
+        "working": 2
+      },
+      "energy": {
+        "tower": 56918443.05493164,
+        "inserters": 114619175.32198048
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 95,
+      "mode": "seedcut",
+      "trees": 2,
+      "matureTrees": 2,
+      "delivered": 7218,
+      "towerSeeds": 0,
+      "chestSeeds": 0,
+      "seedCredit": 80.74959999999899,
+      "returned": 149,
+      "credited": 229.74959999997594,
+      "towerOutput": 90,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "item_ingredient_shortage": 58,
+        "working": 2
+      },
+      "energy": {
+        "tower": 57301776.37890625,
+        "inserters": 115711991.62833118
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 96,
+      "mode": "seedcut",
+      "trees": 1,
+      "matureTrees": 1,
+      "delivered": 7286,
+      "towerSeeds": 0,
+      "chestSeeds": 0,
+      "seedCredit": 80.74959999999899,
+      "returned": 149,
+      "credited": 229.74959999997594,
+      "towerOutput": 72,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "item_ingredient_shortage": 59,
+        "working": 1
+      },
+      "energy": {
+        "tower": 57428443.04248047,
+        "inserters": 116804807.93468189
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 97,
+      "mode": "reseed",
+      "trees": 14,
+      "matureTrees": 0,
+      "delivered": 7354,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 38.11599999999895,
+      "returned": 194,
+      "credited": 232.11599999997526,
+      "towerOutput": 54,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "item_ingredient_shortage": 1,
+        "not_enough_space_in_output": 1,
+        "working": 37,
+        "waiting_for_plants_to_grow": 21
+      },
+      "energy": {
+        "tower": 61253442.94909668,
+        "inserters": 118204689.82317924
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 98,
+      "mode": "reseed",
+      "trees": 14,
+      "matureTrees": 0,
+      "delivered": 7422,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 40.48239999999875,
+      "returned": 194,
+      "credited": 234.48239999997458,
+      "towerOutput": 0,
+      "beltFruit": 26,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 2,
+      "sunk": 0,
+      "starved": 2628,
+      "status": {
+        "waiting_for_plants_to_grow": 60
+      },
+      "energy": {
+        "tower": 61253442.94909668,
+        "inserters": 119134303.25092888
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 99,
+      "mode": "reseed",
+      "trees": 14,
+      "matureTrees": 0,
+      "delivered": 7448,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 41.38719999999867,
+      "returned": 194,
+      "credited": 235.3871999999743,
+      "towerOutput": 0,
+      "beltFruit": 0,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 4862,
+      "status": {
+        "waiting_for_plants_to_grow": 60
+      },
+      "energy": {
+        "tower": 61253442.94909668,
+        "inserters": 119302303.24520683
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 100,
+      "mode": "reseed",
+      "trees": 14,
+      "matureTrees": 0,
+      "delivered": 7448,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 41.38719999999867,
+      "returned": 194,
+      "credited": 235.3871999999743,
+      "towerOutput": 0,
+      "beltFruit": 0,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 8462,
+      "status": {
+        "waiting_for_plants_to_grow": 60
+      },
+      "energy": {
+        "tower": 61253442.94909668,
+        "inserters": 119470303.23948479
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 101,
+      "mode": "reseed",
+      "trees": 14,
+      "matureTrees": 0,
+      "delivered": 7448,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 41.38719999999867,
+      "returned": 194,
+      "credited": 235.3871999999743,
+      "towerOutput": 0,
+      "beltFruit": 0,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 12062,
+      "status": {
+        "waiting_for_plants_to_grow": 60
+      },
+      "energy": {
+        "tower": 61253442.94909668,
+        "inserters": 119638303.23376274
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 102,
+      "mode": "reseed",
+      "trees": 14,
+      "matureTrees": 11,
+      "delivered": 7506,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 40.4055999999985,
+      "returned": 197,
+      "credited": 237.40559999997373,
+      "towerOutput": 50,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 12785,
+      "status": {
+        "waiting_for_plants_to_grow": 8,
+        "working": 7,
+        "not_enough_space_in_output": 45
+      },
+      "energy": {
+        "tower": 62195109.59277344,
+        "inserters": 121159827.78712845
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 103,
+      "mode": "reseed",
+      "trees": 14,
+      "matureTrees": 9,
+      "delivered": 7574,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 40.7719999999983,
+      "returned": 199,
+      "credited": 239.77199999997305,
+      "towerOutput": 82,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 12785,
+      "status": {
+        "waiting_for_plants_to_grow": 2,
+        "working": 4,
+        "not_enough_space_in_output": 54
+      },
+      "energy": {
+        "tower": 62826776.244018555,
+        "inserters": 122266444.79380035
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 104,
+      "mode": "reseed",
+      "trees": 14,
+      "matureTrees": 8,
+      "delivered": 7643,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 42.1731999999981,
+      "returned": 200,
+      "credited": 242.17319999997235,
+      "towerOutput": 64,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 12785,
+      "status": {
+        "not_enough_space_in_output": 56,
+        "waiting_for_plants_to_grow": 1,
+        "working": 3
+      },
+      "energy": {
+        "tower": 63188442.90185547,
+        "inserters": 123378961.67019463
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 105,
+      "mode": "reseed",
+      "trees": 14,
+      "matureTrees": 6,
+      "delivered": 7711,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 42.5395999999979,
+      "returned": 202,
+      "credited": 244.53959999997167,
+      "towerOutput": 94,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 12785,
+      "status": {
+        "not_enough_space_in_output": 55,
+        "waiting_for_plants_to_grow": 1,
+        "working": 4
+      },
+      "energy": {
+        "tower": 63793442.88708496,
+        "inserters": 124499978.93675041
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 106,
+      "mode": "reseed",
+      "trees": 14,
+      "matureTrees": 5,
+      "delivered": 7780,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 43.940799999997694,
+      "returned": 203,
+      "credited": 246.94079999997098,
+      "towerOutput": 76,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 12785,
+      "status": {
+        "not_enough_space_in_output": 58,
+        "working": 2
+      },
+      "energy": {
+        "tower": 64110109.54602051,
+        "inserters": 125599695.59326172
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 107,
+      "mode": "reseed",
+      "trees": 14,
+      "matureTrees": 7,
+      "delivered": 7848,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 45.30719999999749,
+      "returned": 204,
+      "credited": 249.3071999999703,
+      "towerOutput": 58,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 12785,
+      "status": {
+        "not_enough_space_in_output": 54,
+        "waiting_for_plants_to_grow": 1,
+        "working": 5
+      },
+      "energy": {
+        "tower": 64696776.19836426,
+        "inserters": 126699412.24977303
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 108,
+      "mode": "reseed",
+      "trees": 14,
+      "matureTrees": 7,
+      "delivered": 7917,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 45.70839999999729,
+      "returned": 206,
+      "credited": 251.7083999999696,
+      "towerOutput": 90,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 12785,
+      "status": {
+        "not_enough_space_in_output": 52,
+        "waiting_for_plants_to_grow": 1,
+        "working": 7
+      },
+      "energy": {
+        "tower": 65633442.842163086,
+        "inserters": 127818829.4763279
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 109,
+      "mode": "reseed",
+      "trees": 14,
+      "matureTrees": 7,
+      "delivered": 7985,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 47.07479999999709,
+      "returned": 207,
+      "credited": 254.07479999996892,
+      "towerOutput": 70,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 12785,
+      "status": {
+        "not_enough_space_in_output": 58,
+        "working": 2
+      },
+      "energy": {
+        "tower": 65913442.83532715,
+        "inserters": 128932946.39272308
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 110,
+      "mode": "reseed",
+      "trees": 14,
+      "matureTrees": 8,
+      "delivered": 8054,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 48.47599999999689,
+      "returned": 208,
+      "credited": 256.4759999999686,
+      "towerOutput": 52,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 12785,
+      "status": {
+        "not_enough_space_in_output": 57,
+        "working": 3
+      },
+      "energy": {
+        "tower": 66300109.49255371,
+        "inserters": 130032663.04923439
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 111,
+      "mode": "poweroff",
+      "trees": 14,
+      "matureTrees": 9,
+      "delivered": 8094,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 49.86799999999677,
+      "returned": 208,
+      "credited": 257.86799999996936,
+      "towerOutput": 52,
+      "beltFruit": 0,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 14231,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 66300109.49255371,
+        "inserters": 130032663.04923439
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 112,
+      "mode": "poweroff",
+      "trees": 14,
+      "matureTrees": 10,
+      "delivered": 8094,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 49.86799999999677,
+      "returned": 208,
+      "credited": 257.86799999996936,
+      "towerOutput": 52,
+      "beltFruit": 0,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 17831,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 66300109.49255371,
+        "inserters": 130032663.04923439
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 113,
+      "mode": "poweron",
+      "trees": 14,
+      "matureTrees": 9,
+      "delivered": 8161,
+      "towerSeeds": 30,
+      "chestSeeds": 29,
+      "seedCredit": 50.19959999999657,
+      "returned": 210,
+      "credited": 260.1995999999706,
+      "towerOutput": 96,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 52,
+        "working": 6,
+        "waiting_for_plants_to_grow": 2
+      },
+      "energy": {
+        "tower": 67318442.80102539,
+        "inserters": 131667173.54113674
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 114,
+      "mode": "poweron",
+      "trees": 14,
+      "matureTrees": 9,
+      "delivered": 8230,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 50.60079999999637,
+      "returned": 212,
+      "credited": 262.60079999997185,
+      "towerOutput": 78,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 57,
+        "working": 3
+      },
+      "energy": {
+        "tower": 67661776.12597656,
+        "inserters": 132766890.19764805
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 115,
+      "mode": "poweron",
+      "trees": 14,
+      "matureTrees": 9,
+      "delivered": 8298,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 51.96719999999617,
+      "returned": 213,
+      "credited": 264.9671999999731,
+      "towerOutput": 58,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 57,
+        "waiting_for_plants_to_grow": 1,
+        "working": 2
+      },
+      "energy": {
+        "tower": 67958442.78540039,
+        "inserters": 133893807.3339262
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 116,
+      "mode": "poweron",
+      "trees": 14,
+      "matureTrees": 7,
+      "delivered": 8367,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 52.368399999995965,
+      "returned": 215,
+      "credited": 267.3683999999744,
+      "towerOutput": 90,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 54,
+        "waiting_for_plants_to_grow": 1,
+        "working": 5
+      },
+      "energy": {
+        "tower": 68638442.76879883,
+        "inserters": 135000424.3405981
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 117,
+      "mode": "poweron",
+      "trees": 14,
+      "matureTrees": 6,
+      "delivered": 8435,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 53.734799999995765,
+      "returned": 216,
+      "credited": 269.7347999999756,
+      "towerOutput": 72,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 58,
+        "working": 2
+      },
+      "energy": {
+        "tower": 68926776.09509277,
+        "inserters": 136100140.9971094
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 118,
+      "mode": "poweron",
+      "trees": 14,
+      "matureTrees": 8,
+      "delivered": 8504,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 55.13599999999556,
+      "returned": 217,
+      "credited": 272.1359999999769,
+      "towerOutput": 54,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 58,
+        "working": 2
+      },
+      "energy": {
+        "tower": 69256776.08703613,
+        "inserters": 137199857.65362072
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 119,
+      "mode": "poweron",
+      "trees": 14,
+      "matureTrees": 7,
+      "delivered": 8572,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 55.50239999999536,
+      "returned": 219,
+      "credited": 274.50239999997814,
+      "towerOutput": 84,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 49,
+        "waiting_for_plants_to_grow": 1,
+        "working": 10
+      },
+      "energy": {
+        "tower": 70385109.39282227,
+        "inserters": 138333675.14005947
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 120,
+      "mode": "poweron",
+      "trees": 14,
+      "matureTrees": 7,
+      "delivered": 8641,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 56.90359999999516,
+      "returned": 220,
+      "credited": 276.9035999999794,
+      "towerOutput": 66,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 57,
+        "working": 3
+      },
+      "energy": {
+        "tower": 70750109.38391113,
+        "inserters": 139433391.79657078
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 121,
+      "mode": "poweron",
+      "trees": 14,
+      "matureTrees": 8,
+      "delivered": 8709,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 58.26999999999496,
+      "returned": 221,
+      "credited": 279.26999999998066,
+      "towerOutput": 48,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 56,
+        "working": 3,
+        "waiting_for_plants_to_grow": 1
+      },
+      "energy": {
+        "tower": 71215109.3725586,
+        "inserters": 140533108.45308208
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 122,
+      "mode": "poweron",
+      "trees": 14,
+      "matureTrees": 7,
+      "delivered": 8778,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 58.671199999994755,
+      "returned": 223,
+      "credited": 281.6711999999819,
+      "towerOutput": 80,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "working": 5,
+        "not_enough_space_in_output": 54,
+        "waiting_for_plants_to_grow": 1
+      },
+      "energy": {
+        "tower": 71756776.02600098,
+        "inserters": 141639725.459754
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 123,
+      "mode": "poweron",
+      "trees": 14,
+      "matureTrees": 7,
+      "delivered": 8846,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 60.037599999994555,
+      "returned": 224,
+      "credited": 284.0375999999832,
+      "towerOutput": 60,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 56,
+        "waiting_for_plants_to_grow": 1,
+        "working": 3
+      },
+      "energy": {
+        "tower": 72103442.6842041,
+        "inserters": 142766642.59603214
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 124,
+      "mode": "poweron",
+      "trees": 14,
+      "matureTrees": 7,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 60.43879999999435,
+      "returned": 226,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 54,
+        "waiting_for_plants_to_grow": 2,
+        "working": 4
+      },
+      "energy": {
+        "tower": 72798442.66723633,
+        "inserters": 143873259.60270405
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 125,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 8,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 60.43879999999435,
+      "returned": 226,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 72798442.66723633,
+        "inserters": 144041259.596982
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 126,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 9,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 60.43879999999435,
+      "returned": 226,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 72798442.66723633,
+        "inserters": 144209259.59125996
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 127,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 11,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 60.43879999999435,
+      "returned": 226,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 72798442.66723633,
+        "inserters": 144377259.5855379
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 128,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 12,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 60.43879999999435,
+      "returned": 226,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 72798442.66723633,
+        "inserters": 144545259.57981586
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 129,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 60.43879999999435,
+      "returned": 226,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 72798442.66723633,
+        "inserters": 144713259.57409382
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 130,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 60.43879999999435,
+      "returned": 226,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 72798442.66723633,
+        "inserters": 144881259.56837177
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 131,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 60.43879999999435,
+      "returned": 226,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 72798442.66723633,
+        "inserters": 145049259.56264973
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 132,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 60.43879999999435,
+      "returned": 226,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 72798442.66723633,
+        "inserters": 145217259.55692768
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 133,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 60.43879999999435,
+      "returned": 226,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 72798442.66723633,
+        "inserters": 145385259.55120564
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 134,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 60.43879999999435,
+      "returned": 226,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 72798442.66723633,
+        "inserters": 145553259.5454836
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 135,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 60.43879999999435,
+      "returned": 226,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 72798442.66723633,
+        "inserters": 145721259.53976154
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 136,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 60.43879999999435,
+      "returned": 226,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 72798442.66723633,
+        "inserters": 145889259.5340395
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 137,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 60.43879999999435,
+      "returned": 226,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 72798442.66723633,
+        "inserters": 146057259.52831745
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 138,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 60.43879999999435,
+      "returned": 226,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 72798442.66723633,
+        "inserters": 146225259.5225954
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 139,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 60.43879999999435,
+      "returned": 226,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 72798442.66723633,
+        "inserters": 146393259.51687336
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 140,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 60.43879999999435,
+      "returned": 226,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 72798442.66723633,
+        "inserters": 146561259.5111513
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 141,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 60.43879999999435,
+      "returned": 226,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 72798442.66723633,
+        "inserters": 146729259.50542927
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 142,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 60.43879999999435,
+      "returned": 226,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 72798442.66723633,
+        "inserters": 146897259.49970722
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 143,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 60.43879999999435,
+      "returned": 226,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 72798442.66723633,
+        "inserters": 147065259.49398518
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 144,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 60.43879999999435,
+      "returned": 226,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 72798442.66723633,
+        "inserters": 147233259.48826313
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 145,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 60.43879999999435,
+      "returned": 226,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 72798442.66723633,
+        "inserters": 147401259.48254108
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 146,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 60.43879999999435,
+      "returned": 226,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 72798442.66723633,
+        "inserters": 147569259.47681904
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 147,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 60.43879999999435,
+      "returned": 226,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 72798442.66723633,
+        "inserters": 147737259.471097
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 148,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 60.43879999999435,
+      "returned": 226,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 72798442.66723633,
+        "inserters": 147905259.46537495
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 149,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 60.43879999999435,
+      "returned": 226,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 72798442.66723633,
+        "inserters": 148073259.4596529
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 150,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 60.43879999999435,
+      "returned": 226,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 72798442.66723633,
+        "inserters": 148241259.45393085
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 151,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 60.43879999999435,
+      "returned": 226,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 72798442.66723633,
+        "inserters": 148409259.4482088
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 152,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 60.43879999999435,
+      "returned": 226,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 72798442.66723633,
+        "inserters": 148577259.44248676
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 153,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 60.43879999999435,
+      "returned": 226,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 72798442.66723633,
+        "inserters": 148745259.43676472
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 154,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 60.43879999999435,
+      "returned": 226,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 72798442.66723633,
+        "inserters": 148913259.43104267
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 155,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 60.43879999999435,
+      "returned": 226,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 72798442.66723633,
+        "inserters": 149081259.42532063
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 156,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 60.43879999999435,
+      "returned": 226,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 72798442.66723633,
+        "inserters": 149249259.41959858
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 157,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 60.43879999999435,
+      "returned": 226,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 72798442.66723633,
+        "inserters": 149417259.41387653
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 158,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 60.43879999999435,
+      "returned": 226,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 72798442.66723633,
+        "inserters": 149585259.4081545
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 159,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 60.43879999999435,
+      "returned": 226,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 72798442.66723633,
+        "inserters": 149753259.40243244
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 160,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 60.43879999999435,
+      "returned": 226,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 72798442.66723633,
+        "inserters": 149921259.3967104
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 161,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 60.43879999999435,
+      "returned": 226,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 72798442.66723633,
+        "inserters": 150089259.39098835
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 162,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 60.43879999999435,
+      "returned": 226,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 72798442.66723633,
+        "inserters": 150257259.3852663
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 163,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 60.43879999999435,
+      "returned": 226,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 72798442.66723633,
+        "inserters": 150425259.37954426
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 164,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 60.43879999999435,
+      "returned": 226,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 72798442.66723633,
+        "inserters": 150593259.3738222
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 165,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 60.43879999999435,
+      "returned": 226,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 72798442.66723633,
+        "inserters": 150761259.36810017
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 166,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 60.43879999999435,
+      "returned": 226,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 72798442.66723633,
+        "inserters": 150929259.36237812
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 167,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 60.43879999999435,
+      "returned": 226,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 72798442.66723633,
+        "inserters": 151097259.35665607
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 168,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 60.43879999999435,
+      "returned": 226,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 72798442.66723633,
+        "inserters": 151265259.35093403
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 169,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 60.43879999999435,
+      "returned": 226,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 72798442.66723633,
+        "inserters": 151433259.34521198
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 170,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 60.43879999999435,
+      "returned": 226,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 0,
+      "beltSpoilage": 0,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 72798442.66723633,
+        "inserters": 151601259.33948994
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 171,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 60.43879999999435,
+      "returned": 226,
+      "credited": 286.43879999998444,
+      "towerOutput": 42,
+      "beltFruit": 37,
+      "towerSpoilage": 29,
+      "spoilChest": 21,
+      "beltSpoilage": 2,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 72798442.66723633,
+        "inserters": 151913606.64713955
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 172,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 13,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 59.43879999999435,
+      "returned": 227,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 37,
+      "towerSpoilage": 0,
+      "spoilChest": 50,
+      "beltSpoilage": 2,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 58,
+        "working": 2
+      },
+      "energy": {
+        "tower": 73096775.99328613,
+        "inserters": 152289177.18623638
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 173,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 13,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 59.43879999999435,
+      "returned": 227,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 37,
+      "towerSpoilage": 0,
+      "spoilChest": 50,
+      "beltSpoilage": 2,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 73096775.99328613,
+        "inserters": 152457177.18051434
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 174,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 13,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 59.43879999999435,
+      "returned": 227,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 37,
+      "towerSpoilage": 0,
+      "spoilChest": 50,
+      "beltSpoilage": 2,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 73096775.99328613,
+        "inserters": 152625177.1747923
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 175,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 13,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 59.43879999999435,
+      "returned": 227,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 37,
+      "towerSpoilage": 0,
+      "spoilChest": 50,
+      "beltSpoilage": 2,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 73096775.99328613,
+        "inserters": 152793177.16907024
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 176,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 13,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 59.43879999999435,
+      "returned": 227,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 37,
+      "towerSpoilage": 0,
+      "spoilChest": 50,
+      "beltSpoilage": 2,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 73096775.99328613,
+        "inserters": 152961177.1633482
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 177,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 59.43879999999435,
+      "returned": 227,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 37,
+      "towerSpoilage": 0,
+      "spoilChest": 50,
+      "beltSpoilage": 2,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 73096775.99328613,
+        "inserters": 153129177.15762615
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 178,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 59.43879999999435,
+      "returned": 227,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 37,
+      "towerSpoilage": 0,
+      "spoilChest": 50,
+      "beltSpoilage": 2,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 73096775.99328613,
+        "inserters": 153297177.1519041
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 179,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 59.43879999999435,
+      "returned": 227,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 37,
+      "towerSpoilage": 0,
+      "spoilChest": 50,
+      "beltSpoilage": 2,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 73096775.99328613,
+        "inserters": 153465177.14618206
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 180,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 59.43879999999435,
+      "returned": 227,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 37,
+      "towerSpoilage": 0,
+      "spoilChest": 50,
+      "beltSpoilage": 2,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 73096775.99328613,
+        "inserters": 153633177.14046
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 181,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 59.43879999999435,
+      "returned": 227,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 37,
+      "towerSpoilage": 0,
+      "spoilChest": 50,
+      "beltSpoilage": 2,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 73096775.99328613,
+        "inserters": 153801177.13473797
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 182,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 59.43879999999435,
+      "returned": 227,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 37,
+      "towerSpoilage": 0,
+      "spoilChest": 50,
+      "beltSpoilage": 2,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 73096775.99328613,
+        "inserters": 153969177.12901592
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 183,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 59.43879999999435,
+      "returned": 227,
+      "credited": 286.43879999998444,
+      "towerOutput": 92,
+      "beltFruit": 37,
+      "towerSpoilage": 0,
+      "spoilChest": 50,
+      "beltSpoilage": 2,
+      "sunk": 2,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 73096775.99328613,
+        "inserters": 154137177.12329388
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 184,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 13,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 29,
+      "seedCredit": 59.43879999999435,
+      "returned": 227,
+      "credited": 286.43879999998444,
+      "towerOutput": 100,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 50,
+      "beltSpoilage": 0,
+      "sunk": 43,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 57,
+        "waiting_for_plants_to_grow": 1,
+        "working": 2
+      },
+      "energy": {
+        "tower": 73458442.65112305,
+        "inserters": 154883007.52126408
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 185,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 13,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 58.43879999999435,
+      "returned": 228,
+      "credited": 286.43879999998444,
+      "towerOutput": 100,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 50,
+      "beltSpoilage": 0,
+      "sunk": 43,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 73458442.65112305,
+        "inserters": 155051287.5355425
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 186,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 13,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 58.43879999999435,
+      "returned": 228,
+      "credited": 286.43879999998444,
+      "towerOutput": 100,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 50,
+      "beltSpoilage": 0,
+      "sunk": 43,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 73458442.65112305,
+        "inserters": 155219287.52982044
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 187,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 13,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 58.43879999999435,
+      "returned": 228,
+      "credited": 286.43879999998444,
+      "towerOutput": 100,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 50,
+      "beltSpoilage": 0,
+      "sunk": 43,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 73458442.65112305,
+        "inserters": 155387287.5240984
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 188,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 13,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 58.43879999999435,
+      "returned": 228,
+      "credited": 286.43879999998444,
+      "towerOutput": 100,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 50,
+      "beltSpoilage": 0,
+      "sunk": 43,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 73458442.65112305,
+        "inserters": 155555287.51837635
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 189,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 58.43879999999435,
+      "returned": 228,
+      "credited": 286.43879999998444,
+      "towerOutput": 100,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 50,
+      "beltSpoilage": 0,
+      "sunk": 43,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 73458442.65112305,
+        "inserters": 155723287.5126543
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 190,
+      "mode": "longblock",
+      "trees": 14,
+      "matureTrees": 14,
+      "delivered": 8915,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 58.43879999999435,
+      "returned": 228,
+      "credited": 286.43879999998444,
+      "towerOutput": 100,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 50,
+      "beltSpoilage": 0,
+      "sunk": 43,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 60
+      },
+      "energy": {
+        "tower": 73458442.65112305,
+        "inserters": 155891287.50693226
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 191,
+      "mode": "longrelease",
+      "trees": 14,
+      "matureTrees": 13,
+      "delivered": 8983,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 59.80519999999415,
+      "returned": 229,
+      "credited": 288.8051999999857,
+      "towerOutput": 82,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 50,
+      "beltSpoilage": 0,
+      "sunk": 43,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 57,
+        "waiting_for_plants_to_grow": 1,
+        "working": 2
+      },
+      "energy": {
+        "tower": 73768442.64355469,
+        "inserters": 156991004.16344357
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 192,
+      "mode": "longrelease",
+      "trees": 14,
+      "matureTrees": 12,
+      "delivered": 9051,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 61.17159999999395,
+      "returned": 230,
+      "credited": 291.17159999998694,
+      "towerOutput": 64,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 50,
+      "beltSpoilage": 0,
+      "sunk": 43,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 57,
+        "waiting_for_plants_to_grow": 1,
+        "working": 2
+      },
+      "energy": {
+        "tower": 74051775.9699707,
+        "inserters": 158090720.81995487
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 193,
+      "mode": "longrelease",
+      "trees": 13,
+      "matureTrees": 10,
+      "delivered": 9120,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 62.57279999999375,
+      "returned": 231,
+      "credited": 293.5727999999882,
+      "towerOutput": 96,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 50,
+      "beltSpoilage": 0,
+      "sunk": 43,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 53,
+        "waiting_for_plants_to_grow": 2,
+        "working": 5
+      },
+      "energy": {
+        "tower": 74771775.95239258,
+        "inserters": 159190437.47646618
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 194,
+      "mode": "longrelease",
+      "trees": 14,
+      "matureTrees": 9,
+      "delivered": 9188,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 62.93919999999355,
+      "returned": 233,
+      "credited": 295.93919999998946,
+      "towerOutput": 78,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 50,
+      "beltSpoilage": 0,
+      "sunk": 43,
+      "starved": 18014,
+      "status": {
+        "working": 6,
+        "not_enough_space_in_output": 54
+      },
+      "energy": {
+        "tower": 75495109.2680664,
+        "inserters": 160297054.48313808
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 195,
+      "mode": "longrelease",
+      "trees": 14,
+      "matureTrees": 8,
+      "delivered": 9257,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 64.34039999999342,
+      "returned": 234,
+      "credited": 298.3403999999907,
+      "towerOutput": 58,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 50,
+      "beltSpoilage": 0,
+      "sunk": 43,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 56,
+        "waiting_for_plants_to_grow": 1,
+        "working": 3
+      },
+      "energy": {
+        "tower": 75856775.92590332,
+        "inserters": 161423971.61941624
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 196,
+      "mode": "longrelease",
+      "trees": 14,
+      "matureTrees": 7,
+      "delivered": 9325,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 64.70679999999365,
+      "returned": 236,
+      "credited": 300.706799999992,
+      "towerOutput": 90,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 50,
+      "beltSpoilage": 0,
+      "sunk": 43,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 54,
+        "waiting_for_plants_to_grow": 1,
+        "working": 5
+      },
+      "energy": {
+        "tower": 76520109.24304199,
+        "inserters": 162530588.62608814
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 197,
+      "mode": "longrelease",
+      "trees": 14,
+      "matureTrees": 7,
+      "delivered": 9394,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 66.10799999999394,
+      "returned": 237,
+      "credited": 303.10799999999324,
+      "towerOutput": 72,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 50,
+      "beltSpoilage": 0,
+      "sunk": 43,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 57,
+        "working": 3
+      },
+      "energy": {
+        "tower": 76855109.23486328,
+        "inserters": 163630305.28259945
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 198,
+      "mode": "longrelease",
+      "trees": 14,
+      "matureTrees": 7,
+      "delivered": 9462,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 67.47439999999422,
+      "returned": 238,
+      "credited": 305.4743999999945,
+      "towerOutput": 54,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 50,
+      "beltSpoilage": 0,
+      "sunk": 43,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 58,
+        "working": 2
+      },
+      "energy": {
+        "tower": 77210109.22619629,
+        "inserters": 164730021.93911076
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 199,
+      "mode": "longrelease",
+      "trees": 14,
+      "matureTrees": 7,
+      "delivered": 9531,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 67.8755999999945,
+      "returned": 240,
+      "credited": 307.87559999999576,
+      "towerOutput": 84,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 50,
+      "beltSpoilage": 0,
+      "sunk": 43,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 54,
+        "waiting_for_plants_to_grow": 1,
+        "working": 5
+      },
+      "energy": {
+        "tower": 77923442.54211426,
+        "inserters": 165863839.4255495
+      },
+      "unpowered": 0
+    },
+    {
+      "minute": 200,
+      "mode": "longrelease",
+      "trees": 14,
+      "matureTrees": 7,
+      "delivered": 9599,
+      "towerSeeds": 30,
+      "chestSeeds": 30,
+      "seedCredit": 69.24199999999479,
+      "returned": 241,
+      "credited": 310.241999999997,
+      "towerOutput": 66,
+      "beltFruit": 39,
+      "towerSpoilage": 0,
+      "spoilChest": 50,
+      "beltSpoilage": 0,
+      "sunk": 43,
+      "starved": 18014,
+      "status": {
+        "not_enough_space_in_output": 58,
+        "working": 2
+      },
+      "energy": {
+        "tower": 78220109.20153809,
+        "inserters": 166963556.0820608
+      },
+      "unpowered": 0
+    }
+  ],
+  "measured": {
+    "capacity": {
+      "fruitPerMinute": 131.25,
+      "harvestsPerMinute": 2.625,
+      "maxTreesStanding": 14,
+      "treesAtEnd": 14,
+      "seedsReturnedPerMinute": 4.567500000000351,
+      "window": [
+        14,
+        30
+      ]
+    },
+    "target": {
+      "demandPerMinute": 68.5,
+      "deliveredPerMinute": 68.5,
+      "starvedFraction": 0,
+      "harvestsPerMinute": 1.37,
+      "seedsReturnedPerMinute": 2.3837999999993116,
+      "seedsPlantedPerMinuteNeeded": 1.37,
+      "minSeedStock": 59,
+      "seedStockAtStart": 60,
+      "seedStockAtEnd": 60,
+      "minTrees": 13,
+      "maxTrees": 14,
+      "minMatureTrees": 7,
+      "window": [
+        36,
+        66
+      ]
+    },
+    "blocked": {
+      "deliveredWhileBlocked": 0,
+      "towerOutputAtEnd": 90,
+      "fruitOnBeltAtEnd": 39,
+      "treesBefore": 14,
+      "treesAtEnd": 14,
+      "window": [
+        66,
+        76
+      ]
+    },
+    "recovery": {
+      "perMinute": [
+        68,
+        68,
+        69,
+        68,
+        69,
+        68,
+        69,
+        68,
+        69,
+        68
+      ],
+      "firstMinuteAtDemand": 1,
+      "window": [
+        76,
+        86
+      ]
+    },
+    "seedcut": {
+      "deliveredPerMinute": 68.4,
+      "treesMax": 14,
+      "treesMin": 1,
+      "treesAtStart": 14,
+      "treesAtEnd": 1,
+      "fruitHarvested": 700,
+      "treesHarvestedEquivalent": 14,
+      "seedsInStockMax": 60,
+      "seedStockAtEnd": 0,
+      "window": [
+        86,
+        96
+      ]
+    },
+    "reseed": {
+      "treesAtEnd": 14,
+      "deliveredPerMinuteLastFour": 68.5,
+      "minutesBelowFloor": 4,
+      "seedStockAtEnd": 60,
+      "window": [
+        96,
+        110
+      ]
+    },
+    "poweroff": {
+      "deliveredWhileOff": 40,
+      "treesBefore": 14,
+      "treesAtEnd": 14,
+      "window": [
+        110,
+        112
+      ]
+    },
+    "poweron": {
+      "perMinute": [
+        67,
+        69,
+        68,
+        69,
+        68,
+        69,
+        68,
+        69,
+        68,
+        69,
+        68,
+        69
+      ],
+      "firstMinuteAtDemand": 1,
+      "deliveredPerMinuteAfterSettle": 68.5,
+      "treesAtEnd": 14,
+      "window": [
+        112,
+        124
+      ]
+    },
+    "power": {
+      "capacityKW": {
+        "tower": 16.536457929611206,
+        "inserters": 32.85241485236883,
+        "total": 49.38887278198004
+      },
+      "targetKW": {
+        "tower": 8.670370158691407,
+        "inserters": 18.476559391929836,
+        "total": 27.146929550621245
+      },
+      "blockedKW": {
+        "tower": 0,
+        "inserters": 2.7999999046325685,
+        "total": 2.7999999046325685
+      }
+    },
+    "spoilage": {
+      "strayOnBeltAtSeedCutStart": 0,
+      "strayOnBeltAtPowerEnd": 2,
+      "strayOnBeltBeforeLongBlock": 2,
+      "strayOnBeltTotal": 43,
+      "inChestAtEnd": 50,
+      "inTowerAtEnd": 0,
+      "firstMinuteInChest": 171,
+      "towerOutputAtEndOfLongBlock": 100,
+      "towerSpoilageAtEndOfLongBlock": 0,
+      "chestAtEndOfLongBlock": 50
+    },
+    "longblock": {
+      "minutes": 66,
+      "deliveredWhileBlocked": 0,
+      "treesBefore": 14,
+      "treesAtEnd": 14,
+      "releasePerMinute": [
+        68,
+        68,
+        69,
+        68,
+        69,
+        68,
+        69,
+        68,
+        69,
+        68
+      ],
+      "firstMinuteAtDemand": 1,
+      "treesAtReleaseEnd": 14,
+      "window": [
+        124,
+        190
+      ],
+      "releaseWindow": [
+        190,
+        200
+      ]
+    }
+  },
+  "passed": true,
+  "elapsedSeconds": {
+    "create": 1.999,
+    "benchmark": 11.306
+  },
+  "nativeCommand": "node scripts/agri-supplies/01-yumako-farm/native.mjs ",
+  "technologyClosure": [
+    "steam-power",
+    "electronics",
+    "automation-science-pack",
+    "steel-processing",
+    "logistic-science-pack",
+    "advanced-material-processing",
+    "automation",
+    "automation-2",
+    "concrete",
+    "engine",
+    "fluid-handling",
+    "oil-gathering",
+    "oil-processing",
+    "flammables",
+    "plastics",
+    "advanced-circuit",
+    "sulfur-processing",
+    "chemical-science-pack",
+    "advanced-oil-processing",
+    "rocket-fuel",
+    "processing-unit",
+    "lubricant",
+    "electric-engine",
+    "battery",
+    "robotics",
+    "logistic-robotics",
+    "low-density-structure",
+    "advanced-material-processing-2",
+    "rocket-silo",
+    "space-platform",
+    "space-science-pack",
+    "space-platform-thruster",
+    "landfill",
+    "planet-discovery-gleba",
+    "agriculture",
+    "fast-inserter",
+    "logistics",
+    "logistics-2",
+    "bulk-inserter",
+    "logistic-system",
+    "construction-robotics",
+    "electric-energy-distribution-1",
+    "electric-energy-distribution-2"
+  ]
+}
